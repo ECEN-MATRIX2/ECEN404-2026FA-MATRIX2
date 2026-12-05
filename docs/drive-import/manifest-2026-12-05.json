@@ -24642,51 +24642,81 @@
   "unresolved_references": [
     {
       "id": "1sHcBidFCdgpHwTM1bhAdCjx-41b-ZFnz",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
-    },
-    {
-      "id": "1en_CZFV2wKNIwhdepqENJoBfzXhh5p7_",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
-    },
-    {
-      "id": "1A7IbuCj9-5rrjkwpmZCjBXM1EGcgcHDF",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
-    },
-    {
-      "id": "1VN330V02I3IWp5CoyanSq16-RKC5juP_",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
-    },
-    {
-      "id": "1_sTXzHpIcYOSg4gufN0eMm6nnYUTG3jE",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
+      "urls": [
+        "http://drive.google.com/file/d/1sHcBidFCdgpHwTM1bhAdCjx-41b-ZFnz/view"
+      ],
+      "sources": [
+        "403/Presentations/403/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/demo",
+        "docs\\ecen403\\Robert demo.pptx",
+        "docs\\ecen403\\presentations\\Demo.pptx",
+        "docs\\ecen403\\presentations\\Robert demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
     },
     {
       "id": "1Mt4dy6x7ikVxuJqOSxnj-PQG5rfUHswI",
-      "status": "access_denied_confirmed_in_browser",
-      "source_presentations": [
-        "403 Demo.pptx",
-        "Robert demo.pptx"
-      ]
+      "urls": [
+        "http://drive.google.com/file/d/1Mt4dy6x7ikVxuJqOSxnj-PQG5rfUHswI/view"
+      ],
+      "sources": [
+        "403/Presentations/403/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/demo",
+        "docs\\ecen403\\Robert demo.pptx",
+        "docs\\ecen403\\presentations\\Demo.pptx",
+        "docs\\ecen403\\presentations\\Robert demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
+    },
+    {
+      "id": "1A7IbuCj9-5rrjkwpmZCjBXM1EGcgcHDF",
+      "urls": [
+        "http://drive.google.com/file/d/1A7IbuCj9-5rrjkwpmZCjBXM1EGcgcHDF/view"
+      ],
+      "sources": [
+        "403/Presentations/403/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/Demo.pptx",
+        "docs\\ecen403\\presentations\\Demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
+    },
+    {
+      "id": "1_sTXzHpIcYOSg4gufN0eMm6nnYUTG3jE",
+      "urls": [
+        "http://drive.google.com/file/d/1_sTXzHpIcYOSg4gufN0eMm6nnYUTG3jE/view"
+      ],
+      "sources": [
+        "403/Presentations/403/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/Demo.pptx",
+        "docs\\ecen403\\presentations\\Demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
+    },
+    {
+      "id": "1VN330V02I3IWp5CoyanSq16-RKC5juP_",
+      "urls": [
+        "http://drive.google.com/file/d/1VN330V02I3IWp5CoyanSq16-RKC5juP_/view"
+      ],
+      "sources": [
+        "403/Presentations/403/Demo.pptx",
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/Demo.pptx",
+        "docs\\ecen403\\presentations\\Demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
+    },
+    {
+      "id": "1en_CZFV2wKNIwhdepqENJoBfzXhh5p7_",
+      "urls": [
+        "http://drive.google.com/file/d/1en_CZFV2wKNIwhdepqENJoBfzXhh5p7_/view"
+      ],
+      "sources": [
+        "403/Subsystems/Robert - Matrix Converter and PCB Design/demo",
+        "docs\\ecen403\\Robert demo.pptx",
+        "docs\\ecen403\\presentations\\Robert demo.pptx"
+      ],
+      "status": "Access denied for taqih@tamu.edu; confirmed with authenticated Drive tools and signed-in browser."
     }
   ],
   "intentional_exclusions": [
@@ -24696,6 +24726,19 @@
   "verification": {
     "source_bytes": "All copied non-native files verified against Drive SHA-256 and MD5 when supplied. Native Office exports hashed after authenticated download.",
     "preexisting_files": "Preserved; only .gitattributes receives appended LFS rules.",
-    "remote_push": "Pending; see final import report."
+    "remote_push": "Verified at import commit ca1d4cd4706e87d2f1ba7e0b38d6c8392b9388f8 using an independent clone, fresh downloads of all 37 LFS objects, and SHA-256 checks."
+  },
+  "remote_verification": {
+    "commit": "ca1d4cd4706e87d2f1ba7e0b38d6c8392b9388f8",
+    "files_verified": 2460,
+    "checks": {
+      "regular_files": 2423,
+      "lfs_pointers": 37
+    },
+    "checksum_failures": [],
+    "lfs_download_failures": [],
+    "preexisting_changed_or_deleted": [],
+    "tracked_files": 2845,
+    "method": "Independent authenticated clone; fresh LFS downloads; SHA-256 verification against the Drive import manifest."
   }
 }

@@ -44,15 +44,16 @@
       "source": "403/Lab Measurements",
       "name": "Lab Measurements",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 10778,
-      "sha256": "060e01f677a4ef67e35076dd0077bdabcbf23a35dc7148a80912d090a3d103fa",
-      "md5": "c6fe3a820105a23b6cbeb53ffc2e428f",
+      "bytes": 10770,
+      "sha256": "daad91666a036ae1e7e91986f2d18904c98646830cd35ef68a3d39faca904c32",
+      "md5": "df21f71f839e3b5477febaa7ed2a921b",
       "is_new_drive_id": false,
       "modified_time": "2026-01-27T15:49:09.787Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/Lab Measurements__drive_1QJ9PAZHbIw5.xlsx",
       "preserved_existing_version": "docs/ecen403/Lab Measurements__drive_1QJ9PAZHbIw5.xlsx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "060e01f677a4ef67e35076dd0077bdabcbf23a35dc7148a80912d090a3d103fa"
     },
     {
       "drive_id": "1088DYHrKHzfRW0rKgwLYDeuI0Gb9vFKh",
@@ -72,14 +73,15 @@
       "source": "403/Budget Sheet",
       "name": "Budget Sheet",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 6542,
-      "sha256": "4fb2084d08ff2e645fb8a0a3b8447ec9576be83e014ff708d7bf7955f5a77017",
-      "md5": "a4abfc6521d9c4b51c19786665951b06",
+      "bytes": 6199,
+      "sha256": "a72bf61c2db4663884153c97c4c2658caeb7624d0b5f1ef76de4a1afef8f8af2",
+      "md5": "5ffcb1f745e5b18b06139ac962b37dbb",
       "is_new_drive_id": false,
       "modified_time": "2026-09-02T23:33:37.546Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/Budget Sheet.xlsx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "4fb2084d08ff2e645fb8a0a3b8447ec9576be83e014ff708d7bf7955f5a77017"
     },
     {
       "drive_id": "1fdEm1iAurjw5gxiVGViRPoAymYRkAnQN",
@@ -100,13 +102,14 @@
       "name": "ECEN 404 - Matrix 2 Status Updates",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 11078,
-      "sha256": "44a1159bb0a104430a21a6892e7dadad65cec6e81bbe1648341c1ca8967b9dca",
-      "md5": "dcbc060327574af727514ab1950ecaab",
+      "sha256": "c59472c6d8b70e979fbf1b79f64b75987db10f8ab40abdc3e840b461c757f064",
+      "md5": "f120da2529398c22f5865aaf347c58db",
       "is_new_drive_id": false,
       "modified_time": "2026-10-28T17:28:20.733Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen404/Status Updates.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "44a1159bb0a104430a21a6892e7dadad65cec6e81bbe1648341c1ca8967b9dca"
     },
     {
       "drive_id": "1dOxVd2owCnxVvkkncB9grDvFIXRxiPHu",
@@ -153,14 +156,15 @@
       "name": "Lab Objectives per week",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 102995,
-      "sha256": "7df6087590cce8f1627598717b514f8a39a3cb572f909fef52897560061b6ab7",
-      "md5": "3303c6bfc6d0b87ad6a42a31e326633c",
+      "sha256": "0881abe43220485cd5f9c624f0d64dec8c94f17c6aa6cb128d321a323a38b65e",
+      "md5": "284d1346b4827f0db45ad1d0e47b2bb3",
       "is_new_drive_id": false,
       "modified_time": "2026-01-20T05:22:12.990Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/Lab Objectives per week__drive_1shltoakdbSF.docx",
       "preserved_existing_version": "docs/ecen403/Lab Objectives per week__drive_1shltoakdbSF.docx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "7df6087590cce8f1627598717b514f8a39a3cb572f909fef52897560061b6ab7"
     },
     {
       "drive_id": "1AQWhjIgVB27MV3wWZZ-lbHincMADdzCm",
@@ -181,13 +185,14 @@
       "name": "reqs",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 7022,
-      "sha256": "c13d3259fc9c60354d6782802906997747eab217266174e3588f4c8aad040fea",
-      "md5": "4fff141faf6dffb582938d85e32038ba",
+      "sha256": "71229234c4bec5bff14102a447c8d027f4e5b589cdb0e8a80032acc84364167f",
+      "md5": "a89159fbc3248bf236602b009617c5b7",
       "is_new_drive_id": false,
       "modified_time": "2026-01-18T23:40:33.543Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/Requirements.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "c13d3259fc9c60354d6782802906997747eab217266174e3588f4c8aad040fea"
     },
     {
       "drive_id": "1zFYempLSSZEkszFSQwc6GZup3V7TI22s",
@@ -1325,15 +1330,16 @@
       "source": "404/BOMs/Combined Budget",
       "name": "Combined Budget",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 62770,
-      "sha256": "3530266ef54730b8b1ff2214bb7033f35152db3e6e74e53c1532111c8c7185cf",
-      "md5": "186b3cc50e8491e8abac529689129d0d",
+      "bytes": 62811,
+      "sha256": "d7107d2d1c1d6273368c4974b3f578b3249e76a9953fe00a8b4a64cb9ace8c84",
+      "md5": "d7487b40ac6d26e2b805e791b52cf9d8",
       "is_new_drive_id": false,
       "modified_time": "2026-10-09T17:30:47.288Z",
       "status": "already_present_unchanged_native_source",
       "destination": "hardware/bom/Combined Budget__drive_1aujnZ8Bct20.xlsx",
       "preserved_existing_version": "hardware/bom/Combined Budget__drive_1aujnZ8Bct20.xlsx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "3530266ef54730b8b1ff2214bb7033f35152db3e6e74e53c1532111c8c7185cf"
     },
     {
       "drive_id": "1e9pcVdOLSvP_WXETAp0PfApZFUriUx4O",
@@ -1497,13 +1503,14 @@
       "name": "Scooter Measurements",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 7452,
-      "sha256": "237b9ffa83b0640c6b74a2efc441895676f8aeca7f8f5c63d9cdac9c6321d3ae",
-      "md5": "3c1ff57a86b52e73e33ff8f5c0ed200f",
+      "sha256": "a44a5ba21dc49a3b960d8e65b6f2b257f9ec09709c1264f249bad8df3d4c246f",
+      "md5": "5dd7d8406124a51314242e3500d46fe0",
       "is_new_drive_id": false,
       "modified_time": "2026-12-04T17:01:23.679Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen404/Scooter Measurements.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "237b9ffa83b0640c6b74a2efc441895676f8aeca7f8f5c63d9cdac9c6321d3ae"
     },
     {
       "drive_id": "1oY5WuJvwj8txuz9IFbgQGSQG7X0XA2dtovG3dMXIkfs",
@@ -1511,13 +1518,14 @@
       "name": "Initial Meeting Notes",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 6779,
-      "sha256": "9f06ac083b21d6d214bc93f0a46884b98884a0bb7af4ead0379cecb6301bc7b7",
-      "md5": "2e0da8151b3195a124a0d824629f77dc",
+      "sha256": "135c8fb4a41b3eccb94ae518eaf53ebeb48a21821769bb73b2db14a286df065e",
+      "md5": "da6c19265dca19ae6db336355653ed75",
       "is_new_drive_id": false,
       "modified_time": "2026-01-13T16:01:16.843Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/references/Initial Meeting Notes.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "9f06ac083b21d6d214bc93f0a46884b98884a0bb7af4ead0379cecb6301bc7b7"
     },
     {
       "drive_id": "1dhPZ52Hz4UkJB7mj-tY7wRV50F-mD9vh",
@@ -1538,13 +1546,14 @@
       "name": "New Subsystem Assignments",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 7041,
-      "sha256": "e864dac1565bc55b5baeaf994767070883694e93a45d97b53901793b9880eeb6",
-      "md5": "c7a9bb0f862366ab21ef14d01c2ab668",
+      "sha256": "38f9ccf1954ee0c322baa46bb89e07eebf4967608c0a780b0c1a0d27717b1b20",
+      "md5": "6194e34fae56ceecbf76b0caff1a9cb7",
       "is_new_drive_id": false,
       "modified_time": "2026-02-03T17:36:35.845Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/Subsystem Assignments.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "e864dac1565bc55b5baeaf994767070883694e93a45d97b53901793b9880eeb6"
     },
     {
       "drive_id": "1GNRKaVYZT-UCYltXcp7_pRtXkyNdgLGLu0JkdcrtZME",
@@ -1552,13 +1561,14 @@
       "name": "OUTDATED - Subsystem Assignments",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 12462,
-      "sha256": "095a209362cdf146c95b0f12ce98e30ae8735e188cbbe8951cc257c07d14d016",
-      "md5": "c05ba1a4ae6a8acf85a41d948b8266ec",
+      "sha256": "6d5cee2b39a8fb0d6b1322c597baf543d7b63f71d48b5268bece4bee65852987",
+      "md5": "d9bf9fb2e31d2a898c8f41ec772c608b",
       "is_new_drive_id": false,
       "modified_time": "2026-02-03T14:51:57.018Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/OUTDATED - Subsystem Assignments.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "095a209362cdf146c95b0f12ce98e30ae8735e188cbbe8951cc257c07d14d016"
     },
     {
       "drive_id": "1QJ9c5X0LapCItMyiP_IL-FYgR5Tug0QL",
@@ -1670,13 +1680,14 @@
       "name": "App Subsytem",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 7076,
-      "sha256": "15c7f825fac4478812d66c172248b19adcebf9ce0ecb20d03bfe6203f7571439",
-      "md5": "41c86343191fbbe44f967214b63da0e0",
+      "sha256": "9a8bf4894bdb3cdeaf6e5a454c511901f8cdc44c5e635be1a41188f592f5b08b",
+      "md5": "d860e783b25b51063ee12e4ef3acb40f",
       "is_new_drive_id": false,
       "modified_time": "2026-01-25T19:58:26.991Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/App Notes/App Subsystem.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "15c7f825fac4478812d66c172248b19adcebf9ce0ecb20d03bfe6203f7571439"
     },
     {
       "drive_id": "1PJMyRRLrCo2mUDqU2KsuR6eRhS4cg9xo",
@@ -1710,13 +1721,14 @@
       "name": "Notes for Project",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 64641,
-      "sha256": "967cf7900106f65d9f7d2e8c4069806224d5aa7d1020d22f62d5fa2cc62d5c25",
-      "md5": "6e2a9d646829b71d13966610f95d76dc",
+      "sha256": "5452b2052f4226bc4f60ea63a22d1e039699700fccd972bf3e8882aad803608f",
+      "md5": "d11ef64394d60d8a3d08e9fbe363a971",
       "is_new_drive_id": false,
       "modified_time": "2026-01-21T07:00:00.146Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/App Notes/Notes for Project.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "967cf7900106f65d9f7d2e8c4069806224d5aa7d1020d22f62d5fa2cc62d5c25"
     },
     {
       "drive_id": "18NEyekq57ifzpGq59xvftZW9-PiZC_ohMfaYVoX4tV0",
@@ -1724,13 +1736,14 @@
       "name": "My Action Plan: App Development & Hardware Integration",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 9288,
-      "sha256": "5b62bd32bcb4a35e1867f2da65010030bdb48e51aa2185398ef13dae8d94f706",
-      "md5": "0848a848e73ed87d0a60bfc03c4e321d",
+      "sha256": "863d9edbafa1e0489f12b5cbbb6e4dfbfad8105cd51647f823a3b5e839e7f8ab",
+      "md5": "ccf0ffc8572a51e79f2b21c52fcff2d0",
       "is_new_drive_id": false,
       "modified_time": "2026-01-21T06:59:29.962Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/App Notes/My Action Plan - App Development and Hardware Integration.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "5b62bd32bcb4a35e1867f2da65010030bdb48e51aa2185398ef13dae8d94f706"
     },
     {
       "drive_id": "1R7o4EOgUbb_Gg0jwXVuenrLcaX0JdemL",
@@ -1764,28 +1777,30 @@
       "name": "PCB Notes",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 97106,
-      "sha256": "352efe679940989db696d7939c442dc42c720a98fc8f7bb872a8353fb972b670",
-      "md5": "3c4a67341509fed3c2088dc2a41988c3",
+      "sha256": "f93901807888b0eb56913084f391885eaf3b326bf03926ce14423592b1ca2f89",
+      "md5": "20efa5175917162f77332217e456071e",
       "is_new_drive_id": false,
       "modified_time": "2026-02-18T14:55:16.525Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/PCB Notes.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "352efe679940989db696d7939c442dc42c720a98fc8f7bb872a8353fb972b670"
     },
     {
       "drive_id": "1wCi5Ljylt8qudH49lDOTk_IuWyto6HtJuzOSI1BWVKU",
       "source": "403/Subsystems/Robert - Matrix Converter and PCB Design/demo",
       "name": "demo",
       "mime_type": "application/vnd.google-apps.presentation",
-      "bytes": 1723562,
-      "sha256": "ccaa484607ee766ee4b95be790a44e33bb0d9f0564ac7f10493ea220e68b6ca9",
-      "md5": "dc1564d6551ed186ea5e0cfd90fed803",
+      "bytes": 1723563,
+      "sha256": "e5a605020171d115a314fc90c2e99abe1d444d63287be930eee41c66774ec516",
+      "md5": "9328acdca5c2e7a7f41c44f5f29a12fa",
       "is_new_drive_id": false,
       "modified_time": "2026-04-14T00:34:32.040Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/Robert demo.pptx",
       "preserved_existing_version": "docs/ecen403/Robert demo.pptx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "ccaa484607ee766ee4b95be790a44e33bb0d9f0564ac7f10493ea220e68b6ca9"
     },
     {
       "drive_id": "1O6HM5r7ntPowOC4Cugyo2qKwoSor7ipx",
@@ -1806,13 +1821,14 @@
       "name": "Reqs",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 6705,
-      "sha256": "077191b70d7bd7dff3a6190b668263717eaf3f7946182ffdac6ceeb014f3a48d",
-      "md5": "76baf891d2c357f365e0ef9de059dc5d",
+      "sha256": "b27b2ec70e45e68ff16baf00e00eba5b238d034fdb500a6b521cf0301bb2e4c1",
+      "md5": "ac2d85fbb42eac926fbe0905dc9b0724",
       "is_new_drive_id": false,
       "modified_time": "2026-02-13T02:01:37.991Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/Matrix Subsystem Requirements.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "077191b70d7bd7dff3a6190b668263717eaf3f7946182ffdac6ceeb014f3a48d"
     },
     {
       "drive_id": "1tBOAvSLN2HMAEKPKFkFn_8Y2u1ke8db6",
@@ -1832,14 +1848,15 @@
       "source": "403/Subsystems/Robert - Matrix Converter and PCB Design/List of Components",
       "name": "List of Components",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 9938,
-      "sha256": "c405b675883bd1659ce182e01844f638d5c227cc51b84b452a50cadf2b6550ae",
-      "md5": "91d6d3df2020efb92cec8a7bc255179f",
+      "bytes": 9548,
+      "sha256": "c0b31052ba075e848507ea027c811b3f7edf82b7445ccb0b44e3679027e2f512",
+      "md5": "b7899578bbaa0fdcb1254ed115f71176",
       "is_new_drive_id": false,
       "modified_time": "2026-03-17T23:53:08.240Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/List of Components.xlsx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "c405b675883bd1659ce182e01844f638d5c227cc51b84b452a50cadf2b6550ae"
     },
     {
       "drive_id": "1DLn5BDZe3wYPKX9aNDLQQyodL9Ad7vr2",
@@ -1950,30 +1967,32 @@
       "source": "403/Presentations/Execution/Validation Plans/Copy of Execution/Validation Plan",
       "name": "Copy of Execution/Validation Plan",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 13540,
-      "sha256": "c8b4ff182e1ce90f8714d4b5e5f2e09d8be425e9c2c21cbab5b832e39fc4ae5e",
-      "md5": "b8647e592d9d535e92118aca5fb50491",
+      "bytes": 13562,
+      "sha256": "ffcf11b1c539497d0f11f944422fe586b3ca458cbaf552f9ade9db0382ed3c64",
+      "md5": "795e81b66da6afdf2176d57c2932f933",
       "is_new_drive_id": false,
       "modified_time": "2026-12-03T20:30:48.930Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/validation/Copy of Execution-Validation Plan__drive_1s58cBLO06q5.xlsx",
       "preserved_existing_version": "docs/ecen403/validation/Copy of Execution-Validation Plan__drive_1s58cBLO06q5.xlsx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "c8b4ff182e1ce90f8714d4b5e5f2e09d8be425e9c2c21cbab5b832e39fc4ae5e"
     },
     {
       "drive_id": "1KuayTZwmNtYzCj-74QhGXUL_FQXSV7gIxzkXf2vJdbM",
       "source": "403/Presentations/Execution/Validation Plans/Rickys Execution/Validation Plan",
       "name": "Rickys Execution/Validation Plan",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 10403,
-      "sha256": "312ec87eec2e34448288cf14714f3028b0ca813ef9cdc9f6b74d288f12c2ea6e",
-      "md5": "1c8d4516cc136045d1c76d430bf47a48",
+      "bytes": 10401,
+      "sha256": "42a8ee252b47613b95e73902d10d54a2c341e265a379ec30eee1864939ed097e",
+      "md5": "df437ea1083a6f02f18749f26258d2cf",
       "is_new_drive_id": false,
       "modified_time": "2026-10-14T20:54:43.500Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/validation/Rickys Execution-Validation Plan__drive_1KuayTZwmNtY.xlsx",
       "preserved_existing_version": "docs/ecen403/validation/Rickys Execution-Validation Plan__drive_1KuayTZwmNtY.xlsx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "312ec87eec2e34448288cf14714f3028b0ca813ef9cdc9f6b74d288f12c2ea6e"
     },
     {
       "drive_id": "1vcT96tp9vrCC07LbYmbTX4XQp6tA6PJw",
@@ -2046,15 +2065,16 @@
       "source": "403/Presentations/Execution/Validation Plans/Execution/Validation Plan",
       "name": "Execution/Validation Plan",
       "mime_type": "application/vnd.google-apps.spreadsheet",
-      "bytes": 10247,
-      "sha256": "e3a122a86d34fa07540df39fb0734ee39b0c2db05de152ab1f3439ef49c3320e",
-      "md5": "88656a5563e6cf99acc82e290601de94",
+      "bytes": 10252,
+      "sha256": "9ae296082983f35c4a3016cd59c85e78ebebad2cbfc5c5918645ffdd1e264b51",
+      "md5": "b475ac81338f33080fef73257334d0bb",
       "is_new_drive_id": false,
       "modified_time": "2026-09-16T19:16:28.826Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen403/validation/Execution-Validation Plan__drive_1jr6SLbT3VG4.xlsx",
       "preserved_existing_version": "docs/ecen403/validation/Execution-Validation Plan__drive_1jr6SLbT3VG4.xlsx",
-      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization."
+      "comparison": "Same Drive file ID and unchanged source modification timestamp; differences are export serialization.",
+      "downloaded_export_sha256": "e3a122a86d34fa07540df39fb0734ee39b0c2db05de152ab1f3439ef49c3320e"
     },
     {
       "drive_id": "14BonnCvKPZ4rYCC66MA_D283-1G6d7Or",
@@ -39209,15 +39229,16 @@
       "source": "404/Presentations/Demo Presentations/PPTX Files/Mobile App & Communications \u00e2\u20ac\u201d Demo ",
       "name": "Mobile App & Communications \u00e2\u20ac\u201d Demo ",
       "mime_type": "application/vnd.google-apps.presentation",
-      "bytes": 17937993,
-      "sha256": "317355beab0658ab0ba0d6602533edbd2a0d3e27dd0a8fcdec12c04b199c2b53",
-      "md5": "fcc30bda603fd742ac58003ea44d129f",
+      "bytes": 17937982,
+      "sha256": "30380fbbaf3eaf8282bc7cc7a80ceca2bdf1ea9b5edd62dc361611455c8a5fe3",
+      "md5": "1dff3fda58ee8cc866925d064d9beae5",
       "is_new_drive_id": false,
       "modified_time": "2026-12-04T16:50:28.024Z",
       "status": "already_present_unchanged_native_source",
       "destination": "docs/ecen404/presentations/Mobile App & Communications \u2014 Demo.pptx",
       "preserved_existing_version": "docs/ecen404/presentations/Mobile App & Communications \u2014 Demo.pptx",
-      "comparison": "Presentation XML, resolved media relationships, media bytes and layout match after normalizing export resource numbering and table-style identifiers."
+      "comparison": "Presentation XML, resolved media relationships, media bytes and layout match after normalizing export resource numbering and table-style identifiers.",
+      "downloaded_export_sha256": "317355beab0658ab0ba0d6602533edbd2a0d3e27dd0a8fcdec12c04b199c2b53"
     },
     {
       "drive_id": "1CVr9-TIS4hiSVgYEvkpvfNZzwXYH0szhuiSJNP4m5o8",
@@ -39225,13 +39246,27 @@
       "name": "Graded Comments from ConOps",
       "mime_type": "application/vnd.google-apps.document",
       "bytes": 114457,
-      "sha256": "d87d13a814d9c44f0f07080a8b8d383c7f96bb43070eacac8f226f71dbd0771c",
-      "md5": "a47e21429c552be0eea2f8ea19644764",
+      "sha256": "aa2aa4d93bb77d8278335cbb6cf1eb2d4286e618c23ab719178dd18912991d81",
+      "md5": "8ba69c946f570786c97440afe51ab2a3",
       "is_new_drive_id": false,
       "modified_time": "2026-02-08T04:44:23.167Z",
       "status": "already_present_equivalent_office_package",
       "destination": "docs/ecen403/Graded Comments from ConOps.docx",
-      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored."
+      "comparison": "Identical ZIP member names and bytes; ZIP compression metadata ignored.",
+      "downloaded_export_sha256": "d87d13a814d9c44f0f07080a8b8d383c7f96bb43070eacac8f226f71dbd0771c"
     }
-  ]
+  ],
+  "verification": {
+    "commit": "948e02e84c156f00ca99f020ce24016b6ff45aaf",
+    "new_files_verified": 160,
+    "regular_files_verified": 159,
+    "new_lfs_objects_freshly_downloaded": 1,
+    "checksum_failures": [],
+    "preexisting_modified_or_deleted": [],
+    "tracked_files": 3006,
+    "six_restricted_videos": "Still intentionally skipped per user instruction",
+    "method": "Independent repository fetch, fresh download of the new LFS object, and SHA-256 verification of all additions."
+  },
+  "completion_status": "Important additions uploaded and independently verified. Six restricted videos remain skipped by user. Existing directory organization preserved.",
+  "media_result": "All photos visible in this Drive scan were already present by checksum. Added IMG_7217.MOV (726,019,499 bytes) with LFS."
 }

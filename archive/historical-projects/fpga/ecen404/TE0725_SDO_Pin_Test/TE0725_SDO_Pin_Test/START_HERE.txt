@@ -1,0 +1,61 @@
+TE0725 SDO input test - carrier J2_FPGA1 pin 8 / module J2 pin 8
+
+SOURCE PACKAGE: build in Vivado using step 2; no prebuilt .bit is included.
+See VALIDATION.txt for checks completed and environment limitations.
+
+Purpose: distinguish an FPGA input/connection problem from an ADC output problem.
+This is a diagnostic, not a repair or ADC conversion program.
+It holds CS_N HIGH and SCLK LOW, disables all gate outputs, and displays the
+synchronized SDO input in Vivado. The TE0725 green D2 LED also follows SDO:
+LOW=OFF, HIGH=ON. An unbiased/floating input is not a valid test result.
+
+Requirements: powered carrier and TE0725, XMOD connected, one 10-kilohm resistor,
+insulated test leads, and preferably a meter or scope for the physical pin voltage.
+Only the carrier's 3.3 V and GND are used for this test, never its 12 V input.
+No soldering, trace cutting, ADC removal, or persistent flash programming required.
+
+1. Extract this folder as C:\FPGA\TE0725_SDO_Pin_Test.
+2. In Vivado's Tcl Console, close any open project and build this project:
+   if {[current_project -quiet] ne ""} {close_project}
+   source {C:/FPGA/TE0725_SDO_Pin_Test/scripts/build_bitstream.tcl}
+   Wait for TE0725_SDO_PIN_TEST_BUILD_PASS. Stop if the build reports an error.
+3. With the carrier powered and XMOD attached, program only FPGA SRAM:
+   source {C:/FPGA/TE0725_SDO_Pin_Test/scripts/program_ram.tcl}
+4. Confirm CS_N at J2_FPGA1 pin 9 is steady about 3.3 V and SCLK at pin 7 is
+   steady about 0 V; there should be no ADC clock bursts in this test image.
+5. Turn off carrier power and disconnect XMOD USB before fitting test wires.
+6. Connect the 10-kohm resistor between carrier J2_FPGA1 pin 8 (SDO) and pin 2
+   (GND), using the accessible header solder pads/pins; do not short SDO directly.
+7. Restore carrier power/XMOD and rerun program_ram.tcl, because the RAM test
+   is lost on power-off; with startup flash erased, no user design boots by itself.
+8. Measure pin 8 relative to GND; it should be near 0 V, then run:
+   source {C:/FPGA/TE0725_SDO_Pin_Test/scripts/read_pin.tcl}
+   Expected: SDO_PIN_RESULT: LOW, sdo_level=0, and green D2 OFF.
+9. Turn off carrier power and disconnect XMOD USB before changing the resistor.
+10. Keep one end of the 10-kohm resistor on pin 8 and move its other end from
+    pin 2 (GND) to pin 6 (carrier 3.3 V); use ONE resistor connection at a time.
+11. Restore power/XMOD, rerun program_ram.tcl, and confirm pin 8 is near 3.3 V.
+12. Run read_pin.tcl again; expected: SDO_PIN_RESULT: HIGH, sdo_level=1, D2 ON.
+13. Power off/disconnect USB, remove the resistor/test wires, then restore power.
+14. Restore the original ADC test in FPGA SRAM with:
+    source {C:/FPGA/TE0725_ADC_Test/scripts/program_ram.tcl}
+    This assumes the original ADC folder still contains its matching .bit/.ltx.
+
+Results and next action
+- Physical pin changes LOW/HIGH and Vivado follows both: header-to-FPGA input
+  path works for static logic levels; this does not yet validate SPI at speed.
+  Continue on the ADC side: verify power/control signals at the IC connections
+  and SDO output behavior with the resistor removed and original code restored.
+- Physical pin changes correctly but Vivado does not: investigate input path,
+  connector/contact, wrong measurement pin, matching image/probes, or FPGA input.
+- Physical pin cannot be pulled near both rails with CS_N HIGH: investigate
+  loading/shorts or an ADC that is still driving; this is not proof of bad RTL.
+- If static input tests pass and actual ADC supply, control, and analog input
+  at the IC are verified, but the ADC still never drives valid data, replacing
+  the ADS7042 becomes a reasonable next repair; do not infer this from the LED alone.
+
+Why CS_N is HIGH
+TI ADS7042 section 10.3.4 specifies SDO is tri-stated when CS is HIGH.
+https://www.ti.com/lit/ds/symlink/ads7042.pdf
+Header and LED connections were checked against the exact module schematic:
+https://www.trenz-electronic.de/trenzdownloads/Trenz_Electronic/Modules_and_Module_Carriers/3.5x7.3/TE0725/REV04/Documents/SCH-TE0725-04-72I-1-B.PDF

@@ -1,0 +1,2 @@
+INPUT_GUARD_SIM_PASS: startup rejection, eight-half qualification, range/frequency/amplitude/frame/stale faults, no auto retry (11 checks)
+../../outputs/TE0725_AutoStart_500ns/sim/input_guard_tb.sv:57: $finish called at 179156000 (1ps)

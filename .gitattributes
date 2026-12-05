@@ -1,13 +1,13 @@
 # Preserve archive bytes and supplied checksum manifests across Windows checkouts.
 firmware/fpga/** -text
-hardware/capstone/project-settings/*.kicad_pro -text
+hardware/fpga-carrier/project-settings/*.kicad_pro -text
 
 # Original Drive videos and files of at least 50 MiB.
-"/docs/ecen403/presentations/403 Status Update Presentation - Matrix2.pptx" filter=lfs diff=lfs merge=lfs -text
-"/docs/ecen404/presentations/6 - Final Presentation (404).pptx" filter=lfs diff=lfs merge=lfs -text
-"/docs/ecen404/presentations/Matrix 2 - Motor Controller and Integration Board.pptx" filter=lfs diff=lfs merge=lfs -text
-"/docs/ecen404/presentations/RickyDemo.pptx" filter=lfs diff=lfs merge=lfs -text
-"/docs/ecen404/presentations/RobertDemo.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/presentations/ecen403/403 Status Update Presentation - Matrix2.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/presentations/ecen404/6 - Final Presentation (404).pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/presentations/ecen404/Matrix 2 - Motor Controller and Integration Board.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/presentations/ecen404/RickyDemo.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/presentations/ecen404/RobertDemo.pptx" filter=lfs diff=lfs merge=lfs -text
 "/media/showcase/Matrix 2 - Integrated Electric Scooter Charger.mp4" filter=lfs diff=lfs merge=lfs -text
 "/media/showcase/Ricky's Showcase.mp4" filter=lfs diff=lfs merge=lfs -text
 "/media/showcase/Robert showcase.mp4" filter=lfs diff=lfs merge=lfs -text
@@ -43,3 +43,11 @@ hardware/capstone/project-settings/*.kicad_pro -text
 
 # Additional Drive project video from the recursive rescan.
 "/media/videos/IMG_7217.MOV" filter=lfs diff=lfs merge=lfs -text
+
+# Preserve imported project and archive bytes after subsystem moves.
+archive/historical-projects/fpga/** -text
+archive/older-revisions/** -text
+hardware/integration/** -text
+hardware/motor-controller/** -text
+firmware/stm32/** -text
+firmware/esp32/motor-integration/** -text

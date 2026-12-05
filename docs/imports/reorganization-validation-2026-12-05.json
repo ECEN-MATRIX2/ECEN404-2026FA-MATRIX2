@@ -1,0 +1,125 @@
+{
+  "baseline_commit": "1a93692691f5766c6b9ab8ad3914967e53827096",
+  "original_files": 3070,
+  "original_blobs_preserved": 3063,
+  "missing_original_files": [],
+  "intentional_navigation_or_checker_edits": [
+    {
+      "source": ".gitattributes",
+      "destination": ".gitattributes"
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md"
+    },
+    {
+      "source": "abhay/firmware/run_checks.py",
+      "destination": "firmware/run_checks.py"
+    },
+    {
+      "source": "docs/capstone/README.md",
+      "destination": "docs/imports/capstone/README.md"
+    },
+    {
+      "source": "firmware/fpga/README.md",
+      "destination": "firmware/fpga/README.md"
+    },
+    {
+      "source": "hardware/capstone/project-settings/README.md",
+      "destination": "hardware/fpga-carrier/project-settings/README.md"
+    },
+    {
+      "source": "hardware/fpga/README.md",
+      "destination": "hardware/fpga-carrier/README.md"
+    }
+  ],
+  "software_tree_unchanged": "3ce40fb5ade2b4d727bd73121609d9c96476985b",
+  "fpga_projects": 14,
+  "copied_project_files": 461,
+  "navigation_links_checked": 150,
+  "broken_navigation_links": [],
+  "tcl_files_syntax_checked": 98,
+  "copied_source_changes": [],
+  "tracked_files": 3578,
+  "project_checks": [
+    {
+      "check": "gui-v4_3",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "gui-v4_15",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-motor",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-motor",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-integration",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-communications",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-communications",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-communications-v2",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-communications-v2",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-matrix-403",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-matrix-403",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "schematic-matrix-404",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "check": "pcb-matrix-404",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "gui_tests": {
+    "STM32_v4_3": 8,
+    "STM32_v4_15": 15
+  },
+  "limitations": [
+    "Vivado, PlatformIO and a native C++ compiler were not installed; full firmware/FPGA compilation was not run.",
+    "Tcl completeness checks do not execute Vivado or establish timing closure or hardware qualification."
+  ],
+  "scope": "Project relocation, navigation and cache separation only. Software unchanged. Runtime firmware, RTL, pin constraints, PCB designs and supplied release bytes unchanged; the shared offline checker has updated paths."
+}

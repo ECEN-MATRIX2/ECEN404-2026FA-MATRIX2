@@ -1,0 +1,10 @@
+Byte-identical to original: rtl/arty_clock.v
+Byte-identical to original: rtl/arty_xadc.v
+Byte-identical to original: rtl/arty_z7_top.v
+Byte-identical to original: constraints/arty_z7_20.xdc
+Byte-identical to original: sim/arty_analog.txt
+Only functional RTL change: two step-delay defaults 10 -> 50
+100 MHz / 1000 = 100 kHz; 50 clocks = 500 ns
+2.5 us request intervals exceed 2.02 us parameter guard
+Vivado source parsing and static elaboration completed
+Full simulation and bitstream generation blocked by local tool errors

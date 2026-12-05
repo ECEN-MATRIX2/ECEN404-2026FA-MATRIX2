@@ -1,0 +1,10 @@
+{
+  "original_samples": "0010001011100110",
+  "samples_60ns_later": "0010001011100100",
+  "data_code": 2233,
+  "original_bad_edges": [
+    15
+  ],
+  "late_bad_edges": [],
+  "evidence": "One real captured frame; fresh hardware validation required."
+}

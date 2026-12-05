@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Oct 22 14:41:25 2026
+# Process ID         : 22196
+# Current directory  : C:/Users/mrric/Documents/Codex/2026-09-12/oka/work/te0725_led
+# Command line       : vivado.exe -mode batch -source build_check.tcl -log build.log -journal build.jou
+# Log file           : C:/Users/mrric/Documents/Codex/2026-09-12/oka/work/te0725_led/build.log
+# Journal file       : C:/Users/mrric/Documents/Codex/2026-09-12/oka/work/te0725_led\build.jou
+# Running On         : RG
+# Platform           : 
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 20525 MB
+#-----------------------------------------------------------
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-354] Could not open 'C' for writing.
+source build_check.tcl
+# set te_root [file normalize {../../outputs/TE0725_LED_Blink}]
+# source [file join $te_root scripts tclstore_paths.tcl]
+## if {[info exists ::env(XILINX_VIVADO)]} {
+##     set te_store [file join $::env(XILINX_VIVADO) data XilinxTclStore]
+##     foreach te_dir [glob -nocomplain -type d [file join $te_store support *] [file join $te_store tclapp * *]] {
+##         if {[lsearch -exact $::auto_path $te_dir] < 0} {lappend ::auto_path $te_dir}
+##     }
+## }
+# read_verilog [file join $te_root rtl te0725_led_blink.v]
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-39] 'tclapp::load_apps' failed due to earlier errors.
+read_verilog: Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 543.652 ; gain = 222.148
+ERROR: [Common 17-69] Command failed: ERROR: [Common 17-39] 'tclapp::load_apps' failed due to earlier errors.
+
+INFO: [Common 17-206] Exiting Vivado at Thu Oct 22 14:41:41 2026...

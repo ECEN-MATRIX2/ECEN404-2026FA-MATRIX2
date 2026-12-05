@@ -1,0 +1,9 @@
+# Recreated by the project scripts. Historical copies are preserved in archive/.
+build/
+build_xsim/
+sim_work/
+xsim.dir/
+.Xil/
+__pycache__/
+*.pyc
+*.jou

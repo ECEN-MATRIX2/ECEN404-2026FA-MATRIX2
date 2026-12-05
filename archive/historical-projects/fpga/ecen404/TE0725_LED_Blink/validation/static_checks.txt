@@ -1,0 +1,6 @@
+PASS: divider is 200,000,000 cycles at 100 MHz = 2 seconds per state.
+PASS: divider width is 28 bits and accommodates terminal count 199,999,999.
+PASS: only clock P17 and LED M16 are top-level I/O constraints.
+PASS: LED initializes OFF and testbench checks the hardware divider default.
+PASS: no stale bitstream or flash image is packaged.
+PASS: Tcl/XDC scripts have complete Tcl syntax (balanced commands); Vivado APIs not executed by this check.

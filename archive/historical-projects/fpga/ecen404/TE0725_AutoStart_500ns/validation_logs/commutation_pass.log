@@ -1,0 +1,2 @@
+PASS: all four sequences, 500 ns steps, polarity latch, pending target (805 checks)
+../../outputs/TE0725_AutoStart_500ns/sim/commutation_cell_tb.sv:47: $finish called at 12456000 (1ps)

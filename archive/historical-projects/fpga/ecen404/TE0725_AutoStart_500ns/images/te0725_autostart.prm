@@ -1,0 +1,11 @@
+===================================
+Configuration Memory information
+===================================
+File Format        MCS
+Interface          SPIX1
+Size               32M
+Start Address      0x00000000
+End Address        0x01FFFFFF
+
+Addr1         Addr2         Date                    File(s)
+0x00000000    0x0012895B    Nov  9 18:03:51 2026    C:/FPGA/TE0725_AutoStart_500ns/images/te0725_top.bit

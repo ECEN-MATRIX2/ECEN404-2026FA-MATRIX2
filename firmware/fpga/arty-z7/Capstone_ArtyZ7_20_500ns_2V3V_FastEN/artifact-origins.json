@@ -1,0 +1,38 @@
+{
+  "source_commit": "1a93692691f5766c6b9ab8ad3914967e53827096",
+  "validation": "Supplied artifacts only; no hardware qualification is added by reorganization.",
+  "files": [
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top.bit",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top.bit"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_bus_skew_routed.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_bus_skew_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_drc_opted.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_drc_opted.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_drc_routed.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_methodology_drc_routed.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_methodology_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_power_routed.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_power_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_routed.dcp",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_routed.dcp"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/impl_1/arty_z7_top_timing_summary_routed.rpx",
+      "destination": "firmware/fpga/arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/prebuilt/imported-build/arty_z7_top_timing_summary_routed.rpx"
+    }
+  ]
+}

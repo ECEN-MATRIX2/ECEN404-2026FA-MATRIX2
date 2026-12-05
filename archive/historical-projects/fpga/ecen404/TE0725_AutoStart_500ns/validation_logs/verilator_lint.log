@@ -1,0 +1,77 @@
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:62:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                               : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+   62 |             delay_counter <= 8'd0;
+      |                           ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:75:35: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                               : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+   75 |                     delay_counter <= 8'd0;
+      |                                   ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:94:39: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                               : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+   94 |                         delay_counter <= 8'd0;
+      |                                       ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:111:39: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+  111 |                         delay_counter <= 8'd0;
+      |                                       ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:128:39: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+  128 |                         delay_counter <= 8'd0;
+      |                                       ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\commutation_cell.v:146:39: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's CONST '8'h0' generates 8 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl.right_leg'
+  146 |                         delay_counter <= 8'd0;
+      |                                       ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:19:24: Operator GT expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   19 |     wire above=adc_raw > MID_CODE+HYST;
+      |                        ^
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:20:24: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   20 |     wire below=adc_raw < MID_CODE-HYST;
+      |                        ^
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:21:26: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   21 |     wire in_range=adc_raw>=MIN_CODE && adc_raw<=MAX_CODE;
+      |                          ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:21:47: Operator LTE expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   21 |     wire in_range=adc_raw>=MIN_CODE && adc_raw<=MAX_CODE;
+      |                                               ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:25:38: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'high_code' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   25 |     wire amplitude_ok=pol ? high_code>=HIGH_PEAK : low_code<=LOW_PEAK;
+      |                                      ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:25:60: Operator LTE expects 32 bits on the LHS, but LHS's VARREF 'low_code' generates 12 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   25 |     wire amplitude_ok=pol ? high_code>=HIGH_PEAK : low_code<=LOW_PEAK;
+      |                                                            ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:66:51: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'good_halves' generates 4 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   66 |                                     if(good_halves<GOOD_HALVES) good_halves<=good_halves+1'b1;
+      |                                                   ^
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\input_guard.v:67:51: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'good_halves' generates 4 bits.
+                                                                                                                          : ... note: In instance 'te0725_auto_core.guard'
+   67 |                                     if(good_halves>=GOOD_HALVES-1) ready<=1;
+      |                                                   ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\dab_mc_controller.v:34:36: Operator GT expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl'
+   34 |     wire sample_positive = adc_raw > ADC_ZERO_CODE + ADC_HYSTERESIS;
+      |                                    ^
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\dab_mc_controller.v:35:36: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl'
+   35 |     wire sample_negative = adc_raw < ADC_ZERO_CODE - ADC_HYSTERESIS;
+      |                                    ^
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\dab_mc_controller.v:36:36: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl'
+   36 |     wire sample_in_range = adc_raw >= ADC_MIN_CODE && adc_raw <= ADC_MAX_CODE;
+      |                                    ^~
+%Warning-WIDTHEXPAND: C:\Users\mrric\Documents\Codex\2026-09-12\oka\outputs\TE0725_AutoStart_500ns\rtl\dab_mc_controller.v:36:63: Operator LTE expects 32 bits on the LHS, but LHS's VARREF 'adc_raw' generates 12 bits.
+                                                                                                                                : ... note: In instance 'te0725_auto_core.ctrl'
+   36 |     wire sample_in_range = adc_raw >= ADC_MIN_CODE && adc_raw <= ADC_MAX_CODE;
+      |                                                               ^~
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-161-g0872abe09 (mod)
+- Verilator: Built from 0.268 MB sources in 15 modules, into 0.130 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.053 s (elab=0.004, cvt=0.012, bld=0.000); cpu 0.000 s on 1 threads; allocated 16.781 MB

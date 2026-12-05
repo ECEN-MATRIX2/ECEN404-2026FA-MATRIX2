@@ -1,0 +1,15 @@
+# Local development output; existing archival snapshots remain tracked.
+**/.pio/
+**/.pio_home/
+**/__pycache__/
+*.pyc
+*.kicad_prl
+*.lck
+**/*-backups/
+**/fp-info-cache
+/firmware/fpga/arty-z7/**/build/
+/firmware/fpga/arty-z7/**/build_xsim/
+/firmware/fpga/te0725/**/build/
+/firmware/fpga/te0725/**/build_xsim/
+/firmware/fpga/arty-z7/**/sim_work/
+/firmware/fpga/te0725/**/sim_work/

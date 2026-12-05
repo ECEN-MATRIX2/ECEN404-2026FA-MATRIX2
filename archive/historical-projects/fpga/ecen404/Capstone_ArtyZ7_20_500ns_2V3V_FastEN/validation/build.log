@@ -1,0 +1,70 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Oct 27 13:47:00 2026
+# Process ID         : 20308
+# Current directory  : C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN
+# Command line       : vivado.exe -mode batch -source scripts\build_bitstream.tcl -log validation\build.log -journal validation\build.jou
+# Log file           : C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/validation/build.log
+# Journal file       : C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN\validation\build.jou
+# Running On         : RG
+# Platform           : 
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 15278 MB
+#-----------------------------------------------------------
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-354] Could not open 'C' for writing.
+source {scripts\build_bitstream.tcl}
+# set root [file dirname [file dirname [file join [pwd] [info script]]]]
+# if {[current_project -quiet] eq ""} {source [file join $root scripts create_project.tcl]}
+## set root [file dirname [file dirname [file join [pwd] [info script]]]]
+## source [file join $root scripts tclstore_paths.tcl]
+### if {[info exists ::env(XILINX_VIVADO)]} {
+###     set store [file join $::env(XILINX_VIVADO) data XilinxTclStore]
+###     foreach d [glob -nocomplain -type d [file join $store support *] [file join $store tclapp * *]] {
+###         if {[lsearch -exact $::auto_path $d]<0} {lappend ::auto_path $d}
+###     }
+### }
+## if {[current_project -quiet] ne ""} {error "Close the current project first."}
+## set part xc7z020clg400-1
+## if {![llength [get_parts -quiet $part]]} {error "Install Zynq-7000 support for $part."}
+## set xpr [file join $root build arty_2v3v_fasten.xpr]
+## if {[file exists $xpr]} {
+##     open_project $xpr
+## } else {
+##     create_project arty_2v3v_fasten [file join $root build] -part $part
+##     set_property target_language Verilog [current_project]
+##     add_files [glob [file join $root rtl *.v]]
+##     set_property top arty_z7_top [get_filesets sources_1]
+##     add_files -fileset constrs_1 [glob [file join $root constraints *.xdc]]
+##     add_files -fileset sim_1 [glob [file join $root sim *.sv]]
+##     add_files -fileset sim_1 [file join $root sim arty_analog.txt]
+##     set_property top arty_z7_tb [get_filesets sim_1]
+##     set_property xsim.simulate.runtime 0ns [get_filesets sim_1]
+##     update_compile_order -fileset sources_1
+##     update_compile_order -fileset sim_1
+## }
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build'
+ERROR: [Common 17-354] Could not open 'C' for writing.
+ERROR: [Common 17-39] 'tclapp::load_apps' failed due to earlier errors.
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 540.746 ; gain = 214.582
+ERROR: [Common 17-69] Command failed: ERROR: [Common 17-39] 'tclapp::load_apps' failed due to earlier errors.
+
+
+    while executing
+"source [file join $root scripts create_project.tcl]"
+    invoked from within
+"if {[current_project -quiet] eq ""} {source [file join $root scripts create_project.tcl]}"
+    (file "scripts\build_bitstream.tcl" line 2)
+INFO: [Common 17-206] Exiting Vivado at Tue Oct 27 13:47:11 2026...

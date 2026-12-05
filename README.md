@@ -1,26 +1,35 @@
-# ECEN 403/404 Matrix 2 Electric Scooter
+# MATRIX2: matrix converter and electric scooter project
 
-Shared repository for the Matrix 2 ECEN 403/404 senior design project.
+Start with the subsystem guides below. Each project keeps its own source, libraries, build scripts and validation notes.
 
-## Repository structure
+| Area | Start here |
+| --- | --- |
+| Hardware and PCB projects | [Hardware guide](hardware/README.md) |
+| Firmware, including STM32 v4.15 and v4.3 | [Firmware guide](firmware/README.md) |
+| FPGA projects: Arty Z7 and TE0725 | [FPGA variant index](firmware/fpga/README.md) |
+| Mobile app | [App source](software/mobile-app/scooter-app/) — app updates belong under `software/` |
+| Combined BOM and budgets | [Purchasing files](hardware/bom/) |
+| Reports, presentations and validation | [Document guide](docs/README.md) |
+| Photos, videos and showcase | [Media guide](media/README.md) |
+| Original FPGA imports and earlier records | [Archive guide](archive/README.md) |
 
 ```text
-firmware/
-  comms/esp32/ESP32_MATRIX2_minimal_reader/  ESP32 comms board firmware
-  motor/stm32/                             STM32 motor controller firmware (placeholder)
-software/
-  mobile-app/scooter-app/                   Mobile application
-hardware/
-  fpga/                                    FPGA PCB files (placeholder)
-  motor/                                   Motor controller PCB files (placeholder)
-  comms/                                   Comms board KiCad project
-  matrix/                                  Matrix converter hardware and design files
+hardware/     PCB designs, integration boards and purchasing
+firmware/     fpga/, stm32/, esp32/ and offline checks
+software/     mobile app (unchanged by the reorganization)
+docs/         reports/, presentations/, validation/, references/, imports/
+media/        photos/, videos/, showcase/
+archive/      complete historical projects and older import records
 ```
 
-The matrix hardware folder includes the existing ECEN 403 and 404 schematics and layouts, simulations, and transformer design documents.
+## Choosing a baseline
 
-Run mobile app commands from `software/mobile-app/scooter-app`.
+The STM32 [v4.15 bench revision](firmware/stm32/NIU_Throttle_Comms_v4_15/) and [v4.3 paired baseline](firmware/stm32/NIU_Throttle_Comms_v4_3/) are both retained. Read the selected version's contract and validation notes. The team communications ESP32 and motor-integration ESP32 are distinct projects; do not substitute one solely because its name looks similar.
 
-## Team workflow
+The FPGA guide lists every source variant and links its supplied validation. No FPGA variant is designated hardware-qualified by this folder change. Imported programming files remain tied to their original project and evidence.
 
-Create a branch for future work, commit your changes, and open a pull request before merging into `main`.
+## Working in this repository
+
+Create a branch for functional changes, review the diff and merge after relevant checks pass. Run app commands from `software/mobile-app/scooter-app/`. Use the firmware and hardware guides for project-specific commands. Do not commit fresh caches or local environment files. Videos and large binary files use Git LFS.
+
+Original import manifests retain historical paths. [The relocation map](docs/imports/reorganization-2026-12-05.json) resolves those paths and records the preserved original Git blobs. The six restricted videos previously excluded by request remain excluded.

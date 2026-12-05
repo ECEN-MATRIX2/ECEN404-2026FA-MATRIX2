@@ -1,0 +1,9 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/adc_bench_reader.v" into library work
+INFO: [VRFC 10-311] analyzing module adc_bench_reader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/adc_bench_reader_legacy.v" into library work
+INFO: [VRFC 10-311] analyzing module adc_bench_reader_legacy
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/ads7042_model.sv" into library work
+INFO: [VRFC 10-311] analyzing module ads7042_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/sdo_timing_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module sdo_timing_tb
+INFO: [VRFC 10-311] analyzing module sdo_capture_replay_tb

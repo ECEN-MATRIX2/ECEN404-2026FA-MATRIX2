@@ -1,0 +1,22 @@
+--- original/rtl/dab_mc_controller.v
++++ 500ns/rtl/dab_mc_controller.v
+@@ -4,7 +4,7 @@
+ module dab_mc_controller #(
+     parameter integer PWM_PERIOD_CYCLES = 1000,
+     parameter integer ACTIVE_CYCLES = 250,
+-    parameter integer STEP_DELAY_CYCLES = 10,
++    parameter integer STEP_DELAY_CYCLES = 50,
+     parameter integer ADC_ZERO_CODE = 2256,
+     parameter integer ADC_HYSTERESIS = 8,
+     parameter integer QUALIFY_SAMPLES = 3,
+--- original/rtl/commutation_cell.v
++++ 500ns/rtl/commutation_cell.v
+@@ -25,7 +25,7 @@
+ 
+ `timescale 1ns/1ps
+ module commutation_cell #(
+-    parameter STEP_DELAY_CYCLES = 10   // 10 x 10 ns = 100 ns per step
++    parameter STEP_DELAY_CYCLES = 50   // 50 x 10 ns = 500 ns per step
+ )(
+     input  wire clk,
+     input  wire reset,       // active-high synchronous reset

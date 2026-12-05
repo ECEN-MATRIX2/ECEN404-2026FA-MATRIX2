@@ -1,0 +1,42 @@
+{
+  "source_commit": "1a93692691f5766c6b9ab8ad3914967e53827096",
+  "validation": "Supplied artifacts only; no hardware qualification is added by reorganization.",
+  "files": [
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/debug_nets.ltx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/debug_nets.ltx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top.ltx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top.ltx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_bus_skew_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_bus_skew_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_drc_opted.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_drc_opted.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_drc_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_methodology_drc_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_methodology_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_power_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_power_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_routed.dcp",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_routed.dcp"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Timing/build/te0725_sdo_timing.runs/impl_1/te0725_top_timing_summary_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Timing/prebuilt/imported-build/te0725_top_timing_summary_routed.rpx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe te0725_tb -s te0725_port_final -debug typical -mt off -log work/te0725_final_check/elaborate_core.log 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.adc_bench_reader(STARTUP_CYCLES=...
+Compiling module work.commutation_cell
+Compiling module work.dab_mc_controller
+Compiling module work.te0725_control_core(DEBOUNCE_CYC...
+Compiling module work.ads7042_model
+Compiling module work.te0725_tb
+ERROR: [XSIM 43-3409] Failed to compile generated C file xsim.dir/te0725_port_final/obj/xsim_1.c.
+ERROR: [XSIM 43-3915] Encountered a fatal error. Cannot continue. Exiting... 

@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_z7_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module arty_z7_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_60hz_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module arty_60hz_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/commutation_cell_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module commutation_cell_tb

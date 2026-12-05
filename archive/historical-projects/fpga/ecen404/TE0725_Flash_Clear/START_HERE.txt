@@ -1,0 +1,53 @@
+TE0725 startup-flash erase - requested clean start (revision 2)
+
+Revision 2 fixes target selection when no target is current, and removes an
+incorrect file-existence precheck before Vivado's flash-helper loading step.
+If revision 1 stopped at either of those checks, no erase was performed.
+
+This erases ALL contents of the module's 256-Mbit SPI configuration flash.
+The previous ADC/LED program will no longer start after power-up until flashed
+again. It does not delete the .bit/.mcs/source files on your computer, alter
+FPGA eFUSEs, or erase the module's separate EEPROM.
+
+Existing restore files were present when this package was prepared:
+C:\FPGA\TE0725_ADC_Test\images\te0725_adc_test_flash.mcs
+C:\FPGA\TE0725_ADC_Test\images\te0725_adc_test_flash.bit
+C:\FPGA\TE0725_ADC_Test\images\te0725_adc_test_flash.ltx
+These are saved build outputs, not a readback backup of every byte in flash.
+
+1. Extract this folder to C:\FPGA\TE0725_Flash_Clear, replacing the older script.
+2. Turn the waveform-generator output OFF and remove temporary SDO test wires.
+3. Keep the TE0725 installed on its powered carrier and connect XMOD to USB.
+   Use the carrier's normal 12-V input; the carrier supplies 3.3 V to the module.
+4. Open Vivado's Tcl Console, then run:
+   source {C:/FPGA/TE0725_Flash_Clear/erase_startup_flash.tcl}
+5. Keep carrier power and XMOD connected until erase AND blank check finish;
+   success is TE0725_FLASH_ERASE_AND_BLANK_CHECK_COMPLETE.
+   If any command reports an error, stop and retain the error text.
+6. Turn off/disconnect carrier power and disconnect XMOD USB, keeping the
+   generator output OFF, so the temporary flash-access helper loses power too.
+7. Restore carrier power and reconnect XMOD; the old FPGA program should not
+   restart because the flash is blank. Power LEDs can still be ON.
+8. In Hardware Manager, Refresh Device; no previous user ILA should be present.
+   The FPGA remains accessible over JTAG and can be programmed normally.
+
+Continue with the separate SDO test by building its source package and running
+its program_ram.tcl script; flash is not required for JTAG/RAM programming.
+After each power cycle, a RAM-only program must be loaded again while flash
+remains blank. Flash erase is not necessary before ordinary full reprogramming:
+the new full FPGA bitstream already replaces the prior design.
+
+Scope and validation
+This script is for TE0725-04-72I-1-B / XC7A100T and S25FL256S flash only.
+It checks the selected FPGA and configuration-memory definition before erase.
+Command/property choices were checked against AMD UG835/UG908. Tcl flow was
+tested with mocked hardware commands; NO real flash operation was performed
+by the assistant, and actual hardware operation has not been verified here.
+Regression checks include an initially unselected/closed target, an indirect
+helper reference that is not a local file, and failure paths that must never
+print the success marker or proceed to erase after helper-loading failure.
+
+AMD command references:
+https://docs.amd.com/r/2023.2-English/ug835-vivado-tcl-commands/program_hw_cfgmem
+https://docs.amd.com/r/en-US/ug835-vivado-tcl-commands/create_hw_bitstream
+https://docs.amd.com/r/en-US/ug835-vivado-tcl-commands/program_hw_devices

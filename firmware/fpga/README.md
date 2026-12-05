@@ -1,29 +1,28 @@
-# FPGA control projects
+# FPGA project index
 
-**Draft source collection · Vivado 2025.2**
+Vivado source variants are grouped by board. Each project retains its internal RTL, constraints, simulation, scripts and validation paths. Choose the design deliberately; diagnostic projects and four-PWM bench designs are not interchangeable with converter control.
 
-Each variant stays self-contained. Choose a variant deliberately: the four-PWM bench and eight-output commutator are different designs.
+| Project | Purpose | Validation |
+| --- | --- | --- |
+| [Capstone_ArtyZ7_20](arty-z7/Capstone_ArtyZ7_20/) | Eight-output commutation, 100 ns variant | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20/VALIDATION.md) |
+| [Capstone_ArtyZ7_20_250ns](arty-z7/Capstone_ArtyZ7_20_250ns/) | Eight-output commutation, 250 ns variant | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20_250ns/VALIDATION.md) |
+| [Capstone_ArtyZ7_20_4PWM_Bench_250ns](arty-z7/Capstone_ArtyZ7_20_4PWM_Bench_250ns/) | Four-PWM bench design | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20_4PWM_Bench_250ns/VALIDATION.md) |
+| [Capstone_ArtyZ7_20_500ns](arty-z7/Capstone_ArtyZ7_20_500ns/) | 500 ns commutation variant | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20_500ns/VALIDATION.md) |
+| [Capstone_ArtyZ7_20_500ns_2V3V_FastEN](arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/) | 500 ns / 2–3 V / FastEN variant | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/VALIDATION.md) |
+| [Capstone_ArtyZ7_20_8PWM_Test_5us](arty-z7/Capstone_ArtyZ7_20_8PWM_Test_5us/) | Eight-output 5 us experiment; supplied validation records blocked build/regression | [Supplied evidence](arty-z7/Capstone_ArtyZ7_20_8PWM_Test_5us/VALIDATION.md) |
+| [Capstone_TE0725_500ns_2V3V_FastEN](te0725/Capstone_TE0725_500ns_2V3V_FastEN/) | TE0725 source port; partial supplied validation | [Supplied evidence](te0725/Capstone_TE0725_500ns_2V3V_FastEN/VALIDATION.md) |
+| [TE0725_ADC_Test](te0725/TE0725_ADC_Test/) | ADC bench diagnostic; partial supplied validation | [Supplied evidence](te0725/TE0725_ADC_Test/VALIDATION.md) |
+| [TE0725_AutoStart_500ns](te0725/TE0725_AutoStart_500ns/) | Automatic qualification controller; supplied simulation results, no hardware qualification | [Supplied evidence](te0725/TE0725_AutoStart_500ns/VALIDATION.md) |
+| [TE0725_Flash_Clear](te0725/TE0725_Flash_Clear/) | Flash clearing utility | [Supplied evidence](te0725/TE0725_Flash_Clear/START_HERE.txt) |
+| [TE0725_Flash_Clear_v2](te0725/TE0725_Flash_Clear_v2/) | Flash clearing utility revision | [Supplied evidence](te0725/TE0725_Flash_Clear_v2/START_HERE.txt) |
+| [TE0725_LED_Blink](te0725/TE0725_LED_Blink/) | Board/LED bring-up test | [Supplied evidence](te0725/TE0725_LED_Blink/VALIDATION.md) |
+| [TE0725_SDO_Pin_Test](te0725/TE0725_SDO_Pin_Test/) | SDO input/pin diagnostic | [Supplied evidence](te0725/TE0725_SDO_Pin_Test/VALIDATION.txt) |
+| [TE0725_SDO_Timing](te0725/TE0725_SDO_Timing/) | SDO sampling-timing diagnostic; candidate correction | [Supplied evidence](te0725/TE0725_SDO_Timing/README.txt) |
 
-| Project | Target | Purpose | Imported validation status |
-| --- | --- | --- | --- |
-| [ECEN 403](ecen403/README.md) | Zynq xc7z010clg400-1 | Original block-design project | Historical project; not rebuilt during import |
-| [ECEN 404 · 100 ns](ecen404/Capstone_ArtyZ7_20/) | Arty Z7-20 | Eight-output commutation demonstration | Supplied report records simulation/build success |
-| [ECEN 404 · 250 ns](ecen404/Capstone_ArtyZ7_20_250ns/) | Arty Z7-20 | Eight-output commutation variant | Supplied report records simulation/build success |
-| [ECEN 404 · Four PWM](ecen404/Capstone_ArtyZ7_20_4PWM_Bench_250ns/) | Arty Z7-20 | Complementary bench PWM with 250 ns dead time | Supplied report records simulation/build success |
-| [ECEN 404 · 5 us test](ecen404/Capstone_ArtyZ7_20_8PWM_Test_5us/) | Arty Z7-20 | Eight-output, 5 us commutation-step experiment | Source only; supplied report records blocked regression/build |
+## Opening a source project
 
-## Open an ECEN 404 variant
+Read its `START_HERE`, `README` and validation record. Start Vivado 2025.2, change into the selected project folder and use its supplied project-creation script. The scripts derive the root from their own location. Fresh `build/` output is ignored; the old generated project files and build caches are preserved in [complete historical snapshots](../../archive/historical-projects/fpga/).
 
-Read its `START_HERE.md` and `VALIDATION.md`. In the Vivado Tcl console, close any open project and change into the selected variant folder:
+Generated IP source and old output are retained in those snapshots. The project-creation Tcl scripts reconstruct the configured ILA/VIO IP. Do not treat a historical success marker as certification of a later RTL revision.
 
-```tcl
-cd {C:/path/to/matrix2/firmware/fpga/ecen404/Capstone_ArtyZ7_20}
-source scripts/create_project.tcl
-source scripts/run_simulation.tcl
-```
-
-The source scripts derive their project root from their location. Existing documentation contains historical machine paths; substitute the chosen clone folder. `scripts/run_standalone.cmd` is an alternate simulation entry point where supplied. No imported script was executed during organization.
-
-Generated `build/`, `build_xsim/`, caches, crash dumps and run folders were excluded. Supplied `prebuilt/` files and `validation/` reports are retained as historical artifacts, not newly verified outputs. The nested four-PWM directory was an exact duplicate and was omitted after comparing file contents.
-
-[Supplied KiCad settings](../../hardware/capstone/project-settings/README.md) · [ZIP import scope](../../docs/capstone/README.md)
+[Programming-artifact catalog](releases/README.md) · [Original ECEN 403 project](../../archive/historical-projects/fpga/ecen403/) · [Relocation record](../../docs/imports/reorganization-2026-12-05.json)

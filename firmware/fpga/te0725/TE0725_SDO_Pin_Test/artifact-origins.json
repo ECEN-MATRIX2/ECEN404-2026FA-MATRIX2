@@ -1,0 +1,46 @@
+{
+  "source_commit": "1a93692691f5766c6b9ab8ad3914967e53827096",
+  "validation": "Supplied artifacts only; no hardware qualification is added by reorganization.",
+  "files": [
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/debug_nets.ltx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/debug_nets.ltx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test.bit",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test.bit"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test.ltx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test.ltx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_bus_skew_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_bus_skew_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_drc_opted.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_drc_opted.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_drc_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_methodology_drc_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_methodology_drc_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_power_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_power_routed.rpx"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_routed.dcp",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_routed.dcp"
+    },
+    {
+      "source": "archive/historical-projects/fpga/ecen404/TE0725_SDO_Pin_Test/build/te0725_sdo_pin_test.runs/impl_1/te0725_sdo_pin_test_timing_summary_routed.rpx",
+      "destination": "firmware/fpga/te0725/TE0725_SDO_Pin_Test/prebuilt/imported-build/te0725_sdo_pin_test_timing_summary_routed.rpx"
+    }
+  ]
+}

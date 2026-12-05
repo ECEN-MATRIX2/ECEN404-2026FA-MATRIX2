@@ -1,0 +1,81 @@
+WIRING - MAKE CHANGES WITH ALL POWER OFF
+Integration J11.1 (CHARGE_MODE_N) -> MOTOR J1.2 (PC4, unused TEMP_MOTOR input)
+Integration J11.2 (SYSTEM_RET)    -> MOTOR J10.5 (GND, spare power-header return)
+Integration J12.1 (SDA)           -> MOTOR J4.4 (PB11)
+Integration J12.2 (SCL)           -> MOTOR J4.3 (PA5; analog speed DAC disabled)
+
+Leave the motor's white temperature lead disconnected and insulated. J1.1 remains
+Hall +5 V; J1.3/.4/.5 remain Hall signals; J1.6 remains Hall return.
+J16 and the motor USB connector are not required. NEVER apply raw relay 12 V to J1.2.
+J12 contains TWO SIGNALS, not signal/GND. Common SYSTEM_RET already comes through
+normal power returns. Do not join the isolated battery sensor ground to MCU ground.
+
+UNCHANGED CONNECTIONS
+Integration J10.1 -> MOTOR J4.1 throttle; J10.2 -> MOTOR J4.5 GND.
+UART Y: MOTOR J4.2 -> COMM J5.3 and COMM J6.1. (Some old source comments said
+J4.3; the actual PCB/netlist and PB10 UART use J4.2.) Keep this Y on PIN 2.
+MOTOR J10.6 -> COMM J5.2 GND. Leave COMM J5.1 and J6.2 out of the Y; don't press S3.
+Motor J4.3 is now exclusively the SOC clock. GNSS stays on its existing header.
+Power, VM, relay-coil and charging-power connections are unchanged.
+
+SOC FLOW
+U7 at 0x40: raw battery voltage and draw current BEFORE the 36 V buck, across R33.
+U8 at 0x41: charger output voltage and current toward the battery, across R34.
+Both are 5 milliohm shunts; ADCRANGE=0 gives 5 uV/count = 1 mA/count. VBUS is
+3.125 mV/count. Firmware uses raw signed shunt readings, not uncalibrated CURRENT.
+Battery/charger supply-side voltage adds the measured shunt drop to VBUS.
+I_net_into_pack = I_charge - I_battery_draw.
+Delta_Ah = average(I_net_previous, I_net_now) * elapsed_ms / 3600000.
+SOC = remaining_Ah / configured_capacity_Ah * 100, limited to 0..100.
+Auxiliary battery draw and buck losses are included by the upstream sensor.
+
+Each device identity/manufacturer and configuration is checked. Triggered, averaged
+conversions produce coherent shunt/bus reads. Missing ACK, reset/config changes,
+overflow, absent conversion-ready, out-of-range or stale samples invalidate SOC.
+I2C has a 3 ms transaction deadline and keeps the motor timer interrupts enabled.
+No unknown interval is filled in with guessed current. The last estimate is held
+through a data gap; raw measurements and counting resume automatically afterwards.
+
+AUTOMATIC SOC
+1. No button, idle qualification or 60-second rest timer is required. The first
+   healthy pack/current sample initializes SOC from the generic 13S voltage curve.
+   Sensor setup/conversion typically completes within a fraction of a second.
+   This works in drive or charge mode and independently of the PC GUI or ESP.
+2. Startup capacity is 7.6 Ah, editable as DEFAULT_CAPACITY_AH in battery_soc.h.
+   Verify the actual pack capacity for best counting accuracy. The initial voltage
+   estimate may be biased by load, recent charging, temperature and pack condition.
+3. After initialization, net measured current updates SOC. Voltage sag during
+   driving or voltage rise during charging does not repeatedly reset the estimate.
+4. During missing data, the GUI holds the last percentage and labels it held.
+   App percentage is null while sensors are stale, then returns automatically.
+   Counting resumes when sensors recover, without a button or voltage re-seed.
+   Unknown time is not filled with guessed current; a data-gap note remains.
+5. Every MCU restart initializes automatically again from battery voltage. No
+   percentage is stored in flash. This is an estimate, not a protection threshold.
+6. Raw battery voltage, battery draw, charge current and charger voltage remain
+   visible alongside SOC and the independent DRIVE/CHARGE input-mode indicator.
+   An absent/unhealthy sensor or a pack voltage outside 39-54.6 V cannot establish
+   an initial estimate; the GUI shows waiting for valid battery readings.
+7. Optional maintenance commands soc seed <Ah> <percent> and soc estimate <Ah>
+   remain available while STOPPED with fresh sensors; neither is needed normally.
+
+APP COMPATIBILITY
+Existing speed, battery_percent, motor_charging, fault and clear/enable work through
+NIU2 unchanged. Existing v4.3 ESP can receive the new real SOC without reflashing.
+Included v4.4 ESP adds battery_source and battery_soc_valid for app diagnostics.
+The old motor_bus_est_a becomes null; it is not repurposed as a different measurement.
+Full raw pack/charge readings are currently in the PC GUI/log; they are not added to
+NIU2 or app JSON in this revision. battery_estimate_demo is false for real sensing;
+that does NOT certify initial SOC or pack capacity accuracy.
+
+REMAINING HARDWARE VALIDATION
+- With motor VM off, verify J1.2 high in drive and low in charge; GUI enters CHARGE.
+- Verify J12 addresses 0x40/0x41, no sensor errors, correct V/I and current direction.
+- Confirm automatic SOC and counting decreases under draw/increases under charging.
+  Example at 7.6 Ah: net charge +1.2 A is about +0.263 percentage points per minute.
+- After flashing, first motor run uses the secured off-ground wheel, 36 V bench
+  supply/current limit and accessible shutoff. Begin with low requested current.
+- Check repeated idle/roll-on transitions and gate waveforms; the earlier trip may
+  still have a hardware contribution. Do not declare it solved from host tests.
+- A persistent gate fault requires electrical investigation, not disabling protection.
+

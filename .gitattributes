@@ -40,3 +40,6 @@ hardware/capstone/project-settings/*.kicad_pro -text
 "/media/videos/IMG_7327__drive_14BonnCvKPZ4.mov" filter=lfs diff=lfs merge=lfs -text
 "/media/videos/IMG_7327__drive_1TUu58PgSgJB.mov" filter=lfs diff=lfs merge=lfs -text
 "/media/videos/Screen Recording 2026-03-24 205108.mp4" filter=lfs diff=lfs merge=lfs -text
+
+# Additional Drive project video from the recursive rescan.
+"/media/videos/IMG_7217.MOV" filter=lfs diff=lfs merge=lfs -text

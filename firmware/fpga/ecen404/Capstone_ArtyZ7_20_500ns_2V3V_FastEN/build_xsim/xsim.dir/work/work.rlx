@@ -1,0 +1,13 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_clock.v,1792617905,verilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_xadc.v,,arty_clock,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_xadc.v,1792617905,verilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_z7_top.v,,arty_xadc,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_z7_top.v,1793126625,verilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/commutation_cell.v,,arty_z7_top,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/commutation_cell.v,1792617905,verilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/dab_mc_controller.v,,commutation_cell,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/dab_mc_controller.v,1793126625,verilog,,C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,,dab_mc_controller,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_60hz_tb.sv,1793126625,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/commutation_cell_tb.sv,,arty_60hz_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_z7_tb.sv,1793126625,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_60hz_tb.sv,,arty_z7_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/commutation_cell_tb.sv,1792617905,systemVerilog,,,,commutation_cell_tb,,,,,,,,

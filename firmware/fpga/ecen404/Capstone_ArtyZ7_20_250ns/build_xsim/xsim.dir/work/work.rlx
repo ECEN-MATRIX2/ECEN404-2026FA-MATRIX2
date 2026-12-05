@@ -1,0 +1,12 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/arty_clock.v,1790184244,verilog,,C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/arty_xadc.v,,arty_clock,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/arty_xadc.v,1790184244,verilog,,C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/arty_z7_top.v,,arty_xadc,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/arty_z7_top.v,1790184244,verilog,,C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/commutation_cell.v,,arty_z7_top,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/commutation_cell.v,1790184244,verilog,,C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/dab_mc_controller.v,,commutation_cell,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/rtl/dab_mc_controller.v,1790184244,verilog,,C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,,dab_mc_controller,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/sim/arty_z7_tb.sv,1790184244,systemVerilog,,C:/FPGA/Capstone_ArtyZ7_20_250ns/sim/commutation_cell_tb.sv,,arty_z7_tb,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_250ns/sim/commutation_cell_tb.sv,1790184244,systemVerilog,,,,commutation_cell_tb,,,,,,,,

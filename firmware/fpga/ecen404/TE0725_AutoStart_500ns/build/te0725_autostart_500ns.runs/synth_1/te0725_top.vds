@@ -1,0 +1,341 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov  9 18:00:07 2026
+# Process ID         : 2844
+# Current directory  : C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1
+# Command line       : vivado.exe -log te0725_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source te0725_top.tcl
+# Log file           : C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/te0725_top.vds
+# Journal file       : C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1\vivado.jou
+# Running On         : RG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 16001 MB
+#-----------------------------------------------------------
+source te0725_top.tcl -notrace
+Command: synth_design -top te0725_top -part xc7a100tcsg324-2
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 18600
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1326.941 ; gain = 541.051
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'te0725_top' [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:2]
+INFO: [Synth 8-6157] synthesizing module 'te0725_clock' [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_clock.v:3]
+INFO: [Synth 8-6157] synthesizing module 'IBUF' [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:82804]
+INFO: [Synth 8-6155] done synthesizing module 'IBUF' (0#1) [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:82804]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_BASE' [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:95964]
+	Parameter CLKFBOUT_MULT_F bound to: 1.000000e+01 - type: double 
+	Parameter CLKIN1_PERIOD bound to: 1.000000e+01 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 1.000000e+01 - type: double 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_BASE' (0#1) [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:95964]
+INFO: [Synth 8-6155] done synthesizing module 'te0725_clock' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_clock.v:3]
+INFO: [Synth 8-6157] synthesizing module 'te0725_auto_core' [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_auto_core.v:2]
+INFO: [Synth 8-6157] synthesizing module 'adc_bench_reader' [C:/FPGA/TE0725_AutoStart_500ns/rtl/adc_bench_reader.v:4]
+	Parameter STARTUP_CYCLES bound to: 10000000 - type: integer 
+INFO: [Synth 8-226] default block is never used [C:/FPGA/TE0725_AutoStart_500ns/rtl/adc_bench_reader.v:41]
+INFO: [Synth 8-6155] done synthesizing module 'adc_bench_reader' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/adc_bench_reader.v:4]
+INFO: [Synth 8-6157] synthesizing module 'input_guard' [C:/FPGA/TE0725_AutoStart_500ns/rtl/input_guard.v:3]
+	Parameter HALF_MIN bound to: 769000 - type: integer 
+	Parameter HALF_MAX bound to: 910000 - type: integer 
+	Parameter GOOD_HALVES bound to: 8 - type: integer 
+	Parameter ADC_TIMEOUT bound to: 25000 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'input_guard' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/input_guard.v:3]
+INFO: [Synth 8-6157] synthesizing module 'dab_mc_controller' [C:/FPGA/TE0725_AutoStart_500ns/rtl/dab_mc_controller.v:4]
+	Parameter ADC_TIMEOUT_CYCLES bound to: 25000 - type: integer 
+INFO: [Synth 8-226] default block is never used [C:/FPGA/TE0725_AutoStart_500ns/rtl/dab_mc_controller.v:83]
+INFO: [Synth 8-6157] synthesizing module 'commutation_cell' [C:/FPGA/TE0725_AutoStart_500ns/rtl/commutation_cell.v:27]
+	Parameter STEP_DELAY_CYCLES bound to: 50 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'commutation_cell' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/commutation_cell.v:27]
+INFO: [Synth 8-6155] done synthesizing module 'dab_mc_controller' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/dab_mc_controller.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'te0725_auto_core' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_auto_core.v:2]
+INFO: [Synth 8-6157] synthesizing module 'STARTUPE2' [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:165504]
+	Parameter PROG_USR bound to: FALSE - type: string 
+	Parameter SIM_CCLK_FREQ bound to: 0.000000e+00 - type: double 
+INFO: [Synth 8-6155] done synthesizing module 'STARTUPE2' (0#1) [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:165504]
+INFO: [Synth 8-6157] synthesizing module 'te0725_auto_vio' [C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/.Xil/Vivado-2844-RG/realtime/te0725_auto_vio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'te0725_auto_vio' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/.Xil/Vivado-2844-RG/realtime/te0725_auto_vio_stub.v:6]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:42]
+INFO: [Synth 8-6157] synthesizing module 'te0725_auto_ila' [C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/.Xil/Vivado-2844-RG/realtime/te0725_auto_ila_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'te0725_auto_ila' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/.Xil/Vivado-2844-RG/realtime/te0725_auto_ila_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'te0725_top' (0#1) [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:2]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u_vio'. This will prevent further optimization [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:37]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u_ila'. This will prevent further optimization [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:42]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u_core'. This will prevent further optimization [C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_top.v:18]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1458.648 ; gain = 672.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1458.648 ; gain = 672.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1458.648 ; gain = 672.758
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1458.648 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.gen/sources_1/ip/te0725_auto_ila/te0725_auto_ila/te0725_auto_ila_in_context.xdc] for cell 'u_ila'
+Finished Parsing XDC File [c:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.gen/sources_1/ip/te0725_auto_ila/te0725_auto_ila/te0725_auto_ila_in_context.xdc] for cell 'u_ila'
+Parsing XDC File [c:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.gen/sources_1/ip/te0725_auto_vio/te0725_auto_vio/te0725_auto_vio_in_context.xdc] for cell 'u_vio'
+Finished Parsing XDC File [c:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.gen/sources_1/ip/te0725_auto_vio/te0725_auto_vio/te0725_auto_vio_in_context.xdc] for cell 'u_vio'
+Parsing XDC File [C:/FPGA/TE0725_AutoStart_500ns/constraints/te0725.xdc]
+Finished Parsing XDC File [C:/FPGA/TE0725_AutoStart_500ns/constraints/te0725.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/FPGA/TE0725_AutoStart_500ns/constraints/te0725.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/te0725_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/te0725_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1533.328 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1533.328 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1533.328 ; gain = 747.438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1533.328 ; gain = 747.438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1533.328 ; gain = 747.438
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'adc_bench_reader'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'commutation_cell'
+INFO: [Synth 8-802] inferred FSM for state register 'run_state_reg' in module 'dab_mc_controller'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 STARTUP |                               00 |                               00
+                HIGH_GAP |                               01 |                               01
+                TRANSFER |                               10 |                               10
+                  FINISH |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'adc_bench_reader'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 ST_IDLE |                            00001 |                              000
+                ST_STEP1 |                            00010 |                              001
+                ST_STEP2 |                            00100 |                              010
+                ST_STEP3 |                            01000 |                              011
+                ST_STEP4 |                            10000 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'commutation_cell'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+           P_1B6CE112210 |                               00 |                               00
+           P_1B6CE1127E0 |                               01 |                               01
+           P_1B6CE1126C0 |                               10 |                               10
+           P_1B6CE112C30 |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'run_state_reg' using encoding 'sequential' in module 'dab_mc_controller'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1533.328 ; gain = 747.438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 9     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	               32 Bit    Registers := 8     
+	               12 Bit    Registers := 4     
+	                8 Bit    Registers := 1     
+	                7 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 36    
++---Muxes : 
+	   4 Input   32 Bit        Muxes := 4     
+	   2 Input   32 Bit        Muxes := 11    
+	   5 Input   32 Bit        Muxes := 2     
+	   4 Input   12 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 19    
+	   2 Input    4 Bit        Muxes := 7     
+	   4 Input    2 Bit        Muxes := 3     
+	   2 Input    2 Bit        Muxes := 10    
+	   5 Input    2 Bit        Muxes := 1     
+	   4 Input    1 Bit        Muxes := 15    
+	   2 Input    1 Bit        Muxes := 43    
+	   5 Input    1 Bit        Muxes := 24    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1533.328 ; gain = 747.438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 1664.113 ; gain = 878.223
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1697.074 ; gain = 911.184
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 1709.328 ; gain = 923.438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+----------------+----------+
+|      |BlackBox name   |Instances |
++------+----------------+----------+
+|1     |te0725_auto_vio |         1|
+|2     |te0725_auto_ila |         1|
++------+----------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |te0725_auto_ila |     1|
+|2     |te0725_auto_vio |     1|
+|3     |BUFG            |     2|
+|4     |CARRY4          |   187|
+|5     |LUT1            |    94|
+|6     |LUT2            |   506|
+|7     |LUT3            |    28|
+|8     |LUT4            |    88|
+|9     |LUT5            |    42|
+|10    |LUT6            |   220|
+|11    |MMCME2_BASE     |     1|
+|12    |STARTUPE2       |     1|
+|13    |FDPE            |     5|
+|14    |FDRE            |   532|
+|15    |FDSE            |    28|
+|16    |IBUF            |     2|
+|17    |OBUF            |    12|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:25 . Memory (MB): peak = 1929.934 ; gain = 1069.363
+Synthesis Optimization Complete : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 1929.934 ; gain = 1144.043
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 1929.934 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 189 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1938.691 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  MMCME2_BASE => MMCME2_ADV: 1 instance 
+
+Synth Design complete | Checksum: cd27bb7e
+INFO: [Common 17-83] Releasing license: Synthesis
+55 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1938.691 ; gain = 1355.105
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1938.691 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/FPGA/TE0725_AutoStart_500ns/build/te0725_autostart_500ns.runs/synth_1/te0725_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file te0725_top_utilization_synth.rpt -pb te0725_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  9 18:00:47 2026...

@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+Table transactions=126 request widths=62 phase offsets=12
+PASS: Arty clock/XADC integration, 2.5 V midpoint, fast SW0 EN, zero gates while waiting, positive/negative 500 ns sequences, 100 kHz PWM, arming, stop, reset, ADC timeout/rail faults. Samples=        157 periods=         11
+$finish called at time : 430 us : File "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_z7_tb.sv" Line 154

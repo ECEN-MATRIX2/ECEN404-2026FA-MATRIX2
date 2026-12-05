@@ -1,0 +1,10 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_ADC_Test/rtl/adc_bench_reader.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module adc_bench_reader
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_ADC_Test/rtl/adc_test_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module adc_test_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/TE0725_ADC_Test/sim/ads7042_model.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ads7042_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/TE0725_ADC_Test/sim/adc_test_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module adc_test_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_ADC_Test/build/te0725_adc_test.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

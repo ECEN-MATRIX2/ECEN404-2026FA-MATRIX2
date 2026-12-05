@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Oct 21 16:28:47 2026
+# Process ID         : 9888
+# Current directory  : C:/FPGA/Capstone_ArtyZ7_20_500ns/build_xsim
+# Command line       : xsim.exe -log arty_sim.log -mode tcl -source {xsim.dir/arty_sim/xsim_script.tcl}
+# Log file           : C:/FPGA/Capstone_ArtyZ7_20_500ns/build_xsim/arty_sim.log
+# Journal file       : C:/FPGA/Capstone_ArtyZ7_20_500ns/build_xsim\xsim.jou
+# Running On         : RG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 18204 MB
+#-----------------------------------------------------------
+source xsim.dir/arty_sim/xsim_script.tcl
+# xsim {arty_sim} -autoloadwcfg -tclbatch {../scripts/standalone_waves.tcl}
+Time resolution is 1 ps
+source ../scripts/standalone_waves.tcl
+## add_wave /arty_z7_tb/dut/vg_pol /arty_z7_tb/dut/adc_raw
+## add_wave /arty_z7_tb/dut/pwm_a /arty_z7_tb/dut/pwm_b
+## add_wave /arty_z7_tb/gate_en /arty_z7_tb/dut/fault_latched
+## add_wave /arty_z7_tb/sa1 /arty_z7_tb/sa2 /arty_z7_tb/sb1 /arty_z7_tb/sb2
+## add_wave /arty_z7_tb/sc1 /arty_z7_tb/sc2 /arty_z7_tb/sd1 /arty_z7_tb/sd2
+## run all
+Table transactions=127 request widths=63 phase offsets=12
+PASS: Arty clock/XADC integration, positive/negative 500 ns sequences, 100 kHz PWM, arming, stop, reset, ADC timeout/rail faults. Samples=        157 periods=         11
+$finish called at time : 430 us : File "C:/FPGA/Capstone_ArtyZ7_20_500ns/sim/arty_z7_tb.sv" Line 135
+xsim% & "C:\FPGA\Capstone_ArtyZ7_20_500ns\scripts\run_standalone.cmd"
+invalid command name "&"
+xsim% & "C:\FPGA\Capstone_ArtyZ7_20_500ns\scripts\run_standalone.cmd"
+invalid command name "&"
+xsim% exit
+INFO: [Common 17-206] Exiting xsim at Wed Oct 21 16:30:07 2026...

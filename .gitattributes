@@ -1,3 +1,42 @@
 # Preserve archive bytes and supplied checksum manifests across Windows checkouts.
 firmware/fpga/** -text
 hardware/capstone/project-settings/*.kicad_pro -text
+
+# Original Drive videos and files of at least 50 MiB.
+"/docs/ecen403/presentations/403 Status Update Presentation - Matrix2.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/ecen404/presentations/6 - Final Presentation (404).pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/ecen404/presentations/Matrix 2 - Motor Controller and Integration Board.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/ecen404/presentations/RickyDemo.pptx" filter=lfs diff=lfs merge=lfs -text
+"/docs/ecen404/presentations/RobertDemo.pptx" filter=lfs diff=lfs merge=lfs -text
+"/media/showcase/Matrix 2 - Integrated Electric Scooter Charger.mp4" filter=lfs diff=lfs merge=lfs -text
+"/media/showcase/Ricky's Showcase.mp4" filter=lfs diff=lfs merge=lfs -text
+"/media/showcase/Robert showcase.mp4" filter=lfs diff=lfs merge=lfs -text
+"/media/showcase/Taqi showcase.mp4" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_1287.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_1288.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_3980.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_3981.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4222.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4223.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4225.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4225__drive_1g6FKyFLBDEs.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4271.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4272.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4273.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4274.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4298.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4299.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4300.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4301.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4302.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4303.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4304.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4305.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5940.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_6036.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_6120.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7171.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7327.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7327__drive_14BonnCvKPZ4.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7327__drive_1TUu58PgSgJB.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/Screen Recording 2026-03-24 205108.mp4" filter=lfs diff=lfs merge=lfs -text

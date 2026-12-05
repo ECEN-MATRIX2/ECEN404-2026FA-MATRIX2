@@ -1,0 +1,11 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/arty_clock.v,1790189239,verilog,,C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/arty_xadc.v,,arty_clock,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/arty_xadc.v,1790189239,verilog,,C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/arty_z7_top.v,,arty_xadc,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/arty_z7_top.v,1790189239,verilog,,C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/four_pwm_bench.v,,arty_z7_top,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/four_pwm_bench.v,1790189322,verilog,,C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/voltage_monitor.v,,four_pwm_bench,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/rtl/voltage_monitor.v,1790189239,verilog,,C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v,,voltage_monitor,,,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_4PWM_Bench_250ns/sim/arty_z7_tb.sv,1790189323,systemVerilog,,,,arty_z7_tb,,,,,,,,

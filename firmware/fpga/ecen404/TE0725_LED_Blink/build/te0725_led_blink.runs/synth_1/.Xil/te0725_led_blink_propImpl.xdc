@@ -1,0 +1,5 @@
+set_property SRC_FILE_INFO {cfile:C:/FPGA/TE0725_LED_Blink/constraints/te0725_led_blink.xdc rfile:../../../../constraints/te0725_led_blink.xdc id:1} [current_design]
+set_property src_info {type:XDC file:1 line:2 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN P17 [get_ports clk_100mhz]
+set_property src_info {type:XDC file:1 line:6 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN M16 [get_ports led]

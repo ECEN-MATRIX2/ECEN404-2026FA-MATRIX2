@@ -1,0 +1,10 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_AutoStart_500ns/rtl/adc_bench_reader.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module adc_bench_reader
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_AutoStart_500ns/rtl/dab_mc_controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dab_mc_controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/TE0725_AutoStart_500ns/rtl/te0725_auto_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module te0725_auto_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/TE0725_AutoStart_500ns/sim/ads7042_model.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ads7042_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/TE0725_AutoStart_500ns/sim/te0725_auto_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module te0725_auto_tb

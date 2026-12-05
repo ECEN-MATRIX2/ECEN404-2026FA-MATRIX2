@@ -1,0 +1,48 @@
+--- original/rtl/arty_z7_top.v
++++ updated/rtl/arty_z7_top.v
+@@ -1,7 +1,7 @@
+ `timescale 1ns/1ps
+ // Temporary bench platform. Same fixed PWM/commutation controller as RevB.
+ module arty_z7_top #(
+-    parameter integer ADC_ZERO_CODE=2036, // 1.650 V at A0 / 3.32 V * 4096
++    parameter integer ADC_ZERO_CODE=3084, // 2.500 V at A0 / 3.32 V * 4096
+     parameter integer DEBOUNCE_CYCLES=1000000,
+     parameter SIM_MONITOR_FILE="arty_analog.txt"
+ )(
+@@ -57,7 +57,14 @@
+         .fault_latched(fault_latched),.vg_pol(vg_pol),.polarity_ready(polarity_ready),
+         .pwm_a(pwm_a),.pwm_b(pwm_b),.left_busy(left_busy),.right_busy(right_busy));
+     assign gates=(async_reset || reset) ? 8'h00 : core_gates;
+-    assign gate_en=core_en && !async_reset && !reset;
++    // EN responds to synchronized SW0 without waiting for ON debounce,
++    // ADC qualification, or PREPARE. Stable OFF after reset is still required.
++    // Gate commands remain zero until the normal controller starts.
++    // Retain EN through PARK so an in-flight commutation can finish.
++    // Reset, clock loss and latched ADC faults override early EN.
++    wire fast_enable_request=run_sync && off_seen;
++    assign gate_en=(fast_enable_request || core_en) &&
++                   !async_reset && !reset && !fault_latched;
+     assign led={locked,vg_pol,fault_latched,gate_en};
+ endmodule
+ 
+--- original/rtl/dab_mc_controller.v
++++ updated/rtl/dab_mc_controller.v
+@@ -5,7 +5,7 @@
+     parameter integer PWM_PERIOD_CYCLES = 1000,
+     parameter integer ACTIVE_CYCLES = 250,
+     parameter integer STEP_DELAY_CYCLES = 50,
+-    parameter integer ADC_ZERO_CODE = 2256,
++    parameter integer ADC_ZERO_CODE = 3084,
+     parameter integer ADC_HYSTERESIS = 8,
+     parameter integer QUALIFY_SAMPLES = 3,
+     parameter integer ADC_TIMEOUT_CYCLES = 2000,
+@@ -43,7 +43,8 @@
+     wire left_target_ls = !pwm_a;
+     wire right_target_ls = !pwm_b;
+     assign gate_en = !reset && !fault_latched && (run_state == RUN || run_state == PARK);
+-    // PREPARE sets the LS gate commands before enabling the drivers.
++    // PREPARE establishes the LS commands before PWM starts. The Arty top
++    // can assert external EN earlier while all gate commands are zero.
+     assign gates = (reset || fault_latched || run_state == OFF) ? 8'h00 : cell_gates;
+ 
+     always @(posedge clk) begin

@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Oct 29 17:53:24 2026
+# Process ID         : 41532
+# Current directory  : C:/FPGA/Capstone_TE0725_500ns_2V3V_FastEN/build/capstone_te0725_500ns_2v3v_fasten.runs/te0725_control_ila_synth_1
+# Command line       : vivado.exe -log te0725_control_ila.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source te0725_control_ila.tcl
+# Log file           : C:/FPGA/Capstone_TE0725_500ns_2V3V_FastEN/build/capstone_te0725_500ns_2v3v_fasten.runs/te0725_control_ila_synth_1/te0725_control_ila.vds
+# Journal file       : C:/FPGA/Capstone_TE0725_500ns_2V3V_FastEN/build/capstone_te0725_500ns_2v3v_fasten.runs/te0725_control_ila_synth_1\vivado.jou
+# Running On         : RG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 15224 MB
+#-----------------------------------------------------------
+source te0725_control_ila.tcl -notrace

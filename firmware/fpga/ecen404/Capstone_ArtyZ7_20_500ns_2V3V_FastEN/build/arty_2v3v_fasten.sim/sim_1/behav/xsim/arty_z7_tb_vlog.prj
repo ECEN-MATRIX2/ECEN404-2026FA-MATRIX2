@@ -1,0 +1,16 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../rtl/arty_clock.v" \
+"../../../../../rtl/arty_xadc.v" \
+"../../../../../rtl/arty_z7_top.v" \
+"../../../../../rtl/commutation_cell.v" \
+"../../../../../rtl/dab_mc_controller.v" \
+
+sv xil_defaultlib  --include "../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../sim/arty_z7_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

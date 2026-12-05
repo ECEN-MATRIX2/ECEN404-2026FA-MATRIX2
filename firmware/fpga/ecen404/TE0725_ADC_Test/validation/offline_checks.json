@@ -1,0 +1,14 @@
+{
+  "scope": "Offline Tcl mocks and source/metadata checks only; not Vivado synthesis or hardware validation",
+  "checks": [
+    "Every Tcl/XDC file is syntactically complete under Tcl 8.6",
+    "Every configured ILA property name exists in installed Vivado 2025.2 ILA 6.2 metadata",
+    "ADC connector and measurement-pad nets match the extracted KiCad PCB/schematic comparison",
+    "All 14 top-level I/O pins have distinct package assignments; critical pins match reviewed module mapping",
+    "Programming refuses a package without successful build outputs (mock Tcl test)",
+    "Project creation and repeat sourcing execute without Tcl errors (mock Vivado objects)",
+    "Simulation launch script and XDC control flow execute under mocks; no RTL simulation implied",
+    "Build/program/two capture scripts complete normal mocked control paths with intended triggers",
+    "Wrong/missing hardware and failed synthesis cannot proceed through the programming script (mocks)"
+  ]
+}

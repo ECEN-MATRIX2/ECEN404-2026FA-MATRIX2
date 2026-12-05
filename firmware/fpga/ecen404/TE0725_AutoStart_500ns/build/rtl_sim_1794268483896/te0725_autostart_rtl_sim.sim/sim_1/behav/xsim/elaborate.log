@@ -1,0 +1,20 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot te0725_auto_tb_behav xil_defaultlib.te0725_auto_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.adc_bench_reader(STARTUP_CYCLES=...
+Compiling module xil_defaultlib.input_guard
+Compiling module xil_defaultlib.commutation_cell
+Compiling module xil_defaultlib.dab_mc_controller
+Compiling module xil_defaultlib.te0725_auto_core(ADC_STARTUP_CYC...
+Compiling module xil_defaultlib.ads7042_model(TRAILING_ZERO_DELA...
+Compiling module xil_defaultlib.te0725_auto_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot te0725_auto_tb_behav

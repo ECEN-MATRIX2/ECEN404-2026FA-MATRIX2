@@ -1,0 +1,23 @@
+{
+  ".gitignore": "69b8fba54ded8cce17e86a9032f5af224ba44bb78e235368bb77bfa4b9c5c83d",
+  "constraints/te0725_adc_test.xdc": "c5bf8671eb52708f5cfe65a95cc857ff6a9df30013819f7806afe7b243a044b1",
+  "README.md": "61fe1e6e282770d9363c067322ca36118a0e057a3cc85d2ee7c4972e480396a8",
+  "rtl/adc_bench_reader.v": "96232f0cf3b5232159c0a80b3cb77528fb82930de51378845a748ed6d5cb8589",
+  "rtl/adc_test_core.v": "405bb5ff3ef06cec120367dd52c4c2b0356c0d4f3a54bb4d38401f788214d541",
+  "rtl/te0725_adc_test.v": "99d6b4a16bda60570d710d2e9dacce552f48164b5ae423a4bebd7f5c2c33a772",
+  "scripts/build_bitstream.tcl": "072264f4eed7026599700924e05d4cecb27f2b03d13e809030745cd7d4087a53",
+  "scripts/capture_samples.tcl": "f43b748ba9118d67397474cece89b0641d5e7d0408666af931508d75637d549f",
+  "scripts/capture_spi.tcl": "ee524a5f6827678d45b5bb473b1696f25249bc6a25d7439bc34695dc14c62741",
+  "scripts/create_project.tcl": "5ccb7c515e9ee97468403796af52c0685e55d23dea7b81e564b72a0b67e74fb6",
+  "scripts/hardware_helpers.tcl": "51584d8144dc8c992c1c5b2ae2097ab41e1cb37a6c24ec040dcb960979384e0e",
+  "scripts/program_ram.tcl": "81e07708726ed0fba6267a3e4e1b970e007e6c00c9ed1f4b90f653f8c443da53",
+  "scripts/run_standalone.cmd": "219369dae7b25be08c8bcfc578292bdd874fa8bd18d9113a0d3e1b657c2e0b7f",
+  "scripts/simulate.tcl": "d21fab898c28bd6c607fcdd1d2ab9e61fcadecc38fad7e0ace4d6552d9467411",
+  "scripts/tclstore_paths.tcl": "ccd85aa3b4151eb6b923e57b85aa15e0344dc721e6212286b7c37aa33331e97f",
+  "sim/adc_test_tb.sv": "1f99e2624e837d0ba7d6767ca15f5a1b211b82f737a265f2e202c3aedc465f2d",
+  "sim/ads7042_model.sv": "c9fd1b9070e942654062bc7bd5a6aecf66660a3e3c22c06e48c757985b0bcb3e",
+  "validation/offline_checks.json": "826680caba767144a98429b95d6faab34a351750aee9b9b5fe88101bbdca2d44",
+  "validation/xelab_attempt.log": "f8cf2eef725950d55da5cc513995a5cdf39bb2aec5c9a791577828a75961711c",
+  "validation/xvlog.log": "b15bd70de0721eea502afc4f35f3556d3204fecf4bed3703d0ec844e5b73d993",
+  "VALIDATION.md": "d9d356e1fb9e88e1f3383e4bf3215a2c0f445126e4e3124f37e68d53454d0842"
+}

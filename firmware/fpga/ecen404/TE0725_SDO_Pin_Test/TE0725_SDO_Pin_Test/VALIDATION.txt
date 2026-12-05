@@ -1,0 +1,25 @@
+Validation status - 2026-10-22
+
+This package contains SOURCE FILES and build/program scripts, not a prebuilt
+bitstream. Run scripts/build_bitstream.tcl in the user's Vivado GUI first.
+
+Completed:
+- Manual comparison with the carrier netlist and exact TE0725 module schematic:
+  U9=SDO/J2.8, V9=SCLK/J2.7, N6=CS_N/J2.9, P17=100 MHz, M16=green D2.
+- Explicit RTL assignments: CS_N=1, SCLK=0, gate_en=0, gates=0.
+- Vivado 2025.2 xvlog analysis of the actual top and isolated testbench passed.
+- Xelab static elaboration passed.
+- Tcl script structure checks passed for all four scripts.
+- read_pin.tcl CSV parsing was tested with mocked Vivado calls for LOW, HIGH,
+  and mixed captures; these tests do not validate actual hardware commands.
+
+Not completed:
+- RTL simulation execution: XSim failed compiling generated xsim_1.c with
+  XSIM 43-3409/43-3915, as with the earlier ADC test in this environment.
+- Synthesis, implementation, timing and bitstream generation: Vivado's batch
+  launcher failed with Access is denied / setupEnv.bat path errors here.
+- Physical header tests: the user must perform them with the assembled board.
+
+No original carrier files, ADC firmware files, or hardware flash were modified.
+The included build script checks timing and implementation DRC before writing
+BUILD_OK.txt; program_ram.tcl requires the bitstream, matching probes and stamp.

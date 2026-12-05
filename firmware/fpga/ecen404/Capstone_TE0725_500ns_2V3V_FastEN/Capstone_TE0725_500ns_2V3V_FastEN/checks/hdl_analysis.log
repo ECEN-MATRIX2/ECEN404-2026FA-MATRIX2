@@ -1,0 +1,20 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/adc_bench_reader.v" into library work
+INFO: [VRFC 10-311] analyzing module adc_bench_reader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/commutation_cell.v" into library work
+INFO: [VRFC 10-311] analyzing module commutation_cell
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/dab_mc_controller.v" into library work
+INFO: [VRFC 10-311] analyzing module dab_mc_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/te0725_clock.v" into library work
+INFO: [VRFC 10-311] analyzing module te0725_clock
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/te0725_control_core.v" into library work
+INFO: [VRFC 10-311] analyzing module te0725_control_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/rtl/te0725_top.v" into library work
+INFO: [VRFC 10-311] analyzing module te0725_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/sim/ads7042_model.sv" into library work
+INFO: [VRFC 10-311] analyzing module ads7042_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/sim/commutation_cell_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module commutation_cell_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/sim/te0725_60hz_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module te0725_60hz_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/Capstone_TE0725_500ns_2V3V_FastEN/sim/te0725_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module te0725_tb

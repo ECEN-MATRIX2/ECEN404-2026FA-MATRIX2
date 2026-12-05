@@ -1,0 +1,9 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/FPGA/TE0725_ADC_Test/build/te0725_adc_test.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,uvm,,,,,,
+C:/FPGA/TE0725_ADC_Test/rtl/adc_bench_reader.v,1792701150,verilog,,C:/FPGA/TE0725_ADC_Test/rtl/adc_test_core.v,,adc_bench_reader,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/TE0725_ADC_Test/rtl/adc_test_core.v,1792701150,verilog,,,,adc_test_core,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/TE0725_ADC_Test/sim/adc_test_tb.sv,1792701150,systemVerilog,,,,adc_test_tb,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/TE0725_ADC_Test/sim/ads7042_model.sv,1792701150,systemVerilog,,C:/FPGA/TE0725_ADC_Test/sim/adc_test_tb.sv,,ads7042_model,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,

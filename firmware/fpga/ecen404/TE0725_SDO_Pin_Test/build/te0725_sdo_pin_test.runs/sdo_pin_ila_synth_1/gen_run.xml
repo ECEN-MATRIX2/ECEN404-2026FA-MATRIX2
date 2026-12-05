@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="sdo_pin_ila_synth_1" LaunchPart="xc7a100tcsg324-2" LaunchTime="1792788026">
+  <File Type="REPORTS-TCL" Name="sdo_pin_ila_reports.tcl"/>
+  <File Type="RDS-UTIL" Name="sdo_pin_ila_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="sdo_pin_ila_utilization_synth.pb"/>
+  <File Type="PA-TCL" Name="sdo_pin_ila.tcl"/>
+  <File Type="RDS-RDS" Name="sdo_pin_ila.vds"/>
+  <File Type="RDS-DCP" Name="sdo_pin_ila.dcp"/>
+  <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/sdo_pin_ila" RelGenDir="$PGENDIR/sdo_pin_ila">
+    <File Path="$PSRCDIR/sources_1/ip/sdo_pin_ila/sdo_pin_ila.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="sdo_pin_ila"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/sdo_pin_ila" RelGenDir="$PGENDIR/sdo_pin_ila">
+    <File Path="$PSRCDIR/sources_1/ip/sdo_pin_ila/sdo_pin_ila.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="sdo_pin_ila"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>

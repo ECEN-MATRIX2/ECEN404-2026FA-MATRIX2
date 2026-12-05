@@ -1,0 +1,8 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/rtl/adc_bench_reader.v,1792701150,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/rtl/adc_test_core.v,,adc_bench_reader,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/rtl/adc_test_core.v,1792701150,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/sim/ads7042_model.sv,,adc_test_core,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/sim/adc_test_tb.sv,1792701150,systemVerilog,,,,adc_test_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/sim/ads7042_model.sv,1792701150,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_ADC_Test/sim/adc_test_tb.sv,,ads7042_model,,,,,,,,

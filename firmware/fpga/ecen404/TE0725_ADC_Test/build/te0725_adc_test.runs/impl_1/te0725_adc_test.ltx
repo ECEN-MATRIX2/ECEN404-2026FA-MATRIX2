@@ -1,0 +1,542 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "100000000"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "u_ila",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "C30A833047BA52038DBC7E3E3214D902",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 11,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "adc_raw",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "adc_raw[11]"
+                                            },
+                                            {
+                                                "name": "adc_raw[10]"
+                                            },
+                                            {
+                                                "name": "adc_raw[9]"
+                                            },
+                                            {
+                                                "name": "adc_raw[8]"
+                                            },
+                                            {
+                                                "name": "adc_raw[7]"
+                                            },
+                                            {
+                                                "name": "adc_raw[6]"
+                                            },
+                                            {
+                                                "name": "adc_raw[5]"
+                                            },
+                                            {
+                                                "name": "adc_raw[4]"
+                                            },
+                                            {
+                                                "name": "adc_raw[3]"
+                                            },
+                                            {
+                                                "name": "adc_raw[2]"
+                                            },
+                                            {
+                                                "name": "adc_raw[1]"
+                                            },
+                                            {
+                                                "name": "adc_raw[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "sample_strobe",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "data_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "frame_error",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "initialized",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "sample_index",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "sample_index[31]"
+                                            },
+                                            {
+                                                "name": "sample_index[30]"
+                                            },
+                                            {
+                                                "name": "sample_index[29]"
+                                            },
+                                            {
+                                                "name": "sample_index[28]"
+                                            },
+                                            {
+                                                "name": "sample_index[27]"
+                                            },
+                                            {
+                                                "name": "sample_index[26]"
+                                            },
+                                            {
+                                                "name": "sample_index[25]"
+                                            },
+                                            {
+                                                "name": "sample_index[24]"
+                                            },
+                                            {
+                                                "name": "sample_index[23]"
+                                            },
+                                            {
+                                                "name": "sample_index[22]"
+                                            },
+                                            {
+                                                "name": "sample_index[21]"
+                                            },
+                                            {
+                                                "name": "sample_index[20]"
+                                            },
+                                            {
+                                                "name": "sample_index[19]"
+                                            },
+                                            {
+                                                "name": "sample_index[18]"
+                                            },
+                                            {
+                                                "name": "sample_index[17]"
+                                            },
+                                            {
+                                                "name": "sample_index[16]"
+                                            },
+                                            {
+                                                "name": "sample_index[15]"
+                                            },
+                                            {
+                                                "name": "sample_index[14]"
+                                            },
+                                            {
+                                                "name": "sample_index[13]"
+                                            },
+                                            {
+                                                "name": "sample_index[12]"
+                                            },
+                                            {
+                                                "name": "sample_index[11]"
+                                            },
+                                            {
+                                                "name": "sample_index[10]"
+                                            },
+                                            {
+                                                "name": "sample_index[9]"
+                                            },
+                                            {
+                                                "name": "sample_index[8]"
+                                            },
+                                            {
+                                                "name": "sample_index[7]"
+                                            },
+                                            {
+                                                "name": "sample_index[6]"
+                                            },
+                                            {
+                                                "name": "sample_index[5]"
+                                            },
+                                            {
+                                                "name": "sample_index[4]"
+                                            },
+                                            {
+                                                "name": "sample_index[3]"
+                                            },
+                                            {
+                                                "name": "sample_index[2]"
+                                            },
+                                            {
+                                                "name": "sample_index[1]"
+                                            },
+                                            {
+                                                "name": "sample_index[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "frame_errors",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "frame_errors[31]"
+                                            },
+                                            {
+                                                "name": "frame_errors[30]"
+                                            },
+                                            {
+                                                "name": "frame_errors[29]"
+                                            },
+                                            {
+                                                "name": "frame_errors[28]"
+                                            },
+                                            {
+                                                "name": "frame_errors[27]"
+                                            },
+                                            {
+                                                "name": "frame_errors[26]"
+                                            },
+                                            {
+                                                "name": "frame_errors[25]"
+                                            },
+                                            {
+                                                "name": "frame_errors[24]"
+                                            },
+                                            {
+                                                "name": "frame_errors[23]"
+                                            },
+                                            {
+                                                "name": "frame_errors[22]"
+                                            },
+                                            {
+                                                "name": "frame_errors[21]"
+                                            },
+                                            {
+                                                "name": "frame_errors[20]"
+                                            },
+                                            {
+                                                "name": "frame_errors[19]"
+                                            },
+                                            {
+                                                "name": "frame_errors[18]"
+                                            },
+                                            {
+                                                "name": "frame_errors[17]"
+                                            },
+                                            {
+                                                "name": "frame_errors[16]"
+                                            },
+                                            {
+                                                "name": "frame_errors[15]"
+                                            },
+                                            {
+                                                "name": "frame_errors[14]"
+                                            },
+                                            {
+                                                "name": "frame_errors[13]"
+                                            },
+                                            {
+                                                "name": "frame_errors[12]"
+                                            },
+                                            {
+                                                "name": "frame_errors[11]"
+                                            },
+                                            {
+                                                "name": "frame_errors[10]"
+                                            },
+                                            {
+                                                "name": "frame_errors[9]"
+                                            },
+                                            {
+                                                "name": "frame_errors[8]"
+                                            },
+                                            {
+                                                "name": "frame_errors[7]"
+                                            },
+                                            {
+                                                "name": "frame_errors[6]"
+                                            },
+                                            {
+                                                "name": "frame_errors[5]"
+                                            },
+                                            {
+                                                "name": "frame_errors[4]"
+                                            },
+                                            {
+                                                "name": "frame_errors[3]"
+                                            },
+                                            {
+                                                "name": "frame_errors[2]"
+                                            },
+                                            {
+                                                "name": "frame_errors[1]"
+                                            },
+                                            {
+                                                "name": "frame_errors[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 31,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "time_us",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "time_us[31]"
+                                            },
+                                            {
+                                                "name": "time_us[30]"
+                                            },
+                                            {
+                                                "name": "time_us[29]"
+                                            },
+                                            {
+                                                "name": "time_us[28]"
+                                            },
+                                            {
+                                                "name": "time_us[27]"
+                                            },
+                                            {
+                                                "name": "time_us[26]"
+                                            },
+                                            {
+                                                "name": "time_us[25]"
+                                            },
+                                            {
+                                                "name": "time_us[24]"
+                                            },
+                                            {
+                                                "name": "time_us[23]"
+                                            },
+                                            {
+                                                "name": "time_us[22]"
+                                            },
+                                            {
+                                                "name": "time_us[21]"
+                                            },
+                                            {
+                                                "name": "time_us[20]"
+                                            },
+                                            {
+                                                "name": "time_us[19]"
+                                            },
+                                            {
+                                                "name": "time_us[18]"
+                                            },
+                                            {
+                                                "name": "time_us[17]"
+                                            },
+                                            {
+                                                "name": "time_us[16]"
+                                            },
+                                            {
+                                                "name": "time_us[15]"
+                                            },
+                                            {
+                                                "name": "time_us[14]"
+                                            },
+                                            {
+                                                "name": "time_us[13]"
+                                            },
+                                            {
+                                                "name": "time_us[12]"
+                                            },
+                                            {
+                                                "name": "time_us[11]"
+                                            },
+                                            {
+                                                "name": "time_us[10]"
+                                            },
+                                            {
+                                                "name": "time_us[9]"
+                                            },
+                                            {
+                                                "name": "time_us[8]"
+                                            },
+                                            {
+                                                "name": "time_us[7]"
+                                            },
+                                            {
+                                                "name": "time_us[6]"
+                                            },
+                                            {
+                                                "name": "time_us[5]"
+                                            },
+                                            {
+                                                "name": "time_us[4]"
+                                            },
+                                            {
+                                                "name": "time_us[3]"
+                                            },
+                                            {
+                                                "name": "time_us[2]"
+                                            },
+                                            {
+                                                "name": "time_us[1]"
+                                            },
+                                            {
+                                                "name": "time_us[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "adc_cs_n_OBUF",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "adc_sclk_OBUF",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "sdo_sync",
+                                        "isBus": false
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+Running: xsim.dir/arty_sim/xsimk.exe -simmode gui -wdb arty_sim.wdb -simrunnum 0 -socket 50954
+Design successfully loaded
+Design Loading Memory Usage: 10456 KB (Peak: 10456 KB)
+Design Loading CPU Usage: 0 ms
+Simulation completed
+Simulation Memory Usage: 14516 KB (Peak: 14516 KB)
+Simulation CPU Usage: 1452 ms

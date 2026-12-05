@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+TE0725_60HZ_SIM_PASS: samples=979 ADC_min=2256 ADC_max=3385 polarity_crossings=5 PWM_periods=2899
+$finish called at time : 50006140 ns : File "C:/FPGA/Capstone_TE0725_500ns_2V3V_FastEN/sim/te0725_60hz_tb.sv" Line 71

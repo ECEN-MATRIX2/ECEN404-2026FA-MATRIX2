@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+TE0725_AUTOSTART_SIM_PASS: samples=6337 periods=2078 widths=4159 phases=2079 positive_sequences=3520 negative_sequences=4799
+$finish called at time : 317254771 ns : File "C:/FPGA/TE0725_AutoStart_500ns/sim/te0725_auto_tb.sv" Line 157
+INFO: xsimkernel Simulation Memory Usage: 20036 KB (Peak: 20036 KB), Simulation CPU Usage: 25733 ms

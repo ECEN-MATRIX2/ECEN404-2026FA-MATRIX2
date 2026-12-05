@@ -1,0 +1,7 @@
+Running: xsim.dir/arty_z7_tb_behav/xsimk.exe -simmode gui -wdb arty_z7_tb_behav.wdb -simrunnum 0 -socket 63028
+Design successfully loaded
+Design Loading Memory Usage: 11412 KB (Peak: 11412 KB)
+Design Loading CPU Usage: 31 ms
+Simulation completed
+Simulation Memory Usage: 18428 KB (Peak: 18428 KB)
+Simulation CPU Usage: 2765 ms

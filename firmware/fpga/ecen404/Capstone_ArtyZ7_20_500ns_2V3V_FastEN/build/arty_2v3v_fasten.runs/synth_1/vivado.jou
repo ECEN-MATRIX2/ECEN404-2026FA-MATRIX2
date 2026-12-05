@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Oct 27 14:12:30 2026
+# Process ID         : 18948
+# Current directory  : C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/synth_1
+# Command line       : vivado.exe -log arty_z7_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source arty_z7_top.tcl
+# Log file           : C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/synth_1/arty_z7_top.vds
+# Journal file       : C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.runs/synth_1\vivado.jou
+# Running On         : RG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 8945HX with Radeon Graphics        
+# CPU Frequency      : 2495 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 32
+# Host memory        : 16962 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 40584 MB
+# Available Virtual  : 15761 MB
+#-----------------------------------------------------------
+source arty_z7_top.tcl -notrace

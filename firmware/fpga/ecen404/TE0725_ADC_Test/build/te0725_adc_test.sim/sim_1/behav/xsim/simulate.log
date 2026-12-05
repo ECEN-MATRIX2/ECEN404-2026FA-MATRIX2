@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+ADC_TEST_SIM_PASS: 40 values/faults, 42 frames, 38 exact 50us periods; calibration, 5MHz SPI, bit order, FPGA-only reset and disabled gates checked.
+$finish called at time : 2108580 ns : File "C:/FPGA/TE0725_ADC_Test/sim/adc_test_tb.sv" Line 92

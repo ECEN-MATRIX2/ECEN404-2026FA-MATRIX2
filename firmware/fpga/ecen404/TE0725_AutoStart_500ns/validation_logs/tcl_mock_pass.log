@@ -1,0 +1,17 @@
+AUTOSTART IMAGE: PWM/EN will start after input qualification; power stage must be disconnected for this bench test.
+ADC=2816 (~2.496 V at carrier); EN=0 fault=0 polarity=1 polarity_ready=1 ADC_init=1 input_ready=1 auto_run=0 locked=1
+Reason=0x00; frame errors=0; frames=65536; gates=0x00
+ADC=2816 (~2.496 V at carrier); EN=0 fault=0 polarity=1 polarity_ready=1 ADC_init=1 input_ready=1 auto_run=0 locked=1
+Reason=0x00; frame errors=0; frames=65536; gates=0x00
+STOP held: EN=0 and all eight gate outputs=0; cold boot will clear this debug hold.
+ADC=2816 (~2.496 V at carrier); EN=1 fault=0 polarity=1 polarity_ready=1 ADC_init=1 input_ready=1 auto_run=1 locked=1
+Reason=0x00; frame errors=0; frames=65536; gates=0x33
+Debug STOP released; automatic start waits for qualified input.
+ADC=2816 (~2.496 V at carrier); EN=0 fault=0 polarity=1 polarity_ready=1 ADC_init=1 input_ready=1 auto_run=0 locked=1
+Reason=0x00; frame errors=0; frames=65536; gates=0x00
+Reset complete with debug STOP held; start_pwm.tcl releases it when ready.
+Programming startup flash: keep carrier power and XMOD connected; matrix power stage must be disconnected.
+TE0725_AUTOSTART_FLASH_VERIFIED
+Flash helper remains in RAM. Power off carrier and XMOD USB before removing XMOD; then cold-boot from carrier power.
+The new image starts PWM/EN automatically when the ADC and sense input qualify.
+TCL_MOCK_PASS: syntax; RAM/stop/start/reset; duplicate flash definitions; erase+blank+program+verify sequencing; changed-image rejection

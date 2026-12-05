@@ -1,0 +1,8 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/adc_bench_reader_legacy.v,1794257677,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/ads7042_model.sv,,adc_bench_reader_legacy,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/sdo_timing_tb.sv,1794257760,systemVerilog,,,,sdo_capture_replay_tb;sdo_timing_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/adc_bench_reader.v,1794257677,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/adc_bench_reader_legacy.v,,adc_bench_reader,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/ads7042_model.sv,1794257677,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/checks/sdo_timing_tb.sv,,ads7042_model,,,,,,,,

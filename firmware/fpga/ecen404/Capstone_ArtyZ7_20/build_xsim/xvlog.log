@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/Capstone_ArtyZ7_20/sim/arty_z7_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module arty_z7_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/Capstone_ArtyZ7_20/sim/commutation_cell_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module commutation_cell_tb

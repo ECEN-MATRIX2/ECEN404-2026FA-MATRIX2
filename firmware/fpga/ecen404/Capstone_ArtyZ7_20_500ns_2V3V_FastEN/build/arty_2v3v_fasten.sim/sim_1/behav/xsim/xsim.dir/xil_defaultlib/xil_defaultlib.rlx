@@ -1,0 +1,11 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,uvm,,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_clock.v,1792617905,verilog,,C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_xadc.v,,arty_clock,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_xadc.v,1792617905,verilog,,C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_z7_top.v,,arty_xadc,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_z7_top.v,1793126625,verilog,,C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/commutation_cell.v,,arty_z7_top,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/commutation_cell.v,1792617905,verilog,,C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/dab_mc_controller.v,,commutation_cell,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/dab_mc_controller.v,1793126625,verilog,,,,dab_mc_controller,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_z7_tb.sv,1793126625,systemVerilog,,,,arty_z7_tb,,uvm,../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef,,,,,

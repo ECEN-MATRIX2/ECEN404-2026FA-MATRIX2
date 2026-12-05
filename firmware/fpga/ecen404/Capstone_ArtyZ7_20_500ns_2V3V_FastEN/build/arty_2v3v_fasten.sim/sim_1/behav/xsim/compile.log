@@ -1,0 +1,14 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_clock.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module arty_clock
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_xadc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module arty_xadc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/arty_z7_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module arty_z7_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/commutation_cell.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module commutation_cell
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/rtl/dab_mc_controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dab_mc_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/sim/arty_z7_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module arty_z7_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/FPGA/Capstone_ArtyZ7_20_500ns_2V3V_FastEN/build/arty_2v3v_fasten.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

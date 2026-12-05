@@ -1,0 +1,12 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/adc_bench_reader.v,1794257677,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/commutation_cell.v,,adc_bench_reader,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/commutation_cell.v,1793312390,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/dab_mc_controller.v,,commutation_cell,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/dab_mc_controller.v,1793312390,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/te0725_control_core.v,,dab_mc_controller,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/rtl/te0725_control_core.v,1793312390,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/ads7042_model.sv,,te0725_control_core,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/ads7042_model.sv,1794257677,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/commutation_cell_tb.sv,,ads7042_model,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/commutation_cell_tb.sv,1793312390,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/te0725_tb.sv,,commutation_cell_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/te0725_60hz_tb.sv,1793312509,systemVerilog,,,,te0725_60hz_tb,,,,,,,,
+C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/te0725_tb.sv,1793312508,systemVerilog,,C:/Users/mrric/Documents/Codex/2026-09-12/oka/outputs/TE0725_SDO_Timing/sim/te0725_60hz_tb.sv,,te0725_tb,,,,,,,,

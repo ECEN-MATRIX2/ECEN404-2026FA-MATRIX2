@@ -1,0 +1,11 @@
+# Only declared properties are managed. Keep cloud defaults and provider secrets
+# outside this file. Schema deploys use db push --skip-vault.
+project_id = "scooter-app"
+
+[auth]
+site_url = "https://matrix2-account.supermesa18.chatgpt.site/"
+additional_redirect_urls = ["your-new-scheme://auth/reset-password", "your-new-scheme://auth/callback", "matrix2-preview://auth/callback", "https://matrix2-account.supermesa18.chatgpt.site/"]
+minimum_password_length = 12
+
+[auth.email]
+enable_confirmations = true

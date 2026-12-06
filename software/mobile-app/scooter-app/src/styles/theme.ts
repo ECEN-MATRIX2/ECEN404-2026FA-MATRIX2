@@ -30,3 +30,15 @@ export const theme = {
     caption: 11,
   },
 };
+
+// Shared maroon and white palette for the dashboard and its cards.
+export const dashboardTheme = {
+  bg: "#F8F5F6",
+  surface: "#FFFFFF",
+  raised: "#FFF0F4",
+  border: "#E6CDD3",
+  text: "#2B141A",
+  muted: "#795A63",
+  accent: "#7A0019",
+  green: "#7A0019",
+};

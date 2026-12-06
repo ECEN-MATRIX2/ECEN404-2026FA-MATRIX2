@@ -6,82 +6,100 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { signIn, signInWithGoogle, signUp } from "../lib/auth";
+import {
+  requestPasswordReset,
+  resendConfirmationEmail,
+  signIn,
+  signInWithGoogle,
+  signUp,
+} from "../lib/auth";
+import { normalizeEmail, validateNewPassword } from "../lib/authValidation";
 import { theme } from "../styles/theme";
+import { openPrivacyPolicy, privacyPolicyUrl } from "../lib/releaseLinks";
 
 export default function AuthScreen() {
+  const { height } = useWindowDimensions();
+  const compact = height < 740;
   const [identifier, setIdentifier] = useState("");
+  const [creatingAccount, setCreatingAccount] = useState(false);
+  const [confirmation, setConfirmation] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [forgotPassword, setForgotPassword] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
-  function validateCredentials() {
-    const normalizedIdentifier = identifier.trim();
-    if (!normalizedIdentifier || !password) {
-      Alert.alert("Missing info", "Enter both username/email and password.");
-      return null;
+  async function runAuthAction(title: string, action: () => Promise<void>) {
+    if (loading) return;
+    setLoading(true);
+    try {
+      await action();
+    } catch (error) {
+      Alert.alert(title, error instanceof Error ? error.message : "Please try again.");
+    } finally {
+      setLoading(false);
     }
-    if (normalizedIdentifier.length < 3) {
-      Alert.alert("Invalid username/email", "Enter at least 3 characters.");
-      return null;
-    }
-    if (password.length < 6) {
-      Alert.alert("Weak password", "Password must be at least 6 characters.");
-      return null;
-    }
-    return { identifier: normalizedIdentifier, password };
   }
 
   async function handleSignIn() {
-    const creds = validateCredentials();
-    if (!creds) return;
-
-    setLoading(true);
-    const { error } = await signIn(creds.identifier, creds.password);
-    setLoading(false);
-
-    if (error) {
-      Alert.alert("Sign in failed", error.message);
-    }
+    await runAuthAction("Sign in failed", async () => {
+      if (!password) throw new Error("Enter your password.");
+      const { error } = await signIn(identifier, password);
+      if (error) throw error;
+    });
   }
 
   async function handleSignUp() {
-    const creds = validateCredentials();
-    if (!creds) return;
+    await runAuthAction("Sign up failed", async () => {
+      normalizeEmail(identifier);
+      validateNewPassword(password);
+      if (password !== confirmation) throw new Error("Enter the same password in both fields.");
+      const { data, error } = await signUp(identifier, password);
+      if (error) throw error;
+      setPassword("");
+      setConfirmation("");
+      if (!data.session) Alert.alert("Check your email", "If this address is eligible for signup, you will receive an email to confirm your account. Confirm your email, then return to MATRIX2 to sign in.");
+    });
+  }
 
-    setLoading(true);
-    const { error } = await signUp(creds.identifier, creds.password);
-    setLoading(false);
-
-    if (error) {
-      Alert.alert("Sign up failed", error.message);
-      return;
-    }
-
-    Alert.alert(
-      "Check your email",
-      "If email confirmation is enabled, confirm your account then sign in."
-    );
+  async function handleResendConfirmation() {
+    await runAuthAction("Verification email failed", async () => {
+      const { error } = await resendConfirmationEmail(identifier);
+      if (error) throw error;
+      Alert.alert("Check your email", "If your account is awaiting verification, a new confirmation link has been sent. Confirm your email, then return to MATRIX2 to sign in.");
+    });
   }
 
   async function handleGoogleSignIn() {
-    setLoading(true);
-    const { error } = await signInWithGoogle();
-    setLoading(false);
-
-    if (error) {
-      Alert.alert("Google sign in failed", error.message);
-    }
+    await runAuthAction("Google sign in failed", async () => {
+      const { error } = await signInWithGoogle();
+      if (error) throw error;
+    });
   }
+
+  async function handleForgotPassword() {
+    await runAuthAction("Reset request failed", async () => {
+      const { error } = await requestPasswordReset(resetEmail);
+      if (error) throw error;
+      Alert.alert("Check your email", "If an account exists for this email, you will receive a reset link. Open the email on any device and choose your new password on the secure MATRIX2 page.");
+      setForgotPassword(false);
+    });
+  }
+
 
   return (
     <SafeAreaView style={styles.safe}>
+      <StatusBar style="dark" />
       <View style={styles.backdrop}>
         <View style={[styles.glowOrb, styles.glowOrbPrimary]} />
         <View style={[styles.glowOrb, styles.glowOrbAccent]} />
@@ -91,90 +109,301 @@ export default function AuthScreen() {
         style={styles.container}
       >
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, compact && styles.scrollContentCompact]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.heroCard}>
+          <View style={[styles.heroCard, compact && styles.heroCardCompact]}>
             <View style={styles.brandRow}>
               <View style={styles.logoBadge}>
                 <MaterialCommunityIcons
                   name="scooter-electric"
-                  size={24}
+                  size={32}
                   color="#7A0019"
                 />
               </View>
               <Text style={styles.brandEyebrow}>MATRIX2</Text>
             </View>
-            <Text style={styles.title}>Urban rides. Smart control.</Text>
+            <Text style={[styles.title, compact && styles.titleCompact]}>Every ride. A little smarter.</Text>
             <Text style={styles.subtitle}>
-              Connect to your scooter, check live performance, and start every ride with confidence.
+              Your city is waiting. Connect your scooter and make the most of
+              every mile.
             </Text>
             <View style={styles.featureRow}>
-              <Text style={styles.featureChip}>Real-time telemetry</Text>
-              <Text style={styles.featureChip}>BLE diagnostics</Text>
-              <Text style={styles.featureChip}>Ride intelligence</Text>
+              <View style={styles.featureChip}>
+                <MaterialCommunityIcons
+                  name="speedometer"
+                  size={14}
+                  color="#7A0019"
+                />
+                <Text style={styles.featureText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Live stats</Text>
+              </View>
+              <View style={styles.featureChip}>
+                <MaterialCommunityIcons
+                  name="map-marker-path"
+                  size={14}
+                  color="#7A0019"
+                />
+                <Text style={styles.featureText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Find your way</Text>
+              </View>
+              <View style={styles.featureChip}>
+                <MaterialCommunityIcons
+                  name="battery-charging"
+                  size={14}
+                  color="#7A0019"
+                />
+                <Text style={styles.featureText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>Stay charged</Text>
+              </View>
             </View>
           </View>
 
-          <View style={styles.card}>
-            <Text style={styles.formTitle}>Sign in to continue</Text>
+          <View style={[styles.card, compact && styles.cardCompact]}>
+            <Text style={styles.formTitle}>
+              {forgotPassword ? "Reset your password" : creatingAccount ? "Create your account" : "Welcome back"}
+            </Text>
             <Text style={styles.formHint}>
-              Email or username works. Username is mapped to test email format.
+              {forgotPassword
+                ? "Enter your account email and we’ll send you a secure reset link."
+                : creatingAccount ? "A real email is required for account recovery. Use at least 12 characters for your password." : "Sign in with your account email."}
             </Text>
 
-            <TextInput
-              value={identifier}
-              onChangeText={setIdentifier}
-              autoCapitalize="none"
-              placeholder="Email or username"
-              placeholderTextColor="#8B6B73"
-              style={styles.input}
-            />
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              placeholder="Password"
-              placeholderTextColor="#8B6B73"
-              style={styles.input}
-            />
+            {forgotPassword ? (
+              <>
+                <View style={styles.inputRow}>
+                  <MaterialCommunityIcons
+                    name="email-outline"
+                    size={20}
+                    color="#8B6B73"
+                  />
+                  <TextInput
+                    accessibilityLabel="Account email"
+                    value={resetEmail}
+                    onChangeText={setResetEmail}
+                    autoCapitalize="none"
+                    autoComplete="email"
+                    keyboardType="email-address"
+                    placeholder="Email address"
+                    placeholderTextColor="#8B6B73"
+                    style={styles.input}
+                    onSubmitEditing={handleForgotPassword}
+                  />
+                </View>
+                <Pressable
+                  disabled={loading}
+                  onPress={handleForgotPassword}
+                  style={[
+                    styles.primaryButton,
+                    loading && styles.buttonDisabled,
+                  ]}
+                >
+                  <MaterialCommunityIcons
+                    name="email-fast-outline"
+                    size={19}
+                    color="#FFFFFF"
+                  />
+                  <Text style={styles.primaryButtonText}>Send Reset Link</Text>
+                </Pressable>
+                <Pressable
+                  disabled={loading}
+                  onPress={() => setForgotPassword(false)}
+                  style={styles.linkButton}
+                >
+                  <MaterialCommunityIcons
+                    name="arrow-left"
+                    size={16}
+                    color="#7A0019"
+                  />
+                  <Text style={styles.linkText}>Back to sign in</Text>
+                </Pressable>
+              </>
+            ) : (
+              <>
+                <View style={styles.inputRow}>
+                  <MaterialCommunityIcons
+                    name="account-outline"
+                    size={20}
+                    color="#8B6B73"
+                  />
+                  <TextInput
+                    accessibilityLabel="Email address"
+                    keyboardType="email-address"
+                    autoComplete="email"
+                    autoCorrect={false}
+                    editable={!loading}
+                    value={identifier}
+                    onChangeText={setIdentifier}
+                    autoCapitalize="none"
+                    placeholder="Email address"
+                    placeholderTextColor="#8B6B73"
+                    style={styles.input}
+                  />
+                </View>
+                <View style={styles.inputRow}>
+                  <MaterialCommunityIcons
+                    name="lock-outline"
+                    size={20}
+                    color="#8B6B73"
+                  />
+                  <TextInput
+                    accessibilityLabel="Password"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPassword}
+                    onSubmitEditing={() => {
+                      if (!loading) void (creatingAccount ? handleSignUp() : handleSignIn());
+                    }}
+                    returnKeyType="go"
+                    placeholder="Password"
+                    placeholderTextColor="#8B6B73"
+                    style={styles.input}
+                  />
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    onPress={() => setShowPassword((value) => !value)}
+                    style={styles.eyeButton}
+                  >
+                    <MaterialCommunityIcons
+                      name={showPassword ? "eye-off-outline" : "eye-outline"}
+                      size={20}
+                      color="#8B6B73"
+                    />
+                  </Pressable>
+                </View>
+                {creatingAccount && (
+                  <View style={styles.inputRow}>
+                    <TextInput
+                      accessibilityLabel="Confirm password"
+                      value={confirmation}
+                      onChangeText={setConfirmation}
+                      secureTextEntry={!showConfirmation}
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      editable={!loading}
+                      placeholder="Confirm password"
+                      style={styles.input}
+                    />
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={showConfirmation ? "Hide confirm password" : "Show confirm password"}
+                      onPress={() => setShowConfirmation((value) => !value)}
+                      style={styles.eyeButton}
+                    >
+                      <MaterialCommunityIcons
+                        name={showConfirmation ? "eye-off-outline" : "eye-outline"}
+                        size={20}
+                        color="#8B6B73"
+                      />
+                    </Pressable>
+                  </View>
+                )}
+                <Pressable
+                  disabled={loading}
+                  onPress={() => {
+                    setResetEmail(identifier.includes("@") ? identifier : "");
+                    setForgotPassword(true);
+                  }}
+                  style={styles.forgotButton}
+                >
+                  <MaterialCommunityIcons
+                    name="key-outline"
+                    size={14}
+                    color="#7A0019"
+                  />
+                  <Text style={styles.linkText}>Forgot password?</Text>
+                </Pressable>
 
-            <Pressable
-              disabled={loading}
-              onPress={handleSignIn}
-              style={[styles.primaryButton, loading ? styles.buttonDisabled : undefined]}
-            >
-              <Text style={styles.primaryButtonText}>Sign In</Text>
-            </Pressable>
+                <Pressable
+                  disabled={loading}
+                  onPress={creatingAccount ? handleSignUp : handleSignIn}
+                  style={[
+                    styles.primaryButton,
+                    loading ? styles.buttonDisabled : undefined,
+                  ]}
+                >
+                  <Text style={styles.primaryButtonText}>
+                    {loading ? "Please wait…" : creatingAccount ? "Create Account" : "Sign In"}
+                  </Text>
+                  <MaterialCommunityIcons
+                    name="arrow-right"
+                    size={19}
+                    color="#FFFFFF"
+                  />
+                </Pressable>
 
-            <Pressable
-              disabled={loading}
-              onPress={handleGoogleSignIn}
-              style={[styles.googleButton, loading ? styles.buttonDisabled : undefined]}
-            >
-              <MaterialCommunityIcons
-                name="google"
-                size={18}
-                color="#7A0019"
-                style={styles.googleIcon}
-              />
-              <Text style={styles.googleButtonText}>Continue with Google</Text>
-            </Pressable>
+                <Pressable
+                  disabled={loading}
+                  onPress={handleResendConfirmation}
+                  accessibilityRole="button"
+                  accessibilityHint="Send a new verification link to the email address entered above"
+                  style={styles.linkButton}
+                >
+                  <Text style={styles.linkText}>Resend verification email</Text>
+                </Pressable>
 
-            <Pressable
-              disabled={loading}
-              onPress={handleSignUp}
-              style={[
-                styles.secondaryButton,
-                loading ? styles.buttonDisabled : undefined,
-              ]}
-            >
-              <Text style={styles.secondaryButtonText}>Create Account</Text>
-            </Pressable>
+                <Pressable
+                  disabled={loading}
+                  onPress={handleGoogleSignIn}
+                  style={[
+                    styles.googleButton,
+                    loading ? styles.buttonDisabled : undefined,
+                  ]}
+                >
+                  <MaterialCommunityIcons
+                    name="google"
+                    size={18}
+                    color="#7A0019"
+                    style={styles.googleIcon}
+                  />
+                  <Text style={styles.googleButtonText}>
+                    Continue with Google
+                  </Text>
+                </Pressable>
 
-            {loading ? <ActivityIndicator color={theme.colors.primary} /> : null}
+                <Pressable
+                  disabled={loading}
+                  onPress={() => { setCreatingAccount(!creatingAccount); setPassword(""); setConfirmation(""); setShowConfirmation(false); }}
+                  style={[
+                    styles.secondaryButton,
+                    loading ? styles.buttonDisabled : undefined,
+                  ]}
+                >
+                  <MaterialCommunityIcons
+                    name="account-plus-outline"
+                    size={19}
+                    color="#7A0019"
+                  />
+                  <Text style={styles.secondaryButtonText}>{creatingAccount ? "Back to Sign In" : "Create Account"}</Text>
+                </Pressable>
+              </>
+            )}
+
+            {loading ? (
+              <ActivityIndicator color={theme.colors.primary} />
+            ) : null}
           </View>
+          <View style={styles.privacy}>
+            <MaterialCommunityIcons
+              name="shield-lock-outline"
+              size={14}
+              color="#8B6B73"
+            />
+            <Text style={styles.privacyText}>
+              Connected to your ride. Designed around you.
+            </Text>
+          </View>
+          {privacyPolicyUrl && (
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel="Privacy policy"
+              onPress={() => void openPrivacyPolicy()}
+              style={styles.privacy}
+            >
+              <Text style={styles.privacyText}>Privacy policy</Text>
+            </Pressable>
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -216,25 +445,46 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     justifyContent: "center",
-    padding: theme.spacing.l,
-    gap: theme.spacing.l,
+    paddingHorizontal: 12,
+    paddingVertical: 16,
+    gap: 12,
+    width: "100%",
+    maxWidth: 510,
+    alignSelf: "center",
+  },
+  scrollContentCompact: {
+    paddingVertical: 8,
+    gap: 8,
+  },
+  heroCardCompact: {
+    padding: 12,
+    gap: 6,
+  },
+  cardCompact: {
+    padding: 12,
+    gap: 6,
+  },
+  titleCompact: {
+    fontSize: 20,
+    lineHeight: 24,
   },
   heroCard: {
     backgroundColor: "rgba(255, 255, 255, 0.92)",
-    borderRadius: 24,
+    borderRadius: 28,
     borderWidth: 1,
     borderColor: "rgba(122, 0, 25, 0.18)",
-    padding: theme.spacing.l,
-    gap: theme.spacing.m,
+    padding: 16,
+    gap: 8,
   },
   brandRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.spacing.s,
+    justifyContent: "center",
+    gap: 10,
   },
   logoBadge: {
-    width: 42,
-    height: 42,
+    width: 52,
+    height: 52,
     borderRadius: 14,
     backgroundColor: "rgba(122, 0, 25, 0.12)",
     alignItems: "center",
@@ -242,40 +492,45 @@ const styles = StyleSheet.create({
   },
   brandEyebrow: {
     color: "#7A0019",
-    fontSize: 12,
+    fontSize: 26,
     fontWeight: "800",
     letterSpacing: 1.5,
   },
   card: {
     backgroundColor: "rgba(255, 255, 255, 0.97)",
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     borderColor: "rgba(122, 0, 25, 0.15)",
-    padding: theme.spacing.l,
-    gap: theme.spacing.m,
+    padding: 16,
+    gap: 8,
   },
   title: {
     color: "#2B141A",
-    fontSize: 28,
-    fontWeight: "800",
-    lineHeight: 34,
+    fontSize: 22,
+    fontWeight: "700",
+    lineHeight: 27,
+    letterSpacing: -0.5,
+    textAlign: "center",
   },
   subtitle: {
     color: "#6F4A54",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: "center",
   },
   featureRow: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: theme.spacing.s,
+    flexWrap: "nowrap",
+    justifyContent: "center",
+    gap: 6,
   },
   featureChip: {
-    color: "#7A0019",
-    fontSize: 11,
-    fontWeight: "700",
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    flexDirection: "row",
+    alignItems: "center",
+    flexShrink: 1,
+    gap: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: "rgba(122, 0, 25, 0.25)",
@@ -285,25 +540,39 @@ const styles = StyleSheet.create({
     color: "#2B141A",
     fontSize: 18,
     fontWeight: "700",
+    textAlign: "center",
   },
   formHint: {
     color: "#6F4A54",
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: 16,
+    textAlign: "center",
   },
   input: {
+    flex: 1,
+    minWidth: 0,
+    color: "#2B141A",
+    paddingVertical: 11,
+    fontSize: 14,
+  },
+  inputRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
     borderWidth: 1,
     borderColor: "rgba(122, 0, 25, 0.22)",
     backgroundColor: "#FFF9FB",
-    color: "#2B141A",
     borderRadius: theme.radius.m,
     paddingHorizontal: theme.spacing.m,
-    paddingVertical: 12,
   },
   primaryButton: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 10,
+    minHeight: 44,
     backgroundColor: "#7A0019",
     borderRadius: theme.radius.m,
-    paddingVertical: 13,
+    paddingVertical: 10,
     alignItems: "center",
   },
   primaryButtonText: {
@@ -312,11 +581,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   secondaryButton: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 8,
     borderWidth: 1,
     borderColor: "rgba(122, 0, 25, 0.28)",
     borderRadius: theme.radius.m,
     backgroundColor: "#FFF3F6",
-    paddingVertical: 13,
+    minHeight: 44,
+    paddingVertical: 10,
     alignItems: "center",
   },
   googleButton: {
@@ -324,7 +597,8 @@ const styles = StyleSheet.create({
     borderColor: "rgba(122, 0, 25, 0.24)",
     borderRadius: theme.radius.m,
     backgroundColor: "#FFFFFF",
-    paddingVertical: 12,
+    minHeight: 44,
+    paddingVertical: 10,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
@@ -345,4 +619,33 @@ const styles = StyleSheet.create({
   buttonDisabled: {
     opacity: 0.6,
   },
+  forgotButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    minHeight: 32,
+    alignSelf: "flex-end",
+    paddingVertical: 2,
+  },
+  linkButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    alignSelf: "center",
+    padding: 6,
+  },
+  linkText: {
+    color: "#7A0019",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  featureText: { color: "#7A0019", fontSize: 10, fontWeight: "600", flexShrink: 1 },
+  eyeButton: { paddingVertical: 10, paddingLeft: 6 },
+  privacy: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+  privacyText: { fontSize: 10, color: "#8B6B73" },
 });

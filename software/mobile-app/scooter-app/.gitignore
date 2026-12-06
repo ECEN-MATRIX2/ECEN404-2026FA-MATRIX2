@@ -31,7 +31,13 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+credentials.json
+credentials/
+.local/
+artifacts/
+supabase/.temp/
 
 # typescript
 *.tsbuildinfo

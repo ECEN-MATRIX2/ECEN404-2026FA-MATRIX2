@@ -11,7 +11,8 @@ describe("custom reader telemetry parser", () => {
     curr_out_v: 1.16,
     board_temp_f: 83.33,
     wheel_speed_mph: 0,
-    speed_hall_raw: 1,
+    motor_vm_v: 36.095,
+    battery_percent: 51.02,
     brake_active: false,
     gnss_fix: false,
     lat: null,
@@ -32,7 +33,7 @@ describe("custom reader telemetry parser", () => {
   test("rejects invalid packet types", () => {
     const badPacket = {
       ...samplePacket,
-      speed_hall_raw: 1.5,
+      battery_percent: "51.02",
     };
 
     expect(isCustomReaderTelemetryPacket(badPacket)).toBe(false);

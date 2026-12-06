@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://lbnnepurdgjhkozjjpzr.supabase.co; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Delete your MATRIX2 account</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="delete-account.js"></script>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./">MATRIX<span>2</span></a>
+    <div class="rule"></div>
+    <p class="eyebrow">YOUR ACCOUNT, YOUR CHOICE</p>
+    <h1>Delete your account.</h1>
+    <p id="intro">Sign in to permanently delete your MATRIX2 account and its cloud ride data. You can also delete your account from the MATRIX2 app's Account section.</p>
+    <p id="message" role="status" aria-live="polite"></p>
+    <form id="login">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="sign-in" class="primary" type="submit">Sign in to continue <span aria-hidden="true">→</span></button>
+      <p class="hint">If you use Google sign-in or forgot your password, choose “Forgot password” in MATRIX2 to set a password, then return here.</p>
+    </form>
+    <section id="confirm" hidden>
+      <p>You are signed in. Deleting your account removes your profile, cloud rides, and telemetry. This cannot be undone.</p>
+      <p class="hint">Offline copies may remain on your devices. Clear MATRIX2's app data or uninstall it on those devices to remove those copies.</p>
+      <form id="delete">
+        <label for="confirmation">Type DELETE to confirm</label>
+        <input id="confirmation" autocomplete="off" spellcheck="false" required>
+        <button id="delete-button" class="primary" type="submit">Delete permanently</button>
+      </form>
+      <button id="cancel" class="secondary" type="button">Cancel and sign out</button>
+    </section>
+    <footer><a href="privacy.html">Privacy policy</a> · MATRIX2 · ELECTRIC MOBILITY</footer>
+  </main>
+</body>
+</html>

@@ -1,13 +1,21 @@
 import { StyleSheet, Text, View } from "react-native";
 import { theme } from "../styles/theme";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 type Tone = "neutral" | "ok" | "warn" | "bad";
 
 function toneColors(tone: Tone) {
-  if (tone === "ok") return { bg: "#ECFDF3", text: theme.colors.success, border: "#86EFAC" };
-  if (tone === "warn") return { bg: "#FFFBEB", text: theme.colors.warning, border: "#FCD34D" };
-  if (tone === "bad") return { bg: "#FEF2F2", text: theme.colors.danger, border: "#FCA5A5" };
-  return { bg: theme.colors.surface2, text: theme.colors.text, border: theme.colors.border };
+  if (tone === "ok")
+    return { bg: "#ECFDF3", text: theme.colors.success, border: "#86EFAC" };
+  if (tone === "warn")
+    return { bg: "#FFFBEB", text: theme.colors.warning, border: "#FCD34D" };
+  if (tone === "bad")
+    return { bg: "#FEF2F2", text: theme.colors.danger, border: "#FCA5A5" };
+  return {
+    bg: theme.colors.surface2,
+    text: theme.colors.text,
+    border: theme.colors.border,
+  };
 }
 
 export default function StatusChip({
@@ -19,7 +27,22 @@ export default function StatusChip({
 }) {
   const c = toneColors(tone);
   return (
-    <View style={[styles.chip, { backgroundColor: c.bg, borderColor: c.border }]}>
+    <View
+      style={[styles.chip, { backgroundColor: c.bg, borderColor: c.border }]}
+    >
+      <MaterialCommunityIcons
+        name={
+          tone === "ok"
+            ? "check-circle-outline"
+            : tone === "bad"
+              ? "link-off"
+              : tone === "warn"
+                ? "alert-circle-outline"
+                : "information-outline"
+        }
+        size={12}
+        color={c.text}
+      />
       <Text style={[styles.text, { color: c.text }]}>{label}</Text>
     </View>
   );
@@ -27,6 +50,9 @@ export default function StatusChip({
 
 const styles = StyleSheet.create({
   chip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
     alignSelf: "flex-start",
     borderRadius: 999,
     borderWidth: 1,

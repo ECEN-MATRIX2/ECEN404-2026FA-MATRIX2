@@ -1,4 +1,4 @@
-# MATRIX2: matrix converter and electric scooter project
+# ECEN404 2026FA MATRIX2
 
 Start with the subsystem guides below. Each project keeps its own source, libraries, build scripts and validation notes.
 

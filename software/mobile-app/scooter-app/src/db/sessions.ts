@@ -3,10 +3,10 @@ import { db } from "./database";
 export type SessionSummary = {
   duration_s: number;
   total_distance_km: number;
-  max_speed_kph: number;
-  avg_speed_kph: number;
-  min_voltage_v: number;
-  max_temp_c: number;
+  max_speed_kph: number | null;
+  avg_speed_kph: number | null;
+  min_voltage_v: number | null;
+  max_temp_c: number | null;
 };
 
 export type CompletedSessionLog = {
@@ -47,10 +47,10 @@ export type SessionSampleLog = {
   created_at: string | null;
 };
 
-export function createSession(sessionId: string, startTime: string) {
+export function createSession(sessionId: string, startTime: string, userId: string) {
   db.runSync(
-    `INSERT INTO sessions (id, start_time, status) VALUES (?, ?, ?)`,
-    [sessionId, startTime, "active"]
+    `INSERT INTO sessions (id, start_time, status, user_id) VALUES (?, ?, ?, ?)`,
+    [sessionId, startTime, "active", userId]
   );
 }
 
@@ -58,14 +58,14 @@ export function insertSessionSample(
   sessionId: string,
   packet: {
     ts_ms: number;
-    pack_voltage_v: number;
-    pack_current_a: number;
-    board_temp_c: number;
-    board_temp_f: number;
-    wheel_speed_kph: number;
-    wheel_speed_mph: number;
-    brake_active: boolean;
-    gnss_fix: boolean;
+    pack_voltage_v: number | null;
+    pack_current_a: number | null;
+    board_temp_c: number | null;
+    board_temp_f: number | null;
+    wheel_speed_kph: number | null;
+    wheel_speed_mph: number | null;
+    brake_active: boolean | null;
+    gnss_fix: boolean | null;
     lat: number | null;
     lng: number | null;
     alt_m: number | null;
@@ -93,8 +93,8 @@ export function insertSessionSample(
       packet.board_temp_f,
       packet.wheel_speed_kph,
       packet.wheel_speed_mph,
-      packet.brake_active ? 1 : 0,
-      packet.gnss_fix ? 1 : 0,
+      packet.brake_active === null ? null : packet.brake_active ? 1 : 0,
+      packet.gnss_fix === null ? null : packet.gnss_fix ? 1 : 0,
       packet.lat,
       packet.lng,
       packet.alt_m,
@@ -130,11 +130,11 @@ export function computeSessionSummaryFromSamples(
     [sessionId]
   );
 
-  const speedSeries = db.getAllSync<{ ts_ms: number; wheel_speed_kph: number }>(
+  const speedSeries = db.getAllSync<{ ts_ms: number; wheel_speed_kph: number | null }>(
     `SELECT ts_ms, wheel_speed_kph
      FROM session_samples
      WHERE session_id = ?
-     ORDER BY ts_ms ASC`,
+     ORDER BY id ASC`,
     [sessionId]
   );
 
@@ -143,7 +143,9 @@ export function computeSessionSummaryFromSamples(
     const prev = speedSeries[i - 1];
     const cur = speedSeries[i];
     const dtSeconds = (cur.ts_ms - prev.ts_ms) / 1000;
-    if (!Number.isFinite(dtSeconds) || dtSeconds <= 0) continue;
+    // Device uptime can reset. A long BLE gap is not evidence of distance ridden.
+    if (!Number.isFinite(dtSeconds) || dtSeconds <= 0 || dtSeconds > 3) continue;
+    if (prev.wheel_speed_kph === null || cur.wheel_speed_kph === null) continue;
     const avgSpeedKph = (prev.wheel_speed_kph + cur.wheel_speed_kph) / 2;
     totalDistanceKm += (avgSpeedKph * dtSeconds) / 3600;
   }
@@ -155,10 +157,10 @@ export function computeSessionSummaryFromSamples(
   return {
     duration_s: durationS,
     total_distance_km: totalDistanceKm,
-    max_speed_kph: aggregate?.max_speed_kph ?? 0,
-    avg_speed_kph: aggregate?.avg_speed_kph ?? 0,
-    min_voltage_v: aggregate?.min_voltage_v ?? 0,
-    max_temp_c: aggregate?.max_temp_c ?? 0,
+    max_speed_kph: aggregate?.max_speed_kph ?? null,
+    avg_speed_kph: aggregate?.avg_speed_kph ?? null,
+    min_voltage_v: aggregate?.min_voltage_v ?? null,
+    max_temp_c: aggregate?.max_temp_c ?? null,
   };
 }
 
@@ -187,7 +189,7 @@ export function finalizeSession(
   );
 }
 
-export function getCompletedSessionLogs(limit = 50): CompletedSessionLog[] {
+export function getCompletedSessionLogs(userId: string, limit = 50): CompletedSessionLog[] {
   return db.getAllSync<CompletedSessionLog>(
     `SELECT
       s.id,
@@ -206,14 +208,14 @@ export function getCompletedSessionLogs(limit = 50): CompletedSessionLog[] {
         WHERE ss.session_id = s.id
       ) AS sample_count
     FROM sessions s
-    WHERE s.status = ?
+    WHERE s.status = ? AND s.user_id = ?
     ORDER BY COALESCE(s.end_time, s.start_time) DESC
     LIMIT ?`,
-    ["completed", limit]
+    ["completed", userId, limit]
   );
 }
 
-export function getSessionSamples(sessionId: string, limit = 10): SessionSampleLog[] {
+export function getSessionSamples(sessionId: string, userId: string, limit = 10): SessionSampleLog[] {
   return db.getAllSync<SessionSampleLog>(
     `SELECT
       id,
@@ -238,14 +240,14 @@ export function getSessionSamples(sessionId: string, limit = 10): SessionSampleL
       fault_flags,
       created_at
     FROM session_samples
-    WHERE session_id = ?
-    ORDER BY ts_ms DESC
+    WHERE session_id = ? AND EXISTS (SELECT 1 FROM sessions s WHERE s.id = session_samples.session_id AND s.user_id = ?)
+    ORDER BY id DESC
     LIMIT ?`,
-    [sessionId, limit]
+    [sessionId, userId, limit]
   );
 }
 
-export function getAllSessionSamples(sessionId: string): SessionSampleLog[] {
+export function getAllSessionSamples(sessionId: string, userId: string): SessionSampleLog[] {
   return db.getAllSync<SessionSampleLog>(
     `SELECT
       id,
@@ -270,8 +272,8 @@ export function getAllSessionSamples(sessionId: string): SessionSampleLog[] {
       fault_flags,
       created_at
     FROM session_samples
-    WHERE session_id = ?
-    ORDER BY ts_ms DESC`,
-    [sessionId]
+    WHERE session_id = ? AND EXISTS (SELECT 1 FROM sessions s WHERE s.id = session_samples.session_id AND s.user_id = ?)
+    ORDER BY id DESC`,
+    [sessionId, userId]
   );
 }

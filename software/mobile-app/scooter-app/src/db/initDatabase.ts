@@ -86,6 +86,8 @@ export function initDatabase() {
   `);
 
   // Additive migrations for existing installs.
+  ensureColumn("sessions", "user_id", "TEXT");
+  db.execSync("CREATE INDEX IF NOT EXISTS idx_sessions_owner ON sessions(user_id, start_time);");
   ensureColumn("session_samples", "board_temp_f", "REAL");
   ensureColumn("session_samples", "wheel_speed_mph", "REAL");
   ensureColumn("session_samples", "gnss_fix", "INTEGER");

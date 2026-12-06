@@ -1,0 +1,58 @@
+import { act } from 'react';
+import { Alert, TextInput } from 'react-native';
+import AccountSettings from './AccountSettings';
+import { useAuth } from '../providers/AuthProvider';
+import { useRideSession } from '../context/RideSessionContext';
+import { useConnection } from '../context/ConnectionContext';
+import { deleteCurrentAccount } from '../lib/accountDeletion';
+import { openPrivacyPolicy } from '../lib/releaseLinks';
+const { create } = require('react-test-renderer');
+jest.mock('../providers/AuthProvider', () => ({ useAuth: jest.fn() }));
+jest.mock('../context/RideSessionContext', () => ({ useRideSession: jest.fn() }));
+jest.mock('../context/ConnectionContext', () => ({ useConnection: jest.fn() }));
+jest.mock('../lib/accountDeletion', () => ({ deleteCurrentAccount: jest.fn() }));
+jest.mock('../lib/releaseLinks', () => ({ privacyPolicyUrl: 'https://support.example.com/privacy', openPrivacyPolicy: jest.fn() }));
+let screen: ReturnType<typeof create>;
+beforeEach(() => {
+  jest.clearAllMocks();
+  jest.mocked(useAuth).mockReturnValue({ session: { user: { id: 'alice', email: 'alice@example.com' } } } as any);
+  jest.mocked(useRideSession).mockReturnValue({ isRideActive: false } as any);
+  jest.mocked(useConnection).mockReturnValue({ connectionState: 'disconnected' } as any);
+});
+afterEach(() => { act(() => screen?.unmount()); jest.restoreAllMocks(); });
+test('signed-in riders can open the public privacy policy from Account', () => {
+  act(() => { screen = create(<AccountSettings />); });
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Privacy policy' }).props.onPress());
+  expect(openPrivacyPolicy).toHaveBeenCalledTimes(1);
+});
+test('deletion requires typed confirmation and the final destructive confirmation', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  act(() => { screen = create(<AccountSettings />); });
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Delete account' }).props.onPress());
+  expect(screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.disabled).toBe(true);
+  act(() => screen.root.findByType(TextInput).props.onChangeText('DELETE'));
+  expect(screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.disabled).toBe(false);
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.onPress());
+  expect(deleteCurrentAccount).not.toHaveBeenCalled();
+  const confirm = alert.mock.calls[0][2]!.find(button => button.style === 'destructive')!;
+  await act(async () => { confirm.onPress!(); });
+  expect(deleteCurrentAccount).toHaveBeenCalledTimes(1);
+});
+test('active rides block deletion and server failures leave a visible retry', async () => {
+  jest.mocked(useRideSession).mockReturnValue({ isRideActive: true } as any);
+  act(() => { screen = create(<AccountSettings />); });
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Delete account' }).props.onPress());
+  expect(screen.root.findAllByType(TextInput)).toHaveLength(0);
+  expect(screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.disabled).toBe(true);
+  act(() => screen.unmount());
+  jest.mocked(useRideSession).mockReturnValue({ isRideActive: false } as any);
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  jest.mocked(deleteCurrentAccount).mockRejectedValue(new Error('Offline; your rides were kept.'));
+  act(() => { screen = create(<AccountSettings />); });
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Delete account' }).props.onPress());
+  act(() => screen.root.findByType(TextInput).props.onChangeText('DELETE'));
+  act(() => screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.onPress());
+  await act(async () => { alert.mock.calls[0][2]!.find(button => button.style === 'destructive')!.onPress!(); });
+  expect(JSON.stringify(screen.toJSON())).toContain('Offline; your rides were kept.');
+  expect(screen.root.findByProps({ accessibilityLabel: 'Delete permanently' }).props.disabled).toBe(false);
+});

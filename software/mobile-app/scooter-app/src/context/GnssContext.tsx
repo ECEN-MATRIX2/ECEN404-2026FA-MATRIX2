@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useConnection } from "./ConnectionContext";
 import { useTelemetry } from "./TelemetryContext";
-import type { GnssTelemetryPacket } from "../lib/gnssTelemetryValidation";
+import { validateGnssTelemetryPacket, type GnssTelemetryPacket } from "../lib/gnssTelemetryValidation";
 import {
   createNominatimReverseGeocoder,
   type ReverseGeocodeCoordinate,
@@ -21,7 +21,6 @@ import {
   shouldRefreshReverseGeocode,
 } from "../lib/gnssLocationUtils";
 
-export type GnssMapMode = "follow" | "look_around";
 export type GnssConnectionFreshness = "fresh" | "stale" | "lost";
 
 type GnssContextType = {
@@ -33,20 +32,15 @@ type GnssContextType = {
   reverseGeocodeAddress: string;
   isReverseGeocodeLoading: boolean;
   reverseGeocodeError: string | null;
-  mapMode: GnssMapMode;
-  shouldAutoCenter: boolean;
-  setMapMode: (mode: GnssMapMode) => void;
   updateGnssPacket: (packet: GnssTelemetryPacket) => void;
   setReverseGeocodeAddress: (address: string) => void;
 };
 
-// Immediate reverse geocoding for live UX.
-const REVERSE_GEOCODE_MIN_MOVE_METERS = 0;
-// Keep updates close to telemetry cadence.
-const REVERSE_GEOCODE_REFRESH_MS = 1000;
-// Allow up to ~1 request/sec while moving.
-const REVERSE_GEOCODE_MIN_REQUEST_GAP_MS = 1000;
-// No debounce: fire immediately on fresh coordinates.
+// Resolve the first fix immediately, then avoid a network request for every
+// stationary GNSS packet. Small coordinate changes are usually GPS jitter.
+const REVERSE_GEOCODE_MIN_MOVE_METERS = 30;
+const REVERSE_GEOCODE_REFRESH_MS = 90_000;
+const REVERSE_GEOCODE_MIN_REQUEST_GAP_MS = 15_000;
 const REVERSE_GEOCODE_DEBOUNCE_MS = 0;
 const REVERSE_GEOCODE_CACHE_TTL_MS = 10 * 60 * 1000;
 const REVERSE_GEOCODE_CACHE_RADIUS_METERS = 30;
@@ -91,7 +85,6 @@ export function GnssProvider({ children }: { children: ReactNode }) {
   const [reverseGeocodeAddress, setReverseGeocodeAddressRaw] = useState("");
   const [isReverseGeocodeLoading, setIsReverseGeocodeLoading] = useState(false);
   const [reverseGeocodeError, setReverseGeocodeError] = useState<string | null>(null);
-  const [mapMode, setMapModeRaw] = useState<GnssMapMode>("follow");
   const lastAppliedPacketFingerprintRef = useRef<string>("");
   const reverseGeocodeDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reverseGeocodeRequestSeqRef = useRef(0);
@@ -118,10 +111,6 @@ export function GnssProvider({ children }: { children: ReactNode }) {
     setConnectionFreshness("fresh");
     setIsStale(false);
     setIsTelemetryLost(false);
-  }, []);
-
-  const setMapMode = useCallback((mode: GnssMapMode) => {
-    setMapModeRaw(mode);
   }, []);
 
   const setReverseGeocodeAddress = useCallback((address: string) => {
@@ -228,18 +217,8 @@ export function GnssProvider({ children }: { children: ReactNode }) {
     if (latestTelemetry) {
       // Skip telemetry fallback when satellite count is unknown to avoid pinning UI at 0.
       if (typeof latestTelemetry.sats === "number") {
-        candidates.push({
-          ts_ms: latestTelemetry.ts_ms,
-          gnss_fix: latestTelemetry.gnss_fix,
-          lat: latestTelemetry.lat,
-          lng: latestTelemetry.lng,
-          alt_m: latestTelemetry.alt_m,
-          speed_kph: latestTelemetry.gnss_speed_kph,
-          sats: latestTelemetry.sats,
-          hdop: latestTelemetry.hdop,
-          date: latestTelemetry.date,
-          time_utc: latestTelemetry.time_utc,
-        });
+        const gnssPacket = validateGnssTelemetryPacket(latestTelemetry);
+        if (gnssPacket) candidates.push(gnssPacket);
       }
     }
 
@@ -284,9 +263,6 @@ export function GnssProvider({ children }: { children: ReactNode }) {
     reverseGeocodeAddress,
     isReverseGeocodeLoading,
     reverseGeocodeError,
-    mapMode,
-    shouldAutoCenter: mapMode === "follow",
-    setMapMode,
     updateGnssPacket,
     setReverseGeocodeAddress,
   }), [
@@ -296,10 +272,8 @@ export function GnssProvider({ children }: { children: ReactNode }) {
     isReverseGeocodeLoading,
     lastUpdateTimestampMs,
     latestPacket,
-    mapMode,
     reverseGeocodeError,
     reverseGeocodeAddress,
-    setMapMode,
     setReverseGeocodeAddress,
     updateGnssPacket,
   ]);

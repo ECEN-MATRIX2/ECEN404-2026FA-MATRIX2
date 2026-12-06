@@ -2,7 +2,6 @@ import { StyleSheet, Text, View } from "react-native";
 import Card from "./Card";
 import StatusChip from "./StatusChip";
 import { useConnection } from "../context/ConnectionContext";
-import { usePause } from "../context/PauseContext";
 import { useTelemetry } from "../context/TelemetryContext";
 import { theme } from "../styles/theme";
 
@@ -12,33 +11,37 @@ function scooterStateLabel() {
 
 export default function AppStatusBar() {
   const { connectionState } = useConnection();
-  const { isPaused } = usePause();
   const { telemetryState } = useTelemetry();
   const { latest, lastPacketReceivedAtMs, activeAlerts } = telemetryState;
-  const packetScooterState = latest
-    ? latest.brake_active
-      ? "brake"
-      : latest.wheel_speed_mph > 0.25
-        ? "ride"
-        : "idle"
-    : "";
-  const stateDisplay = packetScooterState || "unknown";
-  const stateTone =
-    packetScooterState === "ride"
-      ? "ok"
-      : packetScooterState === "brake"
-        ? "warn"
-        : "neutral";
+  const waitingForPacket = connectionState === "connecting" ||
+    (connectionState === "connected" && lastPacketReceivedAtMs === null && !telemetryState.isTelemetryLost);
+  const telemetryLabel = waitingForPacket ? "Waiting" : telemetryState.isTelemetryLost ? "Offline" : telemetryState.isStale ? "Partial" : "Live";
+  const telemetryTone = waitingForPacket ? "warn" : telemetryState.isTelemetryLost ? "bad" : telemetryState.isStale ? "warn" : "ok";
+  const packetScooterState = latest?.motor_state ?? "unknown";
+  const stateDisplay = packetScooterState;
+  const stateTone = packetScooterState === "FAULT" ? "bad" : "neutral";
 
   return (
     <Card style={styles.bar}>
       <View style={styles.row}>
         <StatusChip
           label={`BLE: ${connectionState === "connected" ? "Connected" : connectionState === "connecting" ? "Connecting" : "Offline"}`}
-          tone={connectionState === "connected" ? "ok" : connectionState === "connecting" ? "warn" : "bad"}
+          tone={
+            connectionState === "connected"
+              ? "ok"
+              : connectionState === "connecting"
+                ? "warn"
+                : "bad"
+          }
         />
-        <StatusChip label={`${scooterStateLabel()}: ${stateDisplay}`} tone={stateTone} />
-        <StatusChip label={`Telemetry: ${isPaused ? "Paused" : "Live"}`} tone={isPaused ? "warn" : "ok"} />
+        <StatusChip
+          label={`${scooterStateLabel()}: ${stateDisplay}`}
+          tone={stateTone}
+        />
+        <StatusChip
+          label={`Telemetry: ${telemetryLabel}`}
+          tone={telemetryTone}
+        />
       </View>
       <View style={styles.metaRow}>
         <Text style={styles.meta}>

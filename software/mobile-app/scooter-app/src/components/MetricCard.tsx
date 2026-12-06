@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import Card from "./Card";
 import { theme } from "../styles/theme";
+import LabelIcon from "./LabelIcon";
 
 export default function MetricCard({
   label,
@@ -15,9 +16,18 @@ export default function MetricCard({
 }) {
   return (
     <Card style={[styles.card, emphasis && styles.cardEmphasis]}>
-      <Text style={styles.label}>{label}</Text>
+      <View style={styles.labelRow}>
+        <LabelIcon label={label} size={14} />
+        <Text style={styles.label}>{label}</Text>
+      </View>
       <View style={styles.row}>
-        <Text style={[styles.value, emphasis && styles.valueEmphasis]}>{value}</Text>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={[styles.value, emphasis && styles.valueEmphasis]}
+        >
+          {value}
+        </Text>
         {!!unit && <Text style={styles.unit}>{unit}</Text>}
       </View>
     </Card>
@@ -30,9 +40,25 @@ const styles = StyleSheet.create({
     borderColor: "#D8C3C9",
     backgroundColor: "#FBF6F8",
   },
-  label: { color: theme.colors.muted, fontSize: theme.type.caption, marginBottom: 4 },
+  labelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 9,
+  },
+  label: {
+    color: theme.colors.muted,
+    fontSize: theme.type.caption,
+    flexShrink: 1,
+  },
   row: { flexDirection: "row", alignItems: "baseline", gap: 6 },
-  value: { color: theme.colors.text, fontSize: 24, fontWeight: "800", lineHeight: 25 },
+  value: {
+    flexShrink: 1,
+    color: theme.colors.text,
+    fontSize: 24,
+    fontWeight: "700",
+    lineHeight: 28,
+  },
   valueEmphasis: { color: theme.colors.primary },
   unit: { color: theme.colors.muted, fontSize: theme.type.body },
 });

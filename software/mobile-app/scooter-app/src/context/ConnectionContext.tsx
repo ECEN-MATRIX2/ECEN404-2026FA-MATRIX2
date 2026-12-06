@@ -12,7 +12,6 @@ import { PermissionsAndroid, Platform } from "react-native";
 import { BleManager, Device } from "react-native-ble-plx";
 import { Buffer } from "buffer";
 import type { Subscription } from "react-native-ble-plx";
-import { usePause } from "./PauseContext";
 import { useTelemetry, type ConnectionState } from "./TelemetryContext";
 import { createBleLineBuffer } from "../lib/bleTelemetryBuffer";
 import { parseTelemetryV1Line, type TelemetryV1 } from "../lib/telemetryValidation";
@@ -21,6 +20,10 @@ import {
   type GnssTelemetryPacket,
   validateGnssTelemetryPacket,
 } from "../lib/gnssTelemetryValidation";
+import { CLEAR_FAULT_COMMAND, FaultClearController, type FaultClearStatus, motorLinkFresh, parseResetQueueReply } from "../lib/motorProtocol";
+import { CLEAR_AND_ENABLE_COMMAND, MotorRecoveryController } from "../lib/motorRecovery";
+import { withBleTimeout, describeBleError } from "../lib/bleOperations";
+import { writeBleCommand } from "../lib/writeBleCommand";
 import { getLastScooterId, saveLastScooterId } from "../lib/cache";
 
 const DEVICE_NAME = "ESP32_MATRIX2";
@@ -28,8 +31,6 @@ const TARGET_ID = "";
 const NUS_SERVICE = "6E400001-B5A3-F393-E0A9-E50E24DCCA9E";
 const NUS_RX_CHAR = "6E400002-B5A3-F393-E0A9-E50E24DCCA9E";
 const NUS_TX_CHAR = "6E400003-B5A3-F393-E0A9-E50E24DCCA9E";
-const DEBUG_SAMPLE_TELEMETRY_V1_LINE =
-  '{"ts_ms":444800,"vsense_adc_v":0.000,"curr_out_v":0.000,"board_temp_f":85.71,"wheel_speed_mph":0.00,"speed_hall_raw":1,"brake_active":false,"gnss_fix":false,"lat":null,"lng":null,"alt_m":null,"gnss_speed_kph":null,"sats":0,"hdop":25.50,"date":"2026-04-14","time_utc":"09:32:43"}';
 const VSENSE_R_TOP_OHM = 1_000_000;
 const VSENSE_R_BOTTOM_OHM = 51_000;
 const VSENSE_DIVIDER_SCALE = (VSENSE_R_TOP_OHM + VSENSE_R_BOTTOM_OHM) / VSENSE_R_BOTTOM_OHM;
@@ -45,7 +46,7 @@ export type ScannedBleDevice = {
 
 type ConnectionContextType = {
   connectionState: ConnectionState;
-  connectedSeconds: number;
+  connectedAtMs: number | null;
   isScanning: boolean;
   scanStatus: string;
   latestTelemetry: TelemetryV1 | null;
@@ -61,7 +62,10 @@ type ConnectionContextType = {
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
   sendCommand: (command: string) => Promise<void>;
-  injectDebugTelemetryV1Sample: () => void;
+  clearMotorFault: () => Promise<void>;
+  clearFaultAndEnable: () => Promise<void>;
+  recoverConnection: () => Promise<void>;
+  faultClearStatus: FaultClearStatus;
 };
 
 type BleDebugContextType = {
@@ -139,227 +143,6 @@ async function waitForBluetoothPoweredOn(manager: BleManager, timeoutMs: number)
   });
 }
 
-function describeBleError(error: unknown): string {
-  if (error instanceof Error && error.message) return error.message;
-  if (typeof error === "object" && error !== null) {
-    const maybe = error as {
-      message?: unknown;
-      reason?: unknown;
-      errorCode?: unknown;
-      attErrorCode?: unknown;
-      androidErrorCode?: unknown;
-    };
-    const details = [
-      maybe.message,
-      maybe.reason,
-      maybe.errorCode,
-      maybe.attErrorCode,
-      maybe.androidErrorCode,
-    ]
-      .filter((v) => v !== undefined && v !== null)
-      .map((v) => String(v));
-    if (details.length > 0) return details.join(" | ");
-  }
-  return "Unknown BLE error";
-}
-
-function parseBrakeActiveFromLine(line: string): boolean | null {
-  const trimmed = line.trim();
-  if (!trimmed) return null;
-
-  const fromRegex = trimmed.match(/"brake_active"\s*:\s*(true|false)/i);
-  if (fromRegex) {
-    return fromRegex[1].toLowerCase() === "true";
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { brake_active?: unknown };
-    if (typeof parsed.brake_active === "boolean") {
-      return parsed.brake_active;
-    }
-
-    // Fallback for framed lines like `RX: {...}`.
-    const firstBrace = trimmed.indexOf("{");
-    const lastBrace = trimmed.lastIndexOf("}");
-    if (firstBrace >= 0 && lastBrace > firstBrace) {
-      const sliced = JSON.parse(trimmed.slice(firstBrace, lastBrace + 1)) as {
-        brake_active?: unknown;
-      };
-      if (typeof sliced.brake_active === "boolean") return sliced.brake_active;
-    }
-
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function parseBrakeActiveFromChunk(chunk: string): boolean | null {
-  let match: RegExpExecArray | null = null;
-  const regex = /"brake_active"\s*:\s*(true|false)/gi;
-  let latest: boolean | null = null;
-
-  // Keep the last value seen in the chunk so we track newest packet state.
-  while (true) {
-    match = regex.exec(chunk);
-    if (!match) break;
-    latest = match[1].toLowerCase() === "true";
-  }
-
-  return latest;
-}
-
-function parseBoardTempFFromLine(line: string): number | null {
-  const trimmed = line.trim();
-  if (!trimmed) return null;
-
-  const fromRegex = trimmed.match(/"board_temp_f"\s*:\s*(-?\d+(?:\.\d+)?)/i);
-  if (fromRegex) {
-    const value = Number(fromRegex[1]);
-    if (Number.isFinite(value)) return value;
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { board_temp_f?: unknown };
-    if (typeof parsed.board_temp_f === "number" && Number.isFinite(parsed.board_temp_f)) {
-      return parsed.board_temp_f;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function parseBoardTempFFromChunk(chunk: string): number | null {
-  let match: RegExpExecArray | null = null;
-  const regex = /"board_temp_f"\s*:\s*(-?\d+(?:\.\d+)?)/gi;
-  let latest: number | null = null;
-
-  while (true) {
-    match = regex.exec(chunk);
-    if (!match) break;
-    const value = Number(match[1]);
-    if (Number.isFinite(value)) latest = value;
-  }
-
-  return latest;
-}
-
-function parseWheelSpeedMphFromLine(line: string): number | null {
-  const trimmed = line.trim();
-  if (!trimmed) return null;
-
-  const fromRegex = trimmed.match(/"wheel_speed_mph"\s*:\s*(-?\d+(?:\.\d+)?)/i);
-  if (fromRegex) {
-    const value = Number(fromRegex[1]);
-    if (Number.isFinite(value)) return value;
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { wheel_speed_mph?: unknown };
-    if (typeof parsed.wheel_speed_mph === "number" && Number.isFinite(parsed.wheel_speed_mph)) {
-      return parsed.wheel_speed_mph;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function parseWheelSpeedMphFromChunk(chunk: string): number | null {
-  let match: RegExpExecArray | null = null;
-  const regex = /"wheel_speed_mph"\s*:\s*(-?\d+(?:\.\d+)?)/gi;
-  let latest: number | null = null;
-
-  while (true) {
-    match = regex.exec(chunk);
-    if (!match) break;
-    const value = Number(match[1]);
-    if (Number.isFinite(value)) latest = value;
-  }
-
-  return latest;
-}
-
-function parseVsenseAdcVFromLine(line: string): number | null {
-  const trimmed = line.trim();
-  if (!trimmed) return null;
-
-  const fromRegex = trimmed.match(/"vsense_adc_v"\s*:\s*(-?\d+(?:\.\d+)?)/i);
-  if (fromRegex) {
-    const value = Number(fromRegex[1]);
-    if (Number.isFinite(value)) return value;
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { vsense_adc_v?: unknown };
-    if (typeof parsed.vsense_adc_v === "number" && Number.isFinite(parsed.vsense_adc_v)) {
-      return parsed.vsense_adc_v;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function parseVsenseAdcVFromChunk(chunk: string): number | null {
-  let match: RegExpExecArray | null = null;
-  const regex = /"vsense_adc_v"\s*:\s*(-?\d+(?:\.\d+)?)/gi;
-  let latest: number | null = null;
-
-  while (true) {
-    match = regex.exec(chunk);
-    if (!match) break;
-    const value = Number(match[1]);
-    if (Number.isFinite(value)) latest = value;
-  }
-
-  return latest;
-}
-
-function parseCurrOutVFromLine(line: string): number | null {
-  const trimmed = line.trim();
-  if (!trimmed) return null;
-
-  const fromRegex = trimmed.match(/"curr_out_v"\s*:\s*(-?\d+(?:\.\d+)?)/i);
-  if (fromRegex) {
-    const value = Number(fromRegex[1]);
-    if (Number.isFinite(value)) return value;
-  }
-
-  try {
-    const parsed = JSON.parse(trimmed) as { curr_out_v?: unknown };
-    if (typeof parsed.curr_out_v === "number" && Number.isFinite(parsed.curr_out_v)) {
-      return parsed.curr_out_v;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function parseCurrOutVFromChunk(chunk: string): number | null {
-  let match: RegExpExecArray | null = null;
-  const regex = /"curr_out_v"\s*:\s*(-?\d+(?:\.\d+)?)/gi;
-  let latest: number | null = null;
-
-  while (true) {
-    match = regex.exec(chunk);
-    if (!match) break;
-    const value = Number(match[1]);
-    if (Number.isFinite(value)) latest = value;
-  }
-
-  return latest;
-}
-
-function parseGnssTelemetryFromChunk(chunk: string): GnssTelemetryPacket | null {
-  const matches = chunk.match(/\{[^{}]*"gnss_fix"[^{}]*\}/g);
-  if (!matches || matches.length === 0) return null;
-  const candidate = matches[matches.length - 1];
-  return parseGnssTelemetryLine(candidate);
-}
-
 function formatUtcDate(now: Date): string {
   return now.toISOString().slice(0, 10);
 }
@@ -413,24 +196,9 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function modeFromCommand(command: string): string | null {
-  const normalized = command.trim().toUpperCase();
-  if (normalized.startsWith("SET_MODE ")) {
-    return normalized.replace("SET_MODE ", "").trim() || null;
-  }
-  if (normalized === "FAULT_CLEAR") return "IDLE";
-  return null;
-}
-
-function modeFromPacket(packet: TelemetryV1): string | null {
-  const speedMph = packet.wheel_speed_mph;
-  const voltage = packet.vsense_adc_v;
-  const current = packet.curr_out_v;
-
-  if (packet.brake_active) return "BRAKE";
-  if (speedMph > 0) return "RIDE";
-  if (speedMph === 0 && voltage > 0 && current > 0) return "CHARGING";
-  return "IDLE";
+function modeFromPacket(packet: TelemetryV1): string {
+  if (!motorLinkFresh(packet)) return "UNKNOWN";
+  return packet.motor_state ?? (packet.motor_charging ? "CHARGE" : packet.motor_running ? "DRIVING" : "UNKNOWN");
 }
 
 function toVsenseInputVoltage(vsenseAdcV: number): number {
@@ -438,7 +206,6 @@ function toVsenseInputVoltage(vsenseAdcV: number): number {
 }
 
 export function ConnectionProvider({ children }: { children: ReactNode }) {
-  const { isPaused } = usePause();
   const { telemetryState } = useTelemetry();
   const manager = useMemo(() => new BleManager(), []);
   const {
@@ -448,7 +215,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
     applyTelemetryPacket,
     markDisconnected,
   } = telemetryState;
-  const [connectedSeconds, setConnectedSeconds] = useState(0);
+  const [connectedAtMs, setConnectedAtMs] = useState<number | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [scanStatus, setScanStatus] = useState("Idle");
   const [latestRx, setLatestRx] = useState("");
@@ -466,6 +233,23 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   const [bleEventLog, setBleEventLog] = useState<string[]>([]);
   const [discoveredDevices, setDiscoveredDevices] = useState<ScannedBleDevice[]>([]);
   const [lastScooterId, setLastScooterId] = useState<string | null>(null);
+  const resetController = useRef<FaultClearController | MotorRecoveryController>(new FaultClearController());
+  const motorActionRequested = useRef(false);
+  const [faultClearStatus, setFaultClearStatus] = useState(resetController.current.status);
+  const rawPacketRef = useRef<{ packet: TelemetryV1; receivedAt: number } | null>(null);
+  const writeWithoutResponse = useRef(true);
+  const writeInProgress = useRef<string | null>(null);
+  const writeSequence = useRef(0);
+  const connectionGeneration = useRef(0);
+  const disconnectInProgress = useRef(false);
+  const publishReset = useCallback(() => setFaultClearStatus({ ...resetController.current.status }), []);
+  const handleDisconnected = useCallback(() => {
+    motorActionRequested.current = false;
+    resetController.current.cancel();
+    publishReset();
+    rawPacketRef.current = null;
+    markDisconnected();
+  }, [markDisconnected, publishReset]);
   const deviceRef = useRef<Device | null>(null);
   const notifSubRef = useRef<Subscription | null>(null);
   const lineBufferRef = useRef(createBleLineBuffer());
@@ -489,12 +273,6 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (connectionState !== "connected" || isPaused) return;
-    const timer = setInterval(() => setConnectedSeconds((s) => s + 1), 1000);
-    return () => clearInterval(timer);
-  }, [connectionState, isPaused]);
-
-  useEffect(() => {
     return () => {
       if (scanTimeoutRef.current) {
         clearTimeout(scanTimeoutRef.current);
@@ -514,7 +292,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   }, [manager]);
 
   const connect = useCallback(async () => {
-    if (isPaused || isConnectingRef.current || connectionState === "connected") return;
+    if (isConnectingRef.current || deviceRef.current || disconnectInProgress.current) return;
 
     const ok = await requestBlePermissions();
     if (!ok) {
@@ -573,7 +351,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
       setIsScanning(false);
       setScanStatus(`Scan timeout: "${DEVICE_NAME}" not found`);
       addBleLog(`Scan timeout: "${DEVICE_NAME}" not found`);
-      markDisconnected();
+      handleDisconnected();
       scanTimeoutRef.current = null;
     }, 15000);
 
@@ -588,7 +366,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
         setIsScanning(false);
         setScanStatus(`Scan error: ${err.message}`);
         addBleLog(`Scan error: ${err.message}`);
-        markDisconnected();
+        handleDisconnected();
         return;
       }
       if (!dev || isConnectingRef.current) return;
@@ -658,92 +436,66 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
         }
 
         await connectedDevice.discoverAllServicesAndCharacteristics();
+        const characteristics = await connectedDevice.characteristicsForService(NUS_SERVICE);
+        const rx = characteristics.find(item => item.uuid.toLowerCase() === NUS_RX_CHAR.toLowerCase());
+        if (!rx || (!rx.isWritableWithoutResponse && !rx.isWritableWithResponse)) throw new Error("NUS write characteristic unavailable");
+        writeWithoutResponse.current = !rx.isWritableWithResponse;
+        addBleLog(`NUS write mode: ${writeWithoutResponse.current ? "without response" : "with response"}`);
+        const generation = ++connectionGeneration.current;
+        deviceRef.current = connectedDevice;
         notifSubRef.current?.remove();
         notifSubRef.current = connectedDevice.monitorCharacteristicForService(
           NUS_SERVICE,
           NUS_TX_CHAR,
           (notifyErr, ch) => {
+            if (generation !== connectionGeneration.current) return;
             if (notifyErr) {
               addBleLog(`TX notify error: ${notifyErr.message}`);
               return;
             }
             if (!ch?.value) return;
             try {
-              const chunk = Buffer.from(ch.value, "base64")
-                .toString("utf8")
-                .replace(/\0/g, "");
-              if (!chunk) return;
-
-              const brakeFromChunk = parseBrakeActiveFromChunk(chunk);
-              if (typeof brakeFromChunk === "boolean") {
-                setLatestBrakeActive(brakeFromChunk);
-              }
-              const tempFromChunk = parseBoardTempFFromChunk(chunk);
-              if (typeof tempFromChunk === "number") {
-                setLatestBoardTempF(tempFromChunk);
-              }
-              const speedFromChunk = parseWheelSpeedMphFromChunk(chunk);
-              if (typeof speedFromChunk === "number") {
-                setLatestWheelSpeedMph(speedFromChunk);
-              }
-              const vsenseFromChunk = parseVsenseAdcVFromChunk(chunk);
-              if (typeof vsenseFromChunk === "number") {
-                setLatestVsenseAdcV(toVsenseInputVoltage(vsenseFromChunk));
-              }
-              const currOutFromChunk = parseCurrOutVFromChunk(chunk);
-              if (typeof currOutFromChunk === "number") {
-                setLatestCurrOutV(currOutFromChunk);
-              }
-              const gnssFromChunk = parseGnssTelemetryFromChunk(chunk);
-              if (gnssFromChunk) {
-                setLatestGnssTelemetry(gnssFromChunk);
-              } else {
-                const looseGnssFromChunk = parseLooseGnssTelemetryFromText(chunk);
-                if (looseGnssFromChunk) {
-                  setLatestGnssTelemetry(looseGnssFromChunk);
-                }
-              }
-
+              // Preserve bytes across chunk boundaries, including UTF-8 characters.
+              const chunk = Buffer.from(ch.value, "base64").toString("latin1");
               const lines = lineBufferRef.current.consumeBleChunk(chunk);
-              for (const line of lines) {
-                const brakeActive = parseBrakeActiveFromLine(line);
-                if (typeof brakeActive === "boolean") {
-                  setLatestBrakeActive(brakeActive);
+              for (const rawLine of lines) {
+                const line = Buffer.from(rawLine, "latin1").toString("utf8");
+                if (__DEV__) {
+                  console.log(`[BLE RX] ${line}`);
                 }
-                const boardTempF = parseBoardTempFFromLine(line);
-                if (typeof boardTempF === "number") {
-                  setLatestBoardTempF(boardTempF);
-                }
-                const wheelSpeedMph = parseWheelSpeedMphFromLine(line);
-                if (typeof wheelSpeedMph === "number") {
-                  setLatestWheelSpeedMph(wheelSpeedMph);
-                }
-                const vsenseAdcV = parseVsenseAdcVFromLine(line);
-                if (typeof vsenseAdcV === "number") {
-                  setLatestVsenseAdcV(toVsenseInputVoltage(vsenseAdcV));
-                }
-                const currOutV = parseCurrOutVFromLine(line);
-                if (typeof currOutV === "number") {
-                  setLatestCurrOutV(currOutV);
-                }
-                const gnssPacket = parseGnssTelemetryLine(line);
-                if (gnssPacket) {
-                  setLatestGnssTelemetry(gnssPacket);
-                } else {
-                  const looseGnssPacket = parseLooseGnssTelemetryFromText(line);
-                  if (looseGnssPacket) {
-                    setLatestGnssTelemetry(looseGnssPacket);
+                const queueReply = parseResetQueueReply(line);
+                if (queueReply) {
+                  if (motorActionRequested.current) {
+                    resetController.current.queue(queueReply);
+                    publishReset();
+                    if (!resetController.current.status.pending && !resetController.current.status.uncertain) motorActionRequested.current = false;
                   }
+                  setLatestRawLine(line);
+                  continue;
                 }
-
+                // Parse GNSS only from complete, valid JSON lines.
+                let jsonValid = false;
+                try { JSON.parse(line); jsonValid = true; } catch {}
+                const gnssPacket = jsonValid ? (parseGnssTelemetryLine(line) ?? parseLooseGnssTelemetryFromText(line)) : null;
+                if (gnssPacket) setLatestGnssTelemetry(gnssPacket);
+                setLatestRawLine(line);
                 const telemetryPacket = parseTelemetryV1Line(line);
                 if (telemetryPacket) {
-                  const appTelemetryPacket: TelemetryV1 = {
-                    ...telemetryPacket,
-                    vsense_adc_v: toVsenseInputVoltage(telemetryPacket.vsense_adc_v),
-                  };
+                  rawPacketRef.current = { packet: telemetryPacket, receivedAt: Date.now() };
+                  // Only track an app action after a deliberate request. Passive
+                  // controller telemetry must never make the button act pressed.
+                  if (motorActionRequested.current) {
+                    resetController.current.observe(telemetryPacket);
+                    publishReset();
+                    if (!resetController.current.status.pending && !resetController.current.status.uncertain) motorActionRequested.current = false;
+                  }
+                  setLatestBrakeActive(telemetryPacket.brake_active ?? null);
+                  setLatestBoardTempF(telemetryPacket.board_temp_f ?? null);
+                  setLatestVsenseAdcV(telemetryPacket.vsense_adc_v == null ? null : toVsenseInputVoltage(telemetryPacket.vsense_adc_v));
+                  setLatestCurrOutV(telemetryPacket.curr_out_v ?? null);
+                  const appTelemetryPacket = telemetryPacket;
+                  setLatestWheelSpeedMph(telemetryPacket.wheel_speed_mph);
                   const packetLine = JSON.stringify(appTelemetryPacket);
-                  setLatestRawLine(line);
                   setLatestRxLine(packetLine);
                   setLatestRx((prev) => {
                     const merged = prev ? `${prev}\n${packetLine}` : packetLine;
@@ -757,6 +509,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
                   continue;
                 }
 
+                if (gnssPacket) continue;
                 setLastPacketValid(false);
                 setParseErrorCount((count) => count + 1);
                 if (__DEV__) {
@@ -764,10 +517,6 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
                 }
               }
 
-              if (lineBufferRef.current.getRemainingBuffer().length > 2048) {
-                addBleLog("RX buffer overflow guard triggered; clearing partial data");
-                lineBufferRef.current.resetBuffer();
-              }
             } catch {
               addBleLog("RX decode failed");
             }
@@ -776,12 +525,15 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
         deviceRef.current = connectedDevice;
         setLastScooterId(dev.id);
         void saveLastScooterId(dev.id).catch(() => {});
-        setConnectedSeconds(0);
+        setConnectedAtMs(Date.now());
         setConnectionState("connected");
         setScanStatus(`Connected to ${foundName ?? dev.id}`);
         addBleLog(`Connected to ${foundName ?? dev.id}`);
 
         connectedDevice.onDisconnected(() => {
+          if (generation !== connectionGeneration.current) return;
+          connectionGeneration.current++;
+          writeInProgress.current = null;
           isConnectingRef.current = false;
           hasAttemptedAutoConnectRef.current = false;
           notifSubRef.current?.remove();
@@ -790,8 +542,8 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
           deviceRef.current = null;
           setIsScanning(false);
           setScanStatus("Disconnected");
-          markDisconnected();
-          setConnectedSeconds(0);
+          handleDisconnected();
+          setConnectedAtMs(null);
           addBleLog("Disconnected");
         });
         isConnectingRef.current = false;
@@ -806,23 +558,21 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
         setIsScanning(false);
         setScanStatus(`Connect failed: ${reason}`);
         addBleLog(`Connect failed: ${reason}`);
-        markDisconnected();
+        handleDisconnected();
       }
     });
   }, [
     applyTelemetryPacket,
     connectionState,
-    isPaused,
     lastScooterId,
     manager,
-    markDisconnected,
+    handleDisconnected,
     setConnectionState,
     addBleLog,
   ]);
 
   useEffect(() => {
     if (hasAttemptedAutoConnectRef.current) return;
-    if (isPaused) return;
     if (connectionState !== "disconnected") return;
 
     hasAttemptedAutoConnectRef.current = true;
@@ -831,115 +581,152 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [connectionState, isPaused]);
+  }, [connectionState]);
 
   const disconnect = useCallback(async () => {
-    if (isPaused) return;
-    // Manual disconnect: do not auto-reconnect until user explicitly reconnects.
+    if (disconnectInProgress.current) throw new Error("Bluetooth recovery is already in progress.");
+    disconnectInProgress.current = true;
+    // Invalidate callbacks and writes immediately, even if native cleanup stalls.
     hasAttemptedAutoConnectRef.current = true;
-    if (scanTimeoutRef.current) {
-      clearTimeout(scanTimeoutRef.current);
-      scanTimeoutRef.current = null;
-    }
-    try {
-      manager.stopDeviceScan();
-    } catch {}
+    connectionGeneration.current++;
+    const transaction = writeInProgress.current;
+    writeInProgress.current = null;
+    if (transaction) void manager.cancelTransaction(transaction).catch(() => {});
+    const disconnectingDevice = deviceRef.current;
+    deviceRef.current = null;
+    handleDisconnected();
+    setConnectedAtMs(null);
+    if (scanTimeoutRef.current) { clearTimeout(scanTimeoutRef.current); scanTimeoutRef.current = null; }
+    try { manager.stopDeviceScan(); } catch {}
     isConnectingRef.current = false;
     setIsScanning(false);
-    setScanStatus("Disconnected");
+    setScanStatus("Disconnecting...");
     notifSubRef.current?.remove();
     notifSubRef.current = null;
     lineBufferRef.current.resetBuffer();
+    try {
+      if (disconnectingDevice) await withBleTimeout(disconnectingDevice.cancelConnection(), 4000,
+        "Bluetooth disconnect timed out. Toggle phone Bluetooth off and on, then reconnect.");
+      setScanStatus("Disconnected");
+    } catch (error) {
+      const reason = describeBleError(error);
+      addBleLog(`Disconnect failed: ${reason}`);
+      setScanStatus(reason);
+      throw error;
+    } finally { disconnectInProgress.current = false; }
+  }, [manager, handleDisconnected, addBleLog]);
 
-    if (deviceRef.current) {
-      try {
-        await deviceRef.current.cancelConnection();
-      } catch {}
-      deviceRef.current = null;
+  const recoverConnection = useCallback(async () => {
+    await disconnect();
+    await connect();
+  }, [disconnect, connect]);
+
+  const transmit = useCallback(async (line: string) => {
+    const device = deviceRef.current;
+    if (!device || connectionState !== "connected") throw new Error("Not connected");
+    if (writeInProgress.current) throw new Error("A BLE write is already in progress");
+    const transaction = `command_${++writeSequence.current}`;
+    const generation = connectionGeneration.current;
+    const withoutResponse = writeWithoutResponse.current;
+    const mode = withoutResponse ? "without response" : "with response";
+    writeInProgress.current = transaction;
+    let fragment = 0;
+    try {
+      await writeBleCommand(line, async payload => {
+        if (deviceRef.current !== device || connectionGeneration.current !== generation) throw new Error("BLE disconnected; command cancelled");
+        fragment++;
+        const operation = withoutResponse
+          ? device.writeCharacteristicWithoutResponseForService(NUS_SERVICE, NUS_RX_CHAR, payload, transaction)
+          : device.writeCharacteristicWithResponseForService(NUS_SERVICE, NUS_RX_CHAR, payload, transaction);
+        await withBleTimeout(operation, 4000, "BLE write timed out");
+      });
+      addBleLog(`TX (${mode}): ${line.trim()}`);
+    } catch (error) {
+      void manager.cancelTransaction(transaction).catch(() => {});
+      const reason = `Fragment ${fragment}, ${mode}: ${describeBleError(error)}`;
+      addBleLog(`TX failed: ${reason}`);
+      throw new Error(reason);
+    } finally {
+      if (writeInProgress.current === transaction) writeInProgress.current = null;
     }
+  }, [connectionState, addBleLog, manager]);
 
-    markDisconnected();
-    setConnectedSeconds(0);
-  }, [connectionState, isPaused, manager, markDisconnected]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const controller = resetController.current;
+      if (controller.status.pending) { controller.tick(Date.now()); publishReset(); }
+      if (controller instanceof MotorRecoveryController && controller.statusQueryNeeded
+        && deviceRef.current && connectionState === "connected" && !writeInProgress.current) {
+        controller.statusQueryNeeded = false;
+        // STATUS? is read-only. Never replay the recovery action on timeout.
+        void transmit("STATUS?\n").catch(error => addBleLog(`Status query failed: ${describeBleError(error)}`));
+      }
+    }, 250);
+    return () => clearInterval(timer);
+  }, [connectionState, transmit, publishReset, addBleLog]);
+
+  const requestMotorAction = useCallback(async (enable: boolean) => {
+    if (writeInProgress.current || resetController.current.status.pending || resetController.current.status.uncertain) return;
+    const snapshot = rawPacketRef.current;
+    const fresh = snapshot && motorLinkFresh(snapshot.packet, Date.now() - snapshot.receivedAt);
+    if (snapshot?.packet.motor_operation_pending) return;
+    const controller = enable ? new MotorRecoveryController() : new FaultClearController();
+    resetController.current = controller;
+    if (!controller.begin(fresh ? snapshot.packet : null, Date.now(), deviceRef.current !== null && connectionState === "connected")) {
+      publishReset(); return;
+    }
+    motorActionRequested.current = true;
+    publishReset();
+    const generation = connectionGeneration.current;
+    try { await transmit(enable ? CLEAR_AND_ENABLE_COMMAND : CLEAR_FAULT_COMMAND); }
+    catch (error) {
+      if (generation !== connectionGeneration.current || resetController.current !== controller) return;
+      controller.uncertain(`BLE write failed: ${describeBleError(error)}. State unknown; no automatic retry.`);
+      publishReset();
+    }
+  }, [connectionState, transmit, publishReset]);
+  const clearMotorFault = useCallback(() => requestMotorAction(false), [requestMotorAction]);
+  const clearFaultAndEnable = useCallback(() => requestMotorAction(true), [requestMotorAction]);
 
   const sendCommand = useCallback(async (command: string) => {
-    const device = deviceRef.current;
-    if (!device || connectionState !== "connected") {
-      throw new Error("Not connected");
+    const text = command.trim();
+    if (text === CLEAR_AND_ENABLE_COMMAND.trim()) { await clearFaultAndEnable(); return; }
+    if (text === CLEAR_FAULT_COMMAND.trim() || text === "FAULT_CLEAR") {
+      await clearMotorFault(); return;
     }
-
-    const line = command.endsWith("\n") ? command : `${command}\n`;
-    const commandMode = modeFromCommand(line);
-    if (commandMode) {
-      setScooterState(commandMode);
-    }
-    const payload = Buffer.from(line, "utf8").toString("base64");
-    try {
-      await device.writeCharacteristicWithoutResponseForService(
-        NUS_SERVICE,
-        NUS_RX_CHAR,
-        payload
-      );
-      addBleLog(`TX: ${line.trim()}`);
-    } catch {
-      await device.writeCharacteristicWithResponseForService(
-        NUS_SERVICE,
-        NUS_RX_CHAR,
-        payload
-      );
-      addBleLog(`TX (with response): ${line.trim()}`);
-    }
-  }, [connectionState, addBleLog]);
-
-  const injectDebugTelemetryV1Sample = useCallback(() => {
-    if (!__DEV__) return;
-    const sample = parseTelemetryV1Line(DEBUG_SAMPLE_TELEMETRY_V1_LINE);
-    if (!sample) return;
-    const appSample: TelemetryV1 = {
-      ...sample,
-      vsense_adc_v: toVsenseInputVoltage(sample.vsense_adc_v),
-    };
-
-    setLatestRawLine(DEBUG_SAMPLE_TELEMETRY_V1_LINE);
-    setLatestRxLine(JSON.stringify(appSample));
-    setLatestRx((prev) => {
-      const merged = prev
-        ? `${prev}\n${JSON.stringify(appSample)}`
-        : JSON.stringify(appSample);
-      return merged.split("\n").slice(-RX_LINE_HISTORY_LIMIT).join("\n");
-    });
-    setLatestVsenseAdcV(appSample.vsense_adc_v);
-    applyTelemetryPacket(appSample);
-    setLastPacketValid(true);
-    const rxMode = modeFromPacket(appSample);
-    if (rxMode) setScooterState(rxMode);
-    addBleLog("DEBUG: injected TelemetryV1 sample packet");
-  }, [applyTelemetryPacket, addBleLog]);
+    if (resetController.current.status.pending || resetController.current.status.uncertain) throw new Error("Fault clear unresolved; disconnect to recover");
+    // Only the explicit recovery action may request enable, through the ESP.
+    if (!["PING", "MODE?", "STATUS?", "HELP"].includes(text)) throw new Error("Unsupported command");
+    await transmit(`${text}\n`);
+  }, [clearMotorFault, clearFaultAndEnable, transmit]);
 
   const connectionValue = useMemo<ConnectionContextType>(
     () => ({
       connectionState,
-      connectedSeconds,
+      connectedAtMs,
       isScanning,
       scanStatus,
       latestTelemetry,
       latestGnssTelemetry,
-      latestBrakeActive,
+      latestBrakeActive: latestTelemetry?.brake_active ?? null,
       latestBoardTempF,
-      latestWheelSpeedMph,
+      latestWheelSpeedMph: latestTelemetry?.wheel_speed_mph ?? null,
       latestVsenseAdcV,
       latestCurrOutV,
-      scooterState,
+      scooterState: latestTelemetry ? modeFromPacket(latestTelemetry) : "UNKNOWN",
       targetName: DEVICE_NAME,
       discoveredDevices,
       connect,
       disconnect,
       sendCommand,
-      injectDebugTelemetryV1Sample,
+      clearMotorFault,
+      clearFaultAndEnable,
+      recoverConnection,
+      faultClearStatus,
     }),
     [
       connectionState,
-      connectedSeconds,
+      connectedAtMs,
       isScanning,
       scanStatus,
       latestTelemetry,
@@ -954,7 +741,10 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
       connect,
       disconnect,
       sendCommand,
-      injectDebugTelemetryV1Sample,
+      clearMotorFault,
+      clearFaultAndEnable,
+      recoverConnection,
+      faultClearStatus,
     ]
   );
 
@@ -989,4 +779,19 @@ export function useBleDebug() {
   const ctx = useContext(BleDebugContext);
   if (!ctx) throw new Error("useBleDebug must be used within ConnectionProvider");
   return ctx;
+}
+
+// Keep the ticking clock local to the duration label. Updating a connection
+// duration must not refresh the dashboard, map, or telemetry consumers.
+export function useConnectedSeconds() {
+  const { connectionState, connectedAtMs } = useConnection();
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (connectionState !== "connected" || connectedAtMs === null) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [connectionState, connectedAtMs]);
+  return connectionState === "connected" && connectedAtMs !== null
+    ? Math.max(0, Math.floor((now - connectedAtMs) / 1000)) : 0;
 }

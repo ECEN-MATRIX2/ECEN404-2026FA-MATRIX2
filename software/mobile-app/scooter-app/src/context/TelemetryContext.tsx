@@ -6,16 +6,19 @@ import {
   useEffect,
   useMemo,
   useState,
+  useRef,
 } from "react";
-import { usePause } from "./PauseContext";
 import { useRideSession } from "./RideSessionContext";
-import { createMockTelemetrySource } from "../services/mockTelemetrySource";
-import { TelemetrySnapshot } from "../types/telemetry";
+import { BLE_RECEIVE_TIMEOUT_MS, liveMotorPacket, motorLinkFresh } from "../lib/motorProtocol";
 import type { TelemetryV1 } from "../lib/telemetryValidation";
 
 export type ConnectionState = "disconnected" | "connecting" | "connected";
 
+export type LastMotorFault = { motorCode: number | null; throttleCode: number | null; espMs: number | null; receivedAt: number; vm: number | null; phase: number | null };
+
 export type SharedTelemetryState = {
+  lastMotorFault: LastMotorFault | null;
+  motorAvailable: boolean;
   latest: TelemetryV1 | null;
   lastPacketReceivedAtMs: number | null;
   connectionState: ConnectionState;
@@ -31,7 +34,6 @@ export type SharedTelemetryState = {
 };
 
 type TelemetryContextType = {
-  telemetry: TelemetrySnapshot;
   telemetryState: SharedTelemetryState;
 };
 
@@ -45,11 +47,12 @@ function buildActiveAlerts(args: {
 }): string[] {
   const alerts: string[] = [];
 
-  if (args.isStale && !args.isTelemetryLost) alerts.push("Telemetry stale");
+  if (args.isStale && !args.isTelemetryLost) alerts.push("Motor data unavailable");
   if (args.isTelemetryLost) alerts.push("Telemetry lost");
   if (args.connectionState === "disconnected") alerts.push("Device disconnected");
+  if (args.latest && motorLinkFresh(args.latest) && ((args.latest.motor_fault_code ?? args.latest.motor_fault ?? 0) !== 0 || (args.latest.throttle_fault_code ?? 0) !== 0)) alerts.push(`Motor/throttle fault: ${args.latest.motor_error_reason ?? "See motor status"}`);
   if (args.latest?.brake_active) alerts.push("Brake active");
-  if (args.latest && !args.latest.gnss_fix) alerts.push("No GNSS fix");
+  if (args.latest?.gnss_fix === false) alerts.push("No GNSS fix");
 
   return Array.from(new Set(alerts));
 }
@@ -66,21 +69,20 @@ function buildLinkHealth(args: {
     return { message: "Telemetry lost", tone: "bad" };
   }
   if (args.isStale) {
-    return { message: "Telemetry stale", tone: "warn" };
+    return { message: "Motor data unavailable", tone: "warn" };
   }
   return { message: "Telemetry fresh", tone: "ok" };
 }
 
 export function TelemetryProvider({ children }: { children: ReactNode }) {
-  const { isPaused } = usePause();
   const { captureTelemetryForRide } = useRideSession();
-  const source = useMemo(() => createMockTelemetrySource(), []);
-  const [telemetry, setTelemetry] = useState<TelemetrySnapshot>(source.getSnapshot());
-
-  const [latest, setLatest] = useState<TelemetryV1 | null>(null);
+  const connectedAt = useRef<number | null>(null);
+  const [rawLatest, setLatest] = useState<TelemetryV1 | null>(null);
+  const [lastMotorFault, setLastMotorFault] = useState<LastMotorFault | null>(null);
   const [lastPacketReceivedAtMs, setLastPacketReceivedAtMs] = useState<number | null>(null);
   const [connectionState, setConnectionStateRaw] = useState<ConnectionState>("disconnected");
   const [isStale, setIsStale] = useState(false);
+  const [motorExpired, setMotorExpired] = useState(true);
   const [isTelemetryLost, setIsTelemetryLost] = useState(false);
   // Keep stable hook order across Fast Refresh edits.
   const [_linkHealthMessageState] = useState("Device disconnected");
@@ -90,7 +92,12 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
   const setConnectionState = useCallback(
     (next: ConnectionState) => {
       setConnectionStateRaw(next);
+      connectedAt.current = next === "connected" ? Date.now() : null;
       if (next === "disconnected") {
+        setLatest(null);
+        setLastPacketReceivedAtMs(null);
+        setIsStale(false);
+        setMotorExpired(true);
         setIsTelemetryLost(true);
       } else if (lastPacketReceivedAtMs === null) {
         setIsTelemetryLost(false);
@@ -103,8 +110,14 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
     (pkt: TelemetryV1) => {
       const nowMs = Date.now();
       setLatest(pkt);
+      if ((pkt.last_motor_fault_code ?? 0) !== 0 || (pkt.last_throttle_fault_code ?? 0) !== 0) {
+        setLastMotorFault(previous => previous && previous.espMs === pkt.last_fault_esp_ms && previous.motorCode === pkt.last_motor_fault_code && previous.throttleCode === pkt.last_throttle_fault_code
+          ? previous : { motorCode: pkt.last_motor_fault_code ?? null, throttleCode: pkt.last_throttle_fault_code ?? null,
+            espMs: pkt.last_fault_esp_ms ?? null, receivedAt: nowMs, vm: pkt.fault_vm_v ?? null, phase: pkt.fault_phase_a ?? null });
+      }
       setLastPacketReceivedAtMs(nowMs);
-      setIsStale(false);
+      setIsStale(!motorLinkFresh(pkt));
+      setMotorExpired(!motorLinkFresh(pkt));
       setIsTelemetryLost(false);
       captureTelemetryForRide(pkt);
     },
@@ -112,6 +125,11 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
   );
 
   const markDisconnected = useCallback(() => {
+    connectedAt.current = null;
+    setLatest(null);
+    setLastPacketReceivedAtMs(null);
+    setIsStale(false);
+    setMotorExpired(true);
     setConnectionStateRaw("disconnected");
     setIsTelemetryLost(true);
   }, []);
@@ -120,7 +138,7 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
     (nowMs: number) => {
       if (lastPacketReceivedAtMs === null) {
         if (isStale) setIsStale(false);
-        const nextIsTelemetryLost = connectionState === "disconnected";
+        const nextIsTelemetryLost = connectionState === "disconnected" || (connectedAt.current !== null && nowMs - connectedAt.current >= BLE_RECEIVE_TIMEOUT_MS);
         if (isTelemetryLost !== nextIsTelemetryLost) {
           setIsTelemetryLost(nextIsTelemetryLost);
         }
@@ -128,28 +146,32 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
       }
 
       const ageMs = nowMs - lastPacketReceivedAtMs;
-      const nextIsStale = ageMs >= 3000;
-      const nextIsTelemetryLost = ageMs >= 5000 || connectionState === "disconnected";
+      const nextIsTelemetryLost = ageMs >= BLE_RECEIVE_TIMEOUT_MS || connectionState === "disconnected";
+      // motor_rx_age_ms describes the UART link when the ESP sampled it.
+      // Keep that valid sample on screen between the ~1 Hz BLE packets. Adding
+      // BLE transit/wait time to UART age made readings blank on every cycle.
+      const nextIsStale = !motorLinkFresh(rawLatest) || nextIsTelemetryLost;
+      setMotorExpired(!motorLinkFresh(rawLatest, ageMs));
 
       if (isStale !== nextIsStale) setIsStale(nextIsStale);
       if (isTelemetryLost !== nextIsTelemetryLost) setIsTelemetryLost(nextIsTelemetryLost);
     },
-    [connectionState, isStale, isTelemetryLost, lastPacketReceivedAtMs]
+    [connectionState, isStale, isTelemetryLost, lastPacketReceivedAtMs, rawLatest]
   );
 
   useEffect(() => {
     const timer = setInterval(() => {
       recomputeFreshness(Date.now());
-    }, 1000);
+    }, 250);
     return () => clearInterval(timer);
   }, [recomputeFreshness]);
 
-  useEffect(() => {
-    if (isPaused) return;
-    return source.start((snapshot) => {
-      setTelemetry(snapshot);
-    });
-  }, [isPaused, source]);
+  // Polling only publishes freshness transitions, not a new clock value to
+  // every screen. Incoming packets still update readings immediately.
+  const motorAvailable = connectionState === "connected" && rawLatest !== null
+    && lastPacketReceivedAtMs !== null && !motorExpired && !isTelemetryLost;
+  const displayAvailable = connectionState === "connected" && !isStale && !isTelemetryLost;
+  const latest = useMemo(() => rawLatest ? liveMotorPacket(rawLatest, displayAvailable) : null, [rawLatest, displayAvailable]);
 
   const linkHealth = useMemo(
     () =>
@@ -175,6 +197,8 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
   const telemetryState = useMemo<SharedTelemetryState>(
     () => ({
       latest,
+      motorAvailable,
+      lastMotorFault,
       lastPacketReceivedAtMs,
       connectionState,
       isStale,
@@ -189,6 +213,8 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
     }),
     [
       activeAlerts,
+      motorAvailable,
+      lastMotorFault,
       applyTelemetryPacket,
       connectionState,
       isStale,
@@ -202,8 +228,9 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
     ]
   );
 
+  const contextValue = useMemo(() => ({ telemetryState }), [telemetryState]);
   return (
-    <TelemetryContext.Provider value={{ telemetry, telemetryState }}>
+    <TelemetryContext.Provider value={contextValue}>
       {children}
     </TelemetryContext.Provider>
   );

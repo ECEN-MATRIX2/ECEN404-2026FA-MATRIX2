@@ -9,10 +9,24 @@
       "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "credentialsSource": "local",
+      "environment": "preview",
+      "env": {
+        "APP_VARIANT": "preview",
+        "EXPO_PUBLIC_AUTH_SCHEME": "matrix2-preview",
+        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://actable.org/index.php/matrix2-privacy-policy/"
+      },
+      "android": { "buildType": "apk" }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "credentialsSource": "local",
+      "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://actable.org/index.php/matrix2-privacy-policy/"
+      },
+      "android": { "buildType": "app-bundle" }
     }
   },
   "submit": {

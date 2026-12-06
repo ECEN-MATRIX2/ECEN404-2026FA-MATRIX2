@@ -1,8 +1,6 @@
 import {
   computeGnssFreshness,
   hasValidGnssFix,
-  isReturningToFollowMode,
-  shouldAutoCenterMap,
   shouldRefreshReverseGeocode,
   shouldShowLiveMarker,
   type ReverseGeocodeCoordinate,
@@ -86,10 +84,5 @@ describe("GNSS location edge-case helpers", () => {
     expect(shouldRefreshByTime).toBe(true);
   });
 
-  test("follow/look-around switching helpers are deterministic", () => {
-    expect(shouldAutoCenterMap("follow")).toBe(true);
-    expect(shouldAutoCenterMap("look_around")).toBe(false);
-    expect(isReturningToFollowMode("look_around", "follow")).toBe(true);
-    expect(isReturningToFollowMode("follow", "look_around")).toBe(false);
-  });
+
 });

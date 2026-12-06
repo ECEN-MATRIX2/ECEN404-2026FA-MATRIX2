@@ -15,8 +15,8 @@ export default function Card({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.colors.surface,
-    borderRadius: theme.radius.m,
-    padding: theme.spacing.m,
+    borderRadius: 18,
+    padding: 16,
     borderWidth: 1,
     borderColor: theme.colors.border,
     shadowColor: "#101828",

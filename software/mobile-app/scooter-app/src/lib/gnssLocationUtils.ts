@@ -1,7 +1,6 @@
 import type { GnssTelemetryPacket } from "./gnssTelemetryValidation";
 
 export type GnssConnectionFreshness = "fresh" | "stale" | "lost";
-export type GnssMapMode = "follow" | "look_around";
 
 export type ReverseGeocodeCoordinate = {
   lat: number;
@@ -89,10 +88,3 @@ export function shouldRefreshReverseGeocode(args: {
   return (movedEnough || enoughTimePassed) && requestGapSatisfied;
 }
 
-export function shouldAutoCenterMap(mapMode: GnssMapMode): boolean {
-  return mapMode === "follow";
-}
-
-export function isReturningToFollowMode(previousMode: GnssMapMode, nextMode: GnssMapMode): boolean {
-  return previousMode === "look_around" && nextMode === "follow";
-}

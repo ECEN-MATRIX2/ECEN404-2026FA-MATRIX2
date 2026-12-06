@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Card from "./Card";
-import { usePause } from "../context/PauseContext";
-import { useConnection } from "../context/ConnectionContext";
+import { useConnectedSeconds, useConnection } from "../context/ConnectionContext";
 import { theme } from "../styles/theme";
 
 function formatDuration(seconds: number): string {
@@ -11,8 +10,8 @@ function formatDuration(seconds: number): string {
 }
 
 export default function ConnectionQuickActions() {
-  const { isPaused } = usePause();
-  const { connectionState, connectedSeconds, connect, disconnect } = useConnection();
+  const { connectionState, connect, disconnect } = useConnection();
+  const connectedSeconds = useConnectedSeconds();
   const connected = connectionState === "connected";
   const connectionDisplay =
     connectionState === "disconnected"
@@ -34,7 +33,7 @@ export default function ConnectionQuickActions() {
           <Pressable
             style={[styles.btn, styles.btnPrimary]}
             onPress={connect}
-            disabled={connectionState === "connecting" || isPaused}
+            disabled={connectionState === "connecting"}
           >
             <Text style={[styles.btnText, styles.btnTextPrimary]}>Connect</Text>
           </Pressable>
@@ -42,7 +41,7 @@ export default function ConnectionQuickActions() {
         <Pressable
           style={[styles.btn, styles.btnGhost]}
           onPress={disconnect}
-          disabled={connectionState !== "connected" || isPaused}
+          disabled={connectionState !== "connected"}
         >
           <Text style={styles.btnText}>Disconnect</Text>
         </Pressable>

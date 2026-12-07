@@ -51,3 +51,20 @@ hardware/integration/** -text
 hardware/motor-controller/** -text
 firmware/stm32/** -text
 firmware/esp32/motor-integration/** -text
+
+# Physical design source and original exports: preserve supplied bytes.
+hardware/physical-design/3d-print-design/**/*.STEP -text
+hardware/physical-design/3d-print-design/**/*.STL -text
+hardware/physical-design/3d-print-design/**/*.SLDPRT -text
+
+# Drive media additions, 2026-12-06.
+"/media/videos/IMG_4989.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_4979.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7192.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5014.mov" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_7320.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5013.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5012.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5016.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5011.MOV" filter=lfs diff=lfs merge=lfs -text
+"/media/videos/IMG_5005.MOV" filter=lfs diff=lfs merge=lfs -text

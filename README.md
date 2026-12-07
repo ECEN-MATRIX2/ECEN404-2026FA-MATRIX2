@@ -5,6 +5,7 @@ Start with the subsystem guides below. Each project keeps its own source, librar
 | Area | Start here |
 | --- | --- |
 | Hardware and PCB projects | [Hardware guide](hardware/README.md) |
+| Physical design and 3D-printed enclosure | [SolidWorks source, STEP and STL files](hardware/physical-design/3d-print-design/) |
 | Firmware, including STM32 v4.15 and v4.3 | [Firmware guide](firmware/README.md) |
 | FPGA projects: Arty Z7 and TE0725 | [FPGA variant index](firmware/fpga/README.md) |
 | Mobile app | [App source](software/mobile-app/scooter-app/) — app updates belong under `software/` |
@@ -14,7 +15,7 @@ Start with the subsystem guides below. Each project keeps its own source, librar
 | Original FPGA imports and earlier records | [Archive guide](archive/README.md) |
 
 ```text
-hardware/     PCB designs, integration boards and purchasing
+hardware/     PCB designs, physical enclosure design, integration boards and purchasing
 firmware/     fpga/, stm32/, esp32/ and offline checks
 software/     mobile app (unchanged by the reorganization)
 docs/         reports/, presentations/, validation/, references/, imports/

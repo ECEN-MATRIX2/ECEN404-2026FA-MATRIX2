@@ -68,3 +68,29 @@ hardware/physical-design/3d-print-design/**/*.SLDPRT -text
 "/media/videos/IMG_5016.MOV" filter=lfs diff=lfs merge=lfs -text
 "/media/videos/IMG_5011.MOV" filter=lfs diff=lfs merge=lfs -text
 "/media/videos/IMG_5005.MOV" filter=lfs diff=lfs merge=lfs -text
+
+# Enclosure CAD update, 2026-12-07: preserve exchange and mesh bytes.
+hardware/physical-design/3d-print-design/**/*.step -text
+hardware/physical-design/3d-print-design/**/*.stl -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_housing_Onshape.step" filter=lfs diff=lfs merge=lfs -text
+
+# Preserve the original CAD package notes, previews and records byte-for-byte.
+"/hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Shell_Only.zip" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Open_Onshape.step" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Onshape.step" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/manifest.json" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/lightweight_step_roundtrip.json" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Print_Files.zip" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/NIU_Compact_Housing_V3_Fit_Prototype.zip" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/board_layout.png" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/exploded_cad.png" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/closed_cad.png" -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_Housing_Print_Only.zip" -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/print-files/01_Rail_Base.stl" -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/print-files/02_Snap_Cover.stl" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/READ_ME_FIRST.txt" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/open_cad.png" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/layout_cad.png" -text
+"/hardware/physical-design/3d-print-design/full one we didnt use/wiring_cad.png" -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_housing_Onshape.step" -text
+"/hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_housing_preview.png" -text

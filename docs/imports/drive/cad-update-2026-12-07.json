@@ -1,0 +1,819 @@
+{
+  "date": "2026-12-07",
+  "baseline_commit": "093bdcf95055094a04181e8e894fd9325e0c2cf7",
+  "source_folder_id": "15ziz6ZxwNbf9TvyEemdaInqvxSAwGa2s",
+  "policy": "Preserve original Drive folder names, compare bytes and checksums, import missing CAD packages and previews, retain supplied unused/full and used/rear distinctions, expose the two rear print meshes without changing their bytes. Files at least 50 MiB use Git LFS.",
+  "summary": {
+    "imported": 17,
+    "extracted_print_file": 2,
+    "already_present": 6
+  },
+  "files": [
+    {
+      "drive_id": "192mPWMCSQM-KZOePRJ42lKwcSgatQ7jz",
+      "source": "404/CAD Files/full one we didnt use/NIU_Housing_V3_Shell_Only.zip",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Shell_Only.zip",
+      "status": "imported",
+      "bytes": 223354,
+      "sha256": "616d7b49c7aacce809c0eaba4830a7817f0b3e078a55027812aae2c73160a9e7",
+      "md5": "78d6085ede434cb5c1b3b34a0be2e71d",
+      "lfs": false,
+      "archive_members": [
+        {
+          "path": "body_1.stl",
+          "bytes": 263984
+        },
+        {
+          "path": "body_2.stl",
+          "bytes": 241384
+        },
+        {
+          "path": "body_3.stl",
+          "bytes": 385084
+        },
+        {
+          "path": "lid_1_fit_only.stl",
+          "bytes": 37084
+        },
+        {
+          "path": "lid_2_fit_only.stl",
+          "bytes": 53084
+        },
+        {
+          "path": "lid_3_fit_only.stl",
+          "bytes": 75484
+        },
+        {
+          "path": "side_pod_removable_lid.stl",
+          "bytes": 39084
+        }
+      ]
+    },
+    {
+      "drive_id": "1tkgj-uMAYQLBXntalTkpuf6EoULL1ysW",
+      "source": "404/CAD Files/full one we didnt use/NIU_Housing_V3_Open_Onshape.step",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Open_Onshape.step",
+      "status": "imported",
+      "bytes": 4012343,
+      "sha256": "f793e3ac100036129c9b93eca650e1f22a36129d647499d1e100560572064711",
+      "md5": "cb7b01612b55b4b387594649b3df1f30",
+      "lfs": false
+    },
+    {
+      "drive_id": "1IMLoQFj6juWLmilkjTVwY_zMmVTrUY-q",
+      "source": "404/CAD Files/full one we didnt use/NIU_Housing_V3_Onshape.step",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Onshape.step",
+      "status": "imported",
+      "bytes": 4296531,
+      "sha256": "dabe04ef3cd4d308baa7e14e7220af1b12c45733699408c9963826128286dc6b",
+      "md5": "35443afcaf3e42d7462ed11bcc11291a",
+      "lfs": false
+    },
+    {
+      "drive_id": "1JeSXxWZzydNTTMv-Fg_5-LFPwRjeIVra",
+      "source": "404/CAD Files/full one we didnt use/manifest.json",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/manifest.json",
+      "status": "imported",
+      "bytes": 463,
+      "sha256": "08742230d49ad641f6f62fbf529763c23d3c37f10323d78a150913d261d88865",
+      "md5": "bcb6885c7ac9793f9adde7ff66e0e58a",
+      "lfs": false
+    },
+    {
+      "drive_id": "1t1AihaNi4abFp3_xhB_N3Bmo3XJpqyDJ",
+      "source": "404/CAD Files/full one we didnt use/lightweight_step_roundtrip.json",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/lightweight_step_roundtrip.json",
+      "status": "imported",
+      "bytes": 396,
+      "sha256": "05e14c27cb90ef41e0beb312594d39c2030f642779cbe933a82905bcde85b249",
+      "md5": "d8da1e2752d5f17bbb8f5ef8cd89bea1",
+      "lfs": false
+    },
+    {
+      "drive_id": "13qumoCh8-pNzykdvftfHdThPWqIfdUv4",
+      "source": "404/CAD Files/full one we didnt use/NIU_Housing_V3_Print_Files.zip",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/NIU_Housing_V3_Print_Files.zip",
+      "status": "imported",
+      "bytes": 500827,
+      "sha256": "74032d67669081a66e63b91637286d342a17866b104afc1c99b63bb26b169442",
+      "md5": "8511d2c34297438b041343981d5ec35c",
+      "lfs": false,
+      "archive_members": [
+        {
+          "path": "01_Fit_Templates/base_1_coupon.stl",
+          "bytes": 95784
+        },
+        {
+          "path": "01_Fit_Templates/base_2_coupon.stl",
+          "bytes": 133084
+        },
+        {
+          "path": "01_Fit_Templates/base_3_coupon.stl",
+          "bytes": 79484
+        },
+        {
+          "path": "02_Housing_Parts/body_1.stl",
+          "bytes": 263984
+        },
+        {
+          "path": "02_Housing_Parts/body_2.stl",
+          "bytes": 241384
+        },
+        {
+          "path": "02_Housing_Parts/body_3.stl",
+          "bytes": 385084
+        },
+        {
+          "path": "02_Housing_Parts/carrier_tray.stl",
+          "bytes": 150284
+        },
+        {
+          "path": "02_Housing_Parts/comms_archive_candidate_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/comms_archive_candidate_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/comms_archive_candidate_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/comms_tray.stl",
+          "bytes": 143784
+        },
+        {
+          "path": "02_Housing_Parts/fpga_carrier_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/fpga_carrier_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/fpga_carrier_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/fpga_carrier_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/integration_tray.stl",
+          "bytes": 165484
+        },
+        {
+          "path": "02_Housing_Parts/lid_1_fit_only.stl",
+          "bytes": 37084
+        },
+        {
+          "path": "02_Housing_Parts/lid_2_fit_only.stl",
+          "bytes": 53084
+        },
+        {
+          "path": "02_Housing_Parts/lid_3_fit_only.stl",
+          "bytes": 75484
+        },
+        {
+          "path": "02_Housing_Parts/matrix_board_rev_a_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/matrix_board_rev_a_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/matrix_board_rev_a_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/matrix_board_rev_a_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/motor_controller_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/motor_controller_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/motor_controller_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/motor_controller_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "02_Housing_Parts/motor_tray.stl",
+          "bytes": 205684
+        },
+        {
+          "path": "02_Housing_Parts/side_pod_removable_lid.stl",
+          "bytes": 39084
+        }
+      ]
+    },
+    {
+      "drive_id": "1GwFCB5bau_XmPCxhaLou87LEu-2gQn-c",
+      "source": "404/CAD Files/full one we didnt use/NIU_Compact_Housing_V3_Fit_Prototype.zip",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/NIU_Compact_Housing_V3_Fit_Prototype.zip",
+      "status": "imported",
+      "bytes": 32217315,
+      "sha256": "48b1dd5599c1caed3044c16d337695a7523735ea34267d36f6d8d81663274014",
+      "md5": "530403c232246cb9586c0b9332dfc63b",
+      "lfs": false,
+      "archive_members": [
+        {
+          "path": "READ_ME_FIRST.txt",
+          "bytes": 10023
+        },
+        {
+          "path": "Fit_Check_Only/base_1_coupon.step",
+          "bytes": 249799
+        },
+        {
+          "path": "Fit_Check_Only/base_1_coupon.stl",
+          "bytes": 95784
+        },
+        {
+          "path": "Fit_Check_Only/base_2_coupon.step",
+          "bytes": 270065
+        },
+        {
+          "path": "Fit_Check_Only/base_2_coupon.stl",
+          "bytes": 133084
+        },
+        {
+          "path": "Fit_Check_Only/base_3_coupon.step",
+          "bytes": 150456
+        },
+        {
+          "path": "Fit_Check_Only/base_3_coupon.stl",
+          "bytes": 79484
+        },
+        {
+          "path": "images/board_layout.png",
+          "bytes": 171718
+        },
+        {
+          "path": "images/closed_cad.png",
+          "bytes": 36143
+        },
+        {
+          "path": "images/exploded_cad.png",
+          "bytes": 74879
+        },
+        {
+          "path": "images/layout_cad.png",
+          "bytes": 96342
+        },
+        {
+          "path": "images/open_cad.png",
+          "bytes": 89619
+        },
+        {
+          "path": "images/wiring_cad.png",
+          "bytes": 96599
+        },
+        {
+          "path": "reference/clearance_envelopes.json",
+          "bytes": 20996
+        },
+        {
+          "path": "reference/connector_routing.json",
+          "bytes": 3038
+        },
+        {
+          "path": "reference/layout.json",
+          "bytes": 1142
+        },
+        {
+          "path": "reference/mounting.json",
+          "bytes": 620
+        },
+        {
+          "path": "reference/parts.json",
+          "bytes": 33064
+        },
+        {
+          "path": "reference/rear_layout_check.json",
+          "bytes": 331
+        },
+        {
+          "path": "reference/retainers.json",
+          "bytes": 2507
+        },
+        {
+          "path": "reference/source_inventory.json",
+          "bytes": 902
+        },
+        {
+          "path": "reference/step_roundtrip_audit.json",
+          "bytes": 3217
+        },
+        {
+          "path": "reference/validation.json",
+          "bytes": 2414
+        },
+        {
+          "path": "STEP/body_1.step",
+          "bytes": 413673
+        },
+        {
+          "path": "STEP/body_2.step",
+          "bytes": 538763
+        },
+        {
+          "path": "STEP/body_3.step",
+          "bytes": 347848
+        },
+        {
+          "path": "STEP/carrier_tray.step",
+          "bytes": 233040
+        },
+        {
+          "path": "STEP/comms_archive_candidate_retainer_1.step",
+          "bytes": 35890
+        },
+        {
+          "path": "STEP/comms_archive_candidate_retainer_2.step",
+          "bytes": 35890
+        },
+        {
+          "path": "STEP/comms_archive_candidate_retainer_3.step",
+          "bytes": 35859
+        },
+        {
+          "path": "STEP/comms_tray.step",
+          "bytes": 125466
+        },
+        {
+          "path": "STEP/fpga_carrier_retainer_1.step",
+          "bytes": 35849
+        },
+        {
+          "path": "STEP/fpga_carrier_retainer_2.step",
+          "bytes": 35849
+        },
+        {
+          "path": "STEP/fpga_carrier_retainer_3.step",
+          "bytes": 35936
+        },
+        {
+          "path": "STEP/fpga_carrier_retainer_4.step",
+          "bytes": 35936
+        },
+        {
+          "path": "STEP/integration_tray.step",
+          "bytes": 79394
+        },
+        {
+          "path": "STEP/lid_1_fit_only.step",
+          "bytes": 74777
+        },
+        {
+          "path": "STEP/lid_2_fit_only.step",
+          "bytes": 67551
+        },
+        {
+          "path": "STEP/lid_3_fit_only.step",
+          "bytes": 86525
+        },
+        {
+          "path": "STEP/matrix_board_rev_a_retainer_1.step",
+          "bytes": 35674
+        },
+        {
+          "path": "STEP/matrix_board_rev_a_retainer_2.step",
+          "bytes": 35722
+        },
+        {
+          "path": "STEP/matrix_board_rev_a_retainer_3.step",
+          "bytes": 35856
+        },
+        {
+          "path": "STEP/matrix_board_rev_a_retainer_4.step",
+          "bytes": 35856
+        },
+        {
+          "path": "STEP/motor_controller_retainer_1.step",
+          "bytes": 35932
+        },
+        {
+          "path": "STEP/motor_controller_retainer_2.step",
+          "bytes": 35932
+        },
+        {
+          "path": "STEP/motor_controller_retainer_3.step",
+          "bytes": 36010
+        },
+        {
+          "path": "STEP/motor_controller_retainer_4.step",
+          "bytes": 36010
+        },
+        {
+          "path": "STEP/motor_tray.step",
+          "bytes": 234923
+        },
+        {
+          "path": "STEP/NIU_Housing_V3_Detailed_Onshape.step",
+          "bytes": 151548284
+        },
+        {
+          "path": "STEP/side_pod_removable_lid.step",
+          "bytes": 39378
+        },
+        {
+          "path": "STL/body_1.stl",
+          "bytes": 263984
+        },
+        {
+          "path": "STL/body_2.stl",
+          "bytes": 241384
+        },
+        {
+          "path": "STL/body_3.stl",
+          "bytes": 385084
+        },
+        {
+          "path": "STL/carrier_tray.stl",
+          "bytes": 150284
+        },
+        {
+          "path": "STL/comms_archive_candidate_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/comms_archive_candidate_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/comms_archive_candidate_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/comms_tray.stl",
+          "bytes": 143784
+        },
+        {
+          "path": "STL/fpga_carrier_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/fpga_carrier_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/fpga_carrier_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/fpga_carrier_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/integration_tray.stl",
+          "bytes": 165484
+        },
+        {
+          "path": "STL/lid_1_fit_only.stl",
+          "bytes": 37084
+        },
+        {
+          "path": "STL/lid_2_fit_only.stl",
+          "bytes": 53084
+        },
+        {
+          "path": "STL/lid_3_fit_only.stl",
+          "bytes": 75484
+        },
+        {
+          "path": "STL/matrix_board_rev_a_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/matrix_board_rev_a_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/matrix_board_rev_a_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/matrix_board_rev_a_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/motor_controller_retainer_1.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/motor_controller_retainer_2.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/motor_controller_retainer_3.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/motor_controller_retainer_4.stl",
+          "bytes": 26284
+        },
+        {
+          "path": "STL/motor_tray.stl",
+          "bytes": 205684
+        },
+        {
+          "path": "STL/side_pod_removable_lid.stl",
+          "bytes": 39084
+        },
+        {
+          "path": "STEP/NIU_Housing_V3_Onshape.step",
+          "bytes": 4296531
+        },
+        {
+          "path": "STEP/NIU_Housing_V3_Open_Onshape.step",
+          "bytes": 4012343
+        },
+        {
+          "path": "source/build_cover.py",
+          "bytes": 20076
+        },
+        {
+          "path": "source/parameters.json",
+          "bytes": 1648
+        },
+        {
+          "path": "source/render_cover.py",
+          "bytes": 7013
+        },
+        {
+          "path": "source/audit_cover.py",
+          "bytes": 5475
+        },
+        {
+          "path": "source/header_pads.json",
+          "bytes": 13077
+        },
+        {
+          "path": "source/front_validation_baseline.json",
+          "bytes": 4737
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/boards.json",
+          "bytes": 520512
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/fpga_carrier.json",
+          "bytes": 25605
+        },
+        {
+          "path": "source/reference_inputs/fpga_module/STP-TE0725-04-No Variations.step",
+          "bytes": 18753948
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/models/comms_board.step",
+          "bytes": 1433006
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/models/integration_board_with_models.step",
+          "bytes": 2864191
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/models/matrix_board.step",
+          "bytes": 722328
+        },
+        {
+          "path": "source/reference_inputs/mechanical_inventory/models/motor_controller.step",
+          "bytes": 6594081
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Panasonic_FR_D10_P5_H25.wrl",
+          "bytes": 38920
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/TDK_CNC6_1210_Envelope.wrl",
+          "bytes": 807
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Fuse_Littelfuse_NANO2_452-454.wrl",
+          "bytes": 854
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Panasonic_FR_D10_P5_H20.wrl",
+          "bytes": 38796
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/TRACO_TMR6WI_SIP8_TopView.wrl",
+          "bytes": 6365
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Omron_G7SA_2A2B_TopView.wrl",
+          "bytes": 9473
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Vishay_WSL2512_6m_Envelope.wrl",
+          "bytes": 2237
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Bourns_SRP1265A_Envelope.wrl",
+          "bytes": 3685
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/TI_RRX0029B_6x6.wrl",
+          "bytes": 874
+        },
+        {
+          "path": "source/reference_inputs/component_envelopes/Fuse_SCHURTER_UMT-H_5.3x16.wrl",
+          "bytes": 862
+        },
+        {
+          "path": "Original_Fitted_Reference/cover_v2_lefthalf.step",
+          "bytes": 53455
+        },
+        {
+          "path": "Original_Fitted_Reference/cover_v2_righthalf.step",
+          "bytes": 57648
+        }
+      ]
+    },
+    {
+      "drive_id": "1lCe3kuzZO6A7CkMqGt0z9t0GKvNQAIan",
+      "source": "404/CAD Files/full one we didnt use/board_layout.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/board_layout.png",
+      "status": "imported",
+      "bytes": 171718,
+      "sha256": "38df48f4a9a1ad6cc46af1d5471b37662b41d94d2250e1b2ef562be9bc6f79af",
+      "md5": "e5accffb527cb34af770ecebf9943144",
+      "lfs": false
+    },
+    {
+      "drive_id": "1XaS2MOSSzG2Tj_IiClq4wP3wPiYcXt39",
+      "source": "404/CAD Files/full one we didnt use/exploded_cad.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/exploded_cad.png",
+      "status": "imported",
+      "bytes": 74879,
+      "sha256": "0eb30dd13a169d270175691ca75f87eb293d240069641852bcb89d4ed830e6bf",
+      "md5": "685ac933854c3b73e103bba41ff3b266",
+      "lfs": false
+    },
+    {
+      "drive_id": "1Q9DDNaS7jQWiEup0YnKQRXBN5DLG6JOa",
+      "source": "404/CAD Files/full one we didnt use/closed_cad.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/closed_cad.png",
+      "status": "imported",
+      "bytes": 36143,
+      "sha256": "eb7aeaf207d10b5f5a884edf7bac80069b98dda53cf15d6ba930b20a145c6ffd",
+      "md5": "cfb19a36d59e9d96909080ec23f658a1",
+      "lfs": false
+    },
+    {
+      "drive_id": "1BH0iWh01o_9K44baNI5JxGAYxiOkOyIX",
+      "source": "404/CAD Files/rear only what me and taqi used/Rear_Housing_Print_Only.zip",
+      "destination": "hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_Housing_Print_Only.zip",
+      "status": "imported",
+      "bytes": 134486,
+      "sha256": "73e3b7b1e1ffe1c4941da58edcbf6636e6e7e1b907381e4bc1a63adc89e6d8c5",
+      "md5": "765f240cc525a4160c669354db79b728",
+      "lfs": false,
+      "archive_members": [
+        {
+          "path": "01_Rail_Base.stl",
+          "bytes": 275484
+        },
+        {
+          "path": "02_Snap_Cover.stl",
+          "bytes": 253084
+        }
+      ]
+    },
+    {
+      "source": "404/CAD Files/rear only what me and taqi used/Rear_Housing_Print_Only.zip!/01_Rail_Base.stl",
+      "destination": "hardware/physical-design/3d-print-design/rear only what me and taqi used/print-files/01_Rail_Base.stl",
+      "status": "extracted_print_file",
+      "bytes": 275484,
+      "sha256": "5d1a2e11453f0af1f71f99445fab5603cfbeba137e8ae3a28419766941bf7d72",
+      "lfs": false
+    },
+    {
+      "source": "404/CAD Files/rear only what me and taqi used/Rear_Housing_Print_Only.zip!/02_Snap_Cover.stl",
+      "destination": "hardware/physical-design/3d-print-design/rear only what me and taqi used/print-files/02_Snap_Cover.stl",
+      "status": "extracted_print_file",
+      "bytes": 253084,
+      "sha256": "bd3d91954c919f342272393c7fb50703560797fbb4b20a839909c6430f04447a",
+      "lfs": false
+    },
+    {
+      "drive_id": "1ujENbL50td5w8_xkpo5i18UapmtRPehe",
+      "source": "404/CAD Files/full one we didnt use/READ_ME_FIRST.txt",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/READ_ME_FIRST.txt",
+      "status": "imported",
+      "bytes": 10023,
+      "sha256": "3c535100fdca1006e878cee6edd0443d23e208d0b64f72313abb3a4998213846",
+      "md5": "4dc9b049de2df7df9766a93c5a981abc",
+      "lfs": false
+    },
+    {
+      "drive_id": "1OVCYmcKRCryNJJQcVMGPsvlZox9O_kaR",
+      "source": "404/CAD Files/full one we didnt use/open_cad.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/open_cad.png",
+      "status": "imported",
+      "bytes": 89619,
+      "sha256": "4a1ae9a056d1ee95b4711f7c4d8413bc109e6bc2a09f4180116d7c0fc487d2f6",
+      "md5": "dcffa4143d06fcc021432bf1e0561648",
+      "lfs": false
+    },
+    {
+      "drive_id": "1H_aCEPfKHVG8Yybij-CaQNBwpDT1b77q",
+      "source": "404/CAD Files/full one we didnt use/layout_cad.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/layout_cad.png",
+      "status": "imported",
+      "bytes": 96342,
+      "sha256": "677307b47306b671cb95556840732e200884fbeddb312a7146ca6ee3478a2e6a",
+      "md5": "5a67f66b1600610a4ed391e099cc316a",
+      "lfs": false
+    },
+    {
+      "drive_id": "1a4gygj9ELfnWC3nTFcvmaY6E8lLzg1fs",
+      "source": "404/CAD Files/full one we didnt use/wiring_cad.png",
+      "destination": "hardware/physical-design/3d-print-design/full one we didnt use/wiring_cad.png",
+      "status": "imported",
+      "bytes": 96599,
+      "sha256": "dcc517e7cf5cf00b48a25ba36bea04921a76730cced906c4773c9f553293e9dc",
+      "md5": "e7d540e3821951321d54759e8709929c",
+      "lfs": false
+    },
+    {
+      "drive_id": "10tPZ-bi0dBjtNohUxD2yoXHEPwR-rCQi",
+      "source": "404/CAD Files/rear only what me and taqi used/Rear_housing_Onshape.step",
+      "destination": "hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_housing_Onshape.step",
+      "status": "imported",
+      "bytes": 59012967,
+      "sha256": "90d624525c5df3814d41aae63848cfc3ae6d4c69237c25775682f47e771d8592",
+      "md5": "fe57fa57c8715520e397ca79ed771996",
+      "lfs": true
+    },
+    {
+      "drive_id": "1b0CY0NcOuX_DQHSUineWD1MO9nysZeHJ",
+      "source": "404/CAD Files/rear only what me and taqi used/Rear_housing_preview.png",
+      "destination": "hardware/physical-design/3d-print-design/rear only what me and taqi used/Rear_housing_preview.png",
+      "status": "imported",
+      "bytes": 151600,
+      "sha256": "b91d9f1b7f51529d07ab6d5396aee857dd1d5770f6c0183b35cd294d070ec008",
+      "md5": "f978697bb1359c15142603b679b35107",
+      "lfs": false
+    },
+    {
+      "drive_id": "1dMUWF1p5ft5KPhX10GIzbMD4vkRaNYXP",
+      "source": "404/CAD Files/1st Revision/cover_v2_righthalf.STEP",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_righthalf.STEP",
+      "status": "already_present",
+      "bytes": 117881,
+      "sha256": "18c51edfd43dbaa25c55b28544d4b0adadd4f6f04baa752b73a9bb9996c6714a"
+    },
+    {
+      "drive_id": "1R3CSRiUAkTJ5qV5hXijR0GjSomCDHeud",
+      "source": "404/CAD Files/1st Revision/cover_v2_lefthalf.STL",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_lefthalf.STL",
+      "status": "already_present",
+      "bytes": 82384,
+      "sha256": "64223117be73da5e41d48c41610b1fb8e2e8916fc6535d3c78ec56ded3818c2e"
+    },
+    {
+      "drive_id": "1Ih_eLbVRzyAe7HOYMpwCvDjTRDccXMBx",
+      "source": "404/CAD Files/1st Revision/cover_v2_righthalf.SLDPRT",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_righthalf.SLDPRT",
+      "status": "already_present",
+      "bytes": 147448,
+      "sha256": "1e3e2c5f815129cfb46da4b56feab71a6f0818664e0950baa22f6c1696e7c9f9"
+    },
+    {
+      "drive_id": "1KOsJuuJtdV4ps6F-p2izLUJOzVaIdysb",
+      "source": "404/CAD Files/1st Revision/cover_v2_righthalf.STL",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_righthalf.STL",
+      "status": "already_present",
+      "bytes": 102884,
+      "sha256": "cd7403e6c765aaed575bf107dbc989b64f9e3950fae93daafec24c0105a3fc7d"
+    },
+    {
+      "drive_id": "1HR-ZjjSCJDHdHpTmpqL6ZOspfqhkRDNd",
+      "source": "404/CAD Files/1st Revision/cover_v2_lefthalf.SLDPRT",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_lefthalf.SLDPRT",
+      "status": "already_present",
+      "bytes": 134887,
+      "sha256": "07edd3c2d1b64619f1e6b529fa75e9a22bdec40397a0446e309b2fcdf7937a9f"
+    },
+    {
+      "drive_id": "1XNkHpu5_IKuabEW73z28Zofs1Zv84_DW",
+      "source": "404/CAD Files/1st Revision/cover_v2_lefthalf.STEP",
+      "destination": "hardware/physical-design/3d-print-design/1st Revision/cover_v2_lefthalf.STEP",
+      "status": "already_present",
+      "bytes": 110708,
+      "sha256": "375856da485aaf843d1b0eedf3295dd5a9741873f3b17a9832c2b8dab5f1528e"
+    }
+  ]
+}

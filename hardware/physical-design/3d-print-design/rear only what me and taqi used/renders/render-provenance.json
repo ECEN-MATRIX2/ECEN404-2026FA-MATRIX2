@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "figure": "MATRIX2-Rev2-enclosure-empty.png",
+  "clean_figure": "MATRIX2-Rev2-enclosure-empty-clean.png",
+  "resolution_px": [
+    3600,
+    2500
+  ],
+  "dpi": 300,
+  "source_mesh": "hardware/physical-design/3d-print-design/rear only what me and taqi used/print-files/01_Rail_Base.stl",
+  "source_mesh_sha256": "5d1a2e11453f0af1f71f99445fab5603cfbeba137e8ae3a28419766941bf7d72",
+  "source_archive": "Rear_Housing_Print_Only.zip",
+  "source_archive_member": "01_Rail_Base.stl",
+  "method": "Orthographic CAD-mesh rendering with VTK; no geometry invented or altered. Cover and electronic boards omitted by rendering the rail-base mesh only. Gold rings and text are explanatory annotations.",
+  "revision_label": "Rev 2 is the report terminology requested by the user; the supplied used rear-housing files do not embed a revision number. The separate unused full concept is explicitly V3.",
+  "board_positions": "Motor controller horizontal, communications beside it, integration upright, as identified by the supplied Rear_housing_preview.png.",
+  "deck_mount_centers_mm": [
+    [
+      10,
+      29,
+      4
+    ],
+    [
+      137,
+      29,
+      4
+    ],
+    [
+      10,
+      146.475,
+      4
+    ],
+    [
+      137,
+      146.475,
+      4
+    ]
+  ],
+  "annotation_targets_mm": {
+    "motor": [
+      68,
+      49,
+      5
+    ],
+    "comms": [
+      126,
+      69,
+      5
+    ],
+    "integration": [
+      73,
+      104,
+      7
+    ],
+    "mount_1": [
+      10,
+      29,
+      4
+    ],
+    "mount_2": [
+      137,
+      29,
+      4
+    ],
+    "mount_3": [
+      10,
+      146.475,
+      4
+    ],
+    "mount_4": [
+      137,
+      146.475,
+      4
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "NIU_Compact_Housing_V3_Fit_Prototype.zip": {
+    "bytes": 32217315,
+    "sha256": "48b1dd5599c1caed3044c16d337695a7523735ea34267d36f6d8d81663274014"
+  },
+  "NIU_Housing_V3_Onshape.step": {
+    "bytes": 4296531,
+    "sha256": "dabe04ef3cd4d308baa7e14e7220af1b12c45733699408c9963826128286dc6b"
+  },
+  "NIU_Housing_V3_Open_Onshape.step": {
+    "bytes": 4012343,
+    "sha256": "f793e3ac100036129c9b93eca650e1f22a36129d647499d1e100560572064711"
+  }
+}

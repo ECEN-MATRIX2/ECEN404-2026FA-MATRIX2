@@ -7,7 +7,7 @@
 | Integration / power distribution | [Rev O project](integration/rev-o/), open `NIU_Intermediate_RevO.kicad_pro` |
 | Communications | [Connection PCB project](communications/connection_pcb/) |
 | FPGA carrier | [Supplied carrier materials](fpga-carrier/) |
-| Physical design / 3D-printed enclosure | [Physical design guide](physical-design/) and [cover CAD / print exports](physical-design/3d-print-design/) |
+| Physical design / 3D-printed enclosure | [Physical design guide](physical-design/) and [enclosure CAD, print exports and renders](physical-design/3d-print-design/) |
 | BOM and budgets | [Purchasing files](bom/) |
 
 KiCad projects retain their libraries, manufacturing outputs, licenses and revision names. Use KiCad 9 for the imported motor and integration projects. Read each project's fabrication and bench-check notes before using its manufacturing outputs.

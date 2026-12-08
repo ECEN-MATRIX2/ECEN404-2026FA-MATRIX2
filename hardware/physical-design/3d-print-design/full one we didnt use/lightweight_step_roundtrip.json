@@ -1,0 +1,26 @@
+{
+  "NIU_Housing_V3_Onshape.step": {
+    "valid": true,
+    "solid_count": 108,
+    "bbox_mm": [
+      -0.0,
+      -0.0,
+      -0.0,
+      189.25,
+      412.801,
+      70.0
+    ]
+  },
+  "NIU_Housing_V3_Open_Onshape.step": {
+    "valid": true,
+    "solid_count": 104,
+    "bbox_mm": [
+      -0.0,
+      -0.0,
+      -0.0,
+      189.25,
+      412.801,
+      65.0
+    ]
+  }
+}
